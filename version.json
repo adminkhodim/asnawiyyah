@@ -1,13 +1,11 @@
 {
-    "version": "2.7.0",
-    "buildTime": "2026-11-15T09:35:00+07:00",
-    "title": "Pemisahan Arsitektur Tiga Pilar: Web Publik (/), Portal Admin (/admin), dan Mobile App PWA (/app)",
+    "version": "2.7.1",
+    "buildTime": "2026-11-29T23:30:00+07:00",
+    "title": "Penyempurnaan Kalender Tri-Sistem Presisi Ala NU Online (3-Tab & Vibrant Emerald Bar)",
     "highlights": [
-        "Pemisahan rute titik masuk bersih: Web Publik (asnawiyyah.or.id), Portal Admin (asnawiyyah.or.id/admin), dan Mobile App PWA (asnawiyyah.or.id/app)",
-        "Konfigurasi redirects otomatis dari rute lama /administrator menuju /admin pada Vercel Edge & Client Router",
-        "Implementasi State Mode UI Guard (applyAppModeUI) untuk mengisolasi tata letak navbar publik, sidebar admin, dan mobile app nav",
-        "Pembaruan PWA manifest.json dengan start_url '/app' dan penambahan PWA quick shortcuts (Portal Ibadah, Tahfidz, Admin)",
-        "Pembaruan Service Worker (sw.js v102) dengan offline SPA navigation fallback untuk /admin dan /app",
-        "Penambahan tombol pintas navigasi terpadu antar Web Publik, Admin, dan Mobile App pada desktop dan mobile header"
+        "Header Kalender Hijau Emerald Presisi ala NU Online (#058864) dengan informasi penanggalan Masehi, Pasaran, dan Hijriyah LF PBNU",
+        "Sistem 3 Tab interaktif (Agenda Saya, Hari Besar, Puasa) yang sinkron langsung dengan tanggal dan bulan kalender aktif",
+        "Visual seleksi tanggal presisi: border 2px emerald (#058864) dengan latar soft mint green dan penanda warna Ahad (merah) serta Jumat (hijau)",
+        "Pembaruan Service Worker cache (v104) dan cache-busting aset untuk menjamin tampilan terbaru langsung aktif di seluruh browser & PWA"
     ]
 }

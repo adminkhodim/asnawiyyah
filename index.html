@@ -61,7 +61,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="/css/styles.min.css">
+    <link rel="stylesheet" href="/css/styles.min.css?v=104">
 
     <!-- Anti-Flicker Dark Mode Script -->
     <script>
@@ -1744,23 +1744,25 @@
         <div id="page-kalender" class="tab-content hidden space-y-3 sm:space-y-4">
 
             <!-- 1. HEADER UTAMA HIJAU EMERALD ALA NU ONLINE -->
-            <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 dark:from-emerald-900 dark:via-teal-900 dark:to-[#15202d] text-white p-3.5 sm:p-4 rounded-2xl md:rounded-3xl shadow-sm flex items-center justify-between border border-emerald-600/30">
+            <div id="cal-top-banner"
+                class="text-white p-3.5 sm:p-4 rounded-2xl md:rounded-3xl shadow-md flex items-center justify-between transition-all"
+                style="background: linear-gradient(135deg, #058864 0%, #0d9488 50%, #047857 100%) !important; background-color: #058864 !important; color: #ffffff !important;">
                 <div class="min-w-0 flex-1 pr-2">
-                    <div id="cal-header-masehi" class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
+                    <div id="cal-header-masehi" class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate text-white" style="color: #ffffff !important;">
                         Ahad Kliwon, 29 November 2026
                     </div>
-                    <div id="cal-header-hijri" class="text-xs sm:text-sm font-semibold text-emerald-100/90 leading-tight mt-0.5 truncate">
+                    <div id="cal-header-hijri" class="text-xs sm:text-sm font-semibold text-emerald-100/95 leading-tight mt-0.5 truncate" style="color: #d1fae5 !important;">
                         19 Jumadal Akhirah 1448
                     </div>
                 </div>
                 <div class="flex items-center space-x-1.5 shrink-0">
                     <button type="button" onclick="openModalInfoKalender()"
-                        class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95"
+                        class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition active:scale-95 border border-white/25"
                         title="Informasi Kalender 3-in-1">
                         <i class="fa-solid fa-circle-info text-sm"></i>
                     </button>
                     <button type="button" onclick="openModalKoreksiHijriyah()"
-                        class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95"
+                        class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition active:scale-95 border border-white/25"
                         title="Pengaturan Koreksi Hijriyah (LF PBNU)">
                         <i class="fa-solid fa-gear text-sm"></i>
                     </button>
@@ -1834,7 +1836,7 @@
                             <i class="fa-regular fa-calendar-check text-2xl text-slate-300 dark:text-slate-600 mb-2 block"></i>
                             <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" id="cal-agenda-empty-text">Belum ada agenda bulan ini</p>
                             <button type="button" onclick="openModalPengingatSelectedDate()"
-                                class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 mx-auto active:scale-95">
+                                class="px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 mx-auto active:scale-95 border border-teal-600 dark:border-emerald-400 text-teal-700 dark:text-emerald-300 bg-white dark:bg-[#1c2836] hover:bg-teal-50 dark:hover:bg-emerald-950/40 shadow-xs">
                                 <i class="fa-solid fa-plus text-xs"></i>
                                 <span id="cal-btn-add-agenda-label">Tambah Agenda 29 November</span>
                             </button>
@@ -24453,7 +24455,7 @@
     <script src="data-qasidah-burdah.js"></script>
     <script src="data-tahlil-yasin.js"></script>
     <script src="data-manaqib.js"></script>
-    <script src="js/api.js?v=72"></script>
+    <script src="js/api.js?v=104"></script>
     <script src="js/db-adapter.js?v=60"></script>
     <script src="js/data-programs.js"></script>
 

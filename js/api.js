@@ -3779,10 +3779,18 @@
 
                 if (t === tabName) {
                     btn.className = "flex-1 py-2.5 text-center text-teal-700 dark:text-emerald-400 border-b-2 border-teal-600 dark:border-emerald-400 font-bold transition";
+                    btn.style.borderBottomColor = "#058864";
+                    btn.style.borderBottomWidth = "2px";
+                    btn.style.color = "#058864";
                     content.classList.remove('hidden');
+                    content.style.display = "block";
                 } else {
                     btn.className = "flex-1 py-2.5 text-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 border-b-2 border-transparent font-semibold transition";
+                    btn.style.borderBottomColor = "transparent";
+                    btn.style.borderBottomWidth = "2px";
+                    btn.style.color = "";
                     content.classList.add('hidden');
+                    content.style.display = "none";
                 }
             });
         }
@@ -3921,6 +3929,9 @@
                 if (isSelected) {
                     // Highlight aktif persis kotak 29 Kliwon di NU Online
                     cellClass += "border-2 border-teal-600 dark:border-teal-400 bg-teal-50/80 dark:bg-emerald-950/40 shadow-xs font-bold ";
+                    dayCell.style.borderColor = "#058864";
+                    dayCell.style.borderWidth = "2px";
+                    dayCell.style.backgroundColor = "rgba(5, 136, 100, 0.12)";
                 } else {
                     cellClass += "border border-slate-100 dark:border-[#253447] hover:border-teal-400/60 dark:hover:border-emerald-600/60 hover:bg-slate-50 dark:hover:bg-[#1c2836] ";
                 }
@@ -3961,6 +3972,7 @@
             selectCalDate(year, month, selectedCalDay, getPasaranJawa(targetDate), targetDate.getDay());
 
             initCalendarSyncToggle();
+            switchCalTab(activeCalTab);
         }
 
         // ==================== RENDER TIGA TAB KONTEN ====================
@@ -4114,8 +4126,14 @@
                     if (cellDay > 0 && cellDay <= new Date(year, month + 1, 0).getDate()) {
                         if (cellDay === selectedCalDay) {
                             cells[i].className = "p-1 min-h-[50px] sm:min-h-[56px] rounded-xl flex flex-col justify-between items-center cursor-pointer transition select-none border-2 border-teal-600 dark:border-teal-400 bg-teal-50/80 dark:bg-emerald-950/40 shadow-xs font-bold";
+                            cells[i].style.borderColor = "#058864";
+                            cells[i].style.borderWidth = "2px";
+                            cells[i].style.backgroundColor = "rgba(5, 136, 100, 0.12)";
                         } else {
                             cells[i].className = "p-1 min-h-[50px] sm:min-h-[56px] rounded-xl flex flex-col justify-between items-center cursor-pointer transition select-none border border-slate-100 dark:border-[#253447] hover:border-teal-400/60 dark:hover:border-emerald-600/60 hover:bg-slate-50 dark:hover:bg-[#1c2836]";
+                            cells[i].style.borderColor = "";
+                            cells[i].style.borderWidth = "1px";
+                            cells[i].style.backgroundColor = "";
                         }
                     }
                 }
