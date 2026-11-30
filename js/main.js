@@ -56,9 +56,10 @@
         function initMobileSplash() {
             const splashScreen = document.getElementById('mobile-splash-screen');
             const logoContainer = document.getElementById('mobile-splash-logo-container');
+            const isAppShell = document.body && document.body.getAttribute('data-app-mode') === 'APP';
 
-            // Jika di desktop atau splash tidak ada/tersembunyi, langsung tandai selesai
-            if (!splashScreen || window.innerWidth >= 768 || window.getComputedStyle(splashScreen).display === 'none') {
+            // Jika di desktop non-APP atau splash tidak ada/tersembunyi, langsung tandai selesai
+            if (!splashScreen || (!isAppShell && window.innerWidth >= 768) || window.getComputedStyle(splashScreen).display === 'none') {
                 isMobileSplashDone = true;
                 return;
             }
@@ -66,29 +67,31 @@
             // Tampilkan animasi logo
             setTimeout(() => {
                 if (logoContainer) {
-                    logoContainer.classList.remove('scale-110', 'opacity-0');
+                    logoContainer.classList.remove('scale-110', 'scale-105', 'opacity-0');
                     logoContainer.classList.add('scale-100', 'opacity-100');
                 }
-            }, 100);
+            }, 50);
 
-            // Hilangkan perlahan setelah 2 detik
+            const fadeDelay = isAppShell ? 900 : 2000;
+            const hideDelay = isAppShell ? 1450 : 3000;
+
+            // Hilangkan perlahan setelah routing & halaman siap
             setTimeout(() => {
                 if (splashScreen) {
                     splashScreen.classList.add('opacity-0');
                 }
                 isMobileSplashDone = true;
-                // Begitu logo splashscreen selesai dan mulai memudar, langsung panggil poster pop-up
                 setTimeout(() => {
                     checkHomePosterPopup();
                 }, 350);
-            }, 2000);
+            }, fadeDelay);
 
-            // Hapus dari DOM
+            // Hapus dari tampilan
             setTimeout(() => {
                 if (splashScreen) {
                     splashScreen.style.display = 'none';
                 }
-            }, 3000);
+            }, hideDelay);
         }
 
         // ==================== INISIALISASI UTAMA (SINGLE ONLOAD) ====================
@@ -687,6 +690,7 @@
                 el.classList.add('hidden');
                 el.classList.remove('block');
             });
+            document.documentElement.removeAttribute('data-app-deep-route');
 
             const targetTab = document.getElementById(`page-${tabId}`);
             if (targetTab) {
