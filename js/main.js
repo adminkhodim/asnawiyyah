@@ -1137,11 +1137,11 @@
 
                     let html = `
                         <!-- Featured Big Headline -->
-                        <div class="grid grid-cols-12 gap-5 bg-white dark:bg-[#15202d] p-5 rounded-2xl border border-slate-200/80 dark:border-[#253447] shadow-sm hover:border-emerald-300 dark:hover:border-emerald-500/40 transition">
-                            <div class="col-span-6 rounded-xl overflow-hidden cursor-pointer aspect-[16/10] bg-slate-900" onclick="bacaBerita('${bigNews.news_id || bigNews.slug}')">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 bg-white dark:bg-[#15202d] p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-[#253447] shadow-sm hover:border-emerald-300 dark:hover:border-emerald-500/40 transition">
+                            <div class="col-span-1 sm:col-span-6 rounded-xl overflow-hidden cursor-pointer aspect-[16/10] bg-slate-900" onclick="bacaBerita('${bigNews.news_id || bigNews.slug}')">
                                 <img src="${bigThumb}" alt="${escapeHtml(bigNews.judul)}" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='${defaultThumb}';">
                             </div>
-                            <div class="col-span-6 flex flex-col justify-between py-1">
+                            <div class="col-span-1 sm:col-span-6 flex flex-col justify-between py-1 min-w-0">
                                 <div class="space-y-2">
                                     <div class="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex-wrap">
                                         <span class="bg-emerald-50 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-md font-bold uppercase text-[10px]">${escapeHtml(bigNews.kategori)}</span>
@@ -1171,7 +1171,7 @@
 
                     // Sub-Headlines di bawah Headline Utama
                     if (topHeadline.length > 1) {
-                        html += `<div class="grid grid-cols-2 gap-4 mt-5">`;
+                        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-5">`;
                         for (let i = 1; i < topHeadline.length; i++) {
                             const smallNews = topHeadline[i];
                             const smThumb = getNewsThumbnail(smallNews);
@@ -1184,7 +1184,7 @@
                                     </div>
                                     <div class="min-w-0 flex-1 flex flex-col justify-between">
                                         <div>
-                                            <div class="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                                            <div class="flex items-center flex-wrap gap-1.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                                                 <span class="uppercase tracking-wider font-bold">${escapeHtml(smallNews.kategori)}</span>
                                                 <span>•</span>
                                                 <span>${smallNews.tanggal}</span>

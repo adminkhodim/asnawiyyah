@@ -127,7 +127,7 @@ let headerBlock = getSlice(1, 487) + `
 // Bump CSS version so sw.js never pairs new HTML with stale CSS
 headerBlock = headerBlock
     .replace('<html lang="id">', '<html lang="id" class="overflow-x-hidden">')
-    .replace('css/styles.min.css?v=107', 'css/styles.min.css?v=119');
+    .replace('css/styles.min.css?v=107', 'css/styles.min.css?v=121');
 
 // Auto-redirect old installed PWAs (standalone mode opening '/') directly to '/app' without reinstalling!
 headerBlock = headerBlock.replace(
@@ -156,12 +156,16 @@ desktopBeranda = desktopBeranda
     .replace('px-6 xl:px-8 grid grid-cols-12 gap-10 items-center', 'px-4 sm:px-6 xl:px-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center')
     .replace('<div class="col-span-7 space-y-6">', '<div class="col-span-1 md:col-span-7 space-y-4 md:space-y-6 relative z-20">')
     .replace('text-4xl xl:text-5xl font-extrabold', 'text-3xl sm:text-4xl xl:text-5xl font-extrabold')
-    .replace('flex items-center gap-4 pt-2', 'flex flex-wrap items-center gap-3 md:gap-4 pt-2')
-    .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="flex col-span-1 md:col-span-5 relative justify-center md:justify-end items-end h-56 sm:h-72 md:h-[400px] mt-2 md:mt-0 overflow-hidden md:overflow-visible">')
+    .replace('flex items-center gap-4 pt-2', 'flex flex-nowrap sm:flex-wrap items-center gap-2.5 md:gap-4 pt-2')
+    .replace('class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition duration-200 shadow-lg shadow-emerald-500/20"',
+             'class="flex-1 sm:flex-none px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-base whitespace-nowrap text-center transition duration-200 shadow-lg shadow-emerald-500/20"')
+    .replace('class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold backdrop-blur border border-white/15 transition duration-200"',
+             'class="flex-1 sm:flex-none px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-base whitespace-nowrap text-center backdrop-blur border border-white/15 transition duration-200"')
+    .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="flex col-span-1 md:col-span-5 relative justify-center md:justify-end items-end h-auto md:h-[400px] mt-3 md:mt-0 overflow-hidden md:overflow-visible">')
     .replace('class="absolute -bottom-[7rem] -right-[2rem] w-[135%] max-w-none object-contain animate-slide-up-dynamic z-10 pointer-events-none"',
-             'class="w-full max-w-xs sm:max-w-sm h-full max-h-56 sm:max-h-72 md:w-[135%] md:h-auto md:max-h-none md:max-w-none object-contain md:absolute md:-bottom-[7rem] md:-right-[2rem] animate-slide-up-dynamic z-10 pointer-events-none"')
-    // Floating Stats bar responsive
-    .replace('max-w-7xl mx-auto px-8 mt-12 relative z-20', 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-2 md:mt-12 relative z-20')
+             'class="block w-full max-w-xs sm:max-w-sm h-auto md:w-[135%] md:h-auto md:max-w-none object-contain object-bottom md:absolute md:-bottom-[7rem] md:-right-[2rem] animate-slide-up-dynamic z-10 pointer-events-none"')
+    // Floating Stats bar responsive (flush 0px under hero santri image on mobile)
+    .replace('max-w-7xl mx-auto px-8 mt-12 relative z-20', 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-0 md:mt-12 relative z-20')
     .replace('p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-4 divide-x divide-slate-100 dark:divide-[#253447]',
              'p-3.5 sm:p-5 md:p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-0 md:divide-x divide-slate-100 dark:divide-[#253447]')
     .replace(/<div class="px-6 text-center/g, '<div class="px-2 sm:px-4 md:px-6 text-center')
@@ -334,7 +338,7 @@ const publicScriptSnippet = `
     <script src="js/alumni.js?v=66"></script>
     <script src="js/public-cms.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/main.js?v=119"></script>
+    <script src="js/main.js?v=121"></script>
 </body>
 </html>
 `;
