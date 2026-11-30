@@ -302,6 +302,9 @@
                     if (typeof openTahfidzEvaluasiView === 'function') openTahfidzEvaluasiView();
                     else switchTab('tahfidz', false, '/app?tab=tahfidz');
                 } else if (subTab === 'pengaturan' || subTab === 'akun') {
+                    if (window.location.pathname !== '/app/pengaturan' || window.location.search) {
+                        window.history.replaceState({ tab: 'pengaturan' }, '', '/app/pengaturan');
+                    }
                     switchTab('pengaturan', false, '/app/pengaturan');
                 } else if (subTab && document.getElementById('page-' + subTab)) {
                     switchTab(subTab, false);

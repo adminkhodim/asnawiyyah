@@ -53,9 +53,15 @@ const headSnippet = `<!DOCTYPE html>
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         /* Cegah flash Dashboard OverAll Data saat membuka modul spesifik via ?view=... */
         html[data-admin-target-view] #admin-menu-hub { display: none !important; }
+        html:not([data-admin-target-view]) #admin-view-loading { display: none !important; }
     </style>
 </head>
 <body class="bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden">
+    <div id="admin-view-loading" class="fixed inset-0 z-[9998] bg-slate-50 dark:bg-[#0b131e] flex flex-col items-center justify-center gap-3">
+        <img src="assets/img/logo-asnawiyyah.jpg" alt="PPTQ Asnawiyyah" class="w-14 h-14 rounded-2xl object-contain shadow-sm">
+        <div class="w-7 h-7 border-[3px] border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Memuat modul...</p>
+    </div>
 `;
 
 // Helper to extract line slice (1-based line numbers inclusive)
@@ -106,7 +112,7 @@ const scriptSnippet = `
     <script src="js/ppdb.js"></script>
     <script src="js/roles.js?v=67"></script>
     <script src="js/alumni.js?v=66"></script>
-    <script src="js/auth.js?v=116"></script>
+    <script src="js/auth.js?v=125"></script>
     <script src="js/pegawai.js"></script>
     <script src="js/tahfidz.js?v=71"></script>
     <script src="js/tahfidz-evaluasi.js?v=1"></script>
@@ -116,8 +122,8 @@ const scriptSnippet = `
     <script src="js/perpulangan.js?v=66"></script>
     <script src="js/kedisiplinan.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/admin.js?v=120"></script>
-    <script src="js/main.js?v=116"></script>
+    <script src="js/admin.js?v=125"></script>
+    <script src="js/main.js?v=125"></script>
 
     <!-- Inisialisasi Otomatis Portal Admin Desktop -->
     <script>

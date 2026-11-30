@@ -1346,14 +1346,10 @@ function showAdminView(viewName) {
 function backFromAdminModule() {
     const isMobile = window.innerWidth < 1024 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     if (isMobile) {
-        if (typeof showAdminView === 'function') {
-            showAdminView('hub');
-        }
-        if (typeof switchTab === 'function') {
-            switchTab('pengaturan', false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-        }
+        // Cegah kilasan Dashboard OverAll Data (#admin-menu-hub) sebelum berpindah ke /app/pengaturan
+        document.documentElement.setAttribute('data-admin-target-view', 'redirecting');
+        window.location.href = '/app/pengaturan';
+        return;
     }
     // Tampilan Desktop (>= 1024px): Kembali ke Dashboard Utama Admin
     showAdminView('hub');
