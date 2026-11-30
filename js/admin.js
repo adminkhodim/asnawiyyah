@@ -1022,6 +1022,7 @@ document.addEventListener('keydown', function (e) {
 });
 
 function showAdminView(viewName) {
+    document.documentElement.removeAttribute('data-admin-target-view');
     // Guard Navigasi RBAC: Validasi wewenang peran sebelum membuka sub-view
     if (viewName && viewName !== 'hub') {
         const currentRole = (typeof ASNIdentity !== 'undefined' && ASNIdentity.currentRole) ||

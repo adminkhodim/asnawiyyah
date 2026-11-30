@@ -23,10 +23,20 @@
     <!-- Compiled & Minified Tailwind CSS -->
     <link rel="stylesheet" href="css/styles.min.css?v=114">
 
+    <script>
+        (function() {
+            var v = new URLSearchParams(window.location.search).get('view');
+            if (v && v !== 'hub') {
+                document.documentElement.setAttribute('data-admin-target-view', v);
+            }
+        })();
+    </script>
     <style>
         /* Sembunyikan scrollbar bawaan tapi izinkan scroll */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Cegah flash Dashboard OverAll Data saat membuka modul spesifik via ?view=... */
+        html[data-admin-target-view] #admin-menu-hub { display: none !important; }
     </style>
 </head>
 <body class="bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden">
@@ -14916,7 +14926,7 @@
     <script src="js/perpulangan.js?v=66"></script>
     <script src="js/kedisiplinan.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/admin.js?v=88"></script>
+    <script src="js/admin.js?v=120"></script>
     <script src="js/main.js?v=116"></script>
 
     <!-- Inisialisasi Otomatis Portal Admin Desktop -->
