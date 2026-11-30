@@ -15,6 +15,9 @@ function getSlice(start, end) {
 // 1. Head and Header up to line 578
 let headerBlock = getSlice(1, 578);
 
+// Bump CSS version so sw.js never pairs new HTML with stale CSS
+headerBlock = headerBlock.replace('css/styles.min.css?v=107', 'css/styles.min.css?v=114');
+
 // Auto-redirect old installed PWAs (standalone mode opening '/') directly to '/app' without reinstalling!
 headerBlock = headerBlock.replace(
     '<base href="/">',
@@ -147,7 +150,7 @@ desktopBeranda = desktopBeranda
     // Hero section responsive padding & grid
     .replace('pt-12 pb-24 overflow-hidden', 'pt-8 pb-12 md:pt-12 md:pb-24 overflow-hidden')
     .replace('px-6 xl:px-8 grid grid-cols-12 gap-10 items-center', 'px-4 sm:px-6 xl:px-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center')
-    .replace('<div class="col-span-7 space-y-6">', '<div class="col-span-1 md:col-span-7 space-y-4 md:space-y-6">')
+    .replace('<div class="col-span-7 space-y-6">', '<div class="col-span-1 md:col-span-7 space-y-4 md:space-y-6 relative z-20">')
     .replace('text-4xl xl:text-5xl font-extrabold', 'text-3xl sm:text-4xl xl:text-5xl font-extrabold')
     .replace('flex items-center gap-4 pt-2', 'flex flex-wrap items-center gap-3 md:gap-4 pt-2')
     .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="hidden md:flex md:col-span-5 relative justify-end items-end h-[400px]">')

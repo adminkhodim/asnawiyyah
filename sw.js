@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asnawiyyah-cache-v113';
+const CACHE_NAME = 'asnawiyyah-cache-v114';
 
 const PRECACHE_URLS = [
   '/',
@@ -119,9 +119,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 3. Aset Statis (JS, CSS, Gambar, Data Bacaan): CACHE-FIRST (Minimalkan CDN Vercel hingga 95%)
+  // 3. Aset Statis (JS, CSS, Gambar, Data Bacaan): CACHE-FIRST dengan respect query string (?v=) untuk CSS/JS
+  const matchOptions = (url.pathname.endsWith('.css') || url.pathname.endsWith('.js')) ? {} : { ignoreSearch: true };
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(cachedResponse => {
+    caches.match(event.request, matchOptions).then(cachedResponse => {
       if (cachedResponse) {
         return cachedResponse;
       }

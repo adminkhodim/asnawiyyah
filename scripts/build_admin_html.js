@@ -37,7 +37,7 @@ const headSnippet = `<!DOCTYPE html>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="css/styles.min.css?v=107">
+    <link rel="stylesheet" href="css/styles.min.css?v=114">
 
     <style>
         /* Sembunyikan scrollbar bawaan tapi izinkan scroll */

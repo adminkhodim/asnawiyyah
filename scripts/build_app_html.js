@@ -46,13 +46,13 @@ const headSnippet = `<!DOCTYPE html>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="css/styles.min.css?v=107">
+    <link rel="stylesheet" href="css/styles.min.css?v=114">
 
     <style>
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         html, body {
-            overscroll-behavior-y: none;
+            overscroll-behavior-y: auto;
             -webkit-tap-highlight-color: transparent;
         }
     </style>
