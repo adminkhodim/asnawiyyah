@@ -61,7 +61,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="/css/styles.min.css?v=104">
+    <link rel="stylesheet" href="/css/styles.min.css?v=105">
 
     <!-- Anti-Flicker Dark Mode Script -->
     <script>
@@ -1748,10 +1748,12 @@
                 class="text-white p-3.5 sm:p-4 rounded-2xl md:rounded-3xl shadow-md flex items-center justify-between transition-all"
                 style="background: linear-gradient(135deg, #058864 0%, #0d9488 50%, #047857 100%) !important; background-color: #058864 !important; color: #ffffff !important;">
                 <div class="min-w-0 flex-1 pr-2">
-                    <div id="cal-header-masehi" class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate text-white" style="color: #ffffff !important;">
+                    <div id="cal-header-masehi"
+                        class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate text-white" style="color: #ffffff !important;">
                         Ahad Kliwon, 29 November 2026
                     </div>
-                    <div id="cal-header-hijri" class="text-xs sm:text-sm font-semibold text-emerald-100/95 leading-tight mt-0.5 truncate" style="color: #d1fae5 !important;">
+                    <div id="cal-header-hijri"
+                        class="text-xs sm:text-sm font-semibold text-emerald-100/95 leading-tight mt-0.5 truncate" style="color: #d1fae5 !important;">
                         19 Jumadal Akhirah 1448
                     </div>
                 </div>
@@ -1770,10 +1772,12 @@
             </div>
 
             <!-- 2. KOTAK KALENDER UTAMA -->
-            <div class="bg-white dark:bg-[#15202d] p-3 sm:p-5 md:p-6 rounded-2xl md:rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-3 sm:space-y-4">
+            <div
+                class="bg-white dark:bg-[#15202d] p-3 sm:p-5 md:p-6 rounded-2xl md:rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-3 sm:space-y-4">
 
                 <!-- Navigasi Bulan & Tahun Kalender -->
-                <div class="flex items-center justify-between bg-slate-50 dark:bg-[#1c2836] p-1.5 rounded-2xl border border-slate-200/60 dark:border-[#253447]">
+                <div
+                    class="flex items-center justify-between bg-slate-50 dark:bg-[#1c2836] p-1.5 rounded-2xl border border-slate-200/60 dark:border-[#253447]">
                     <button onclick="changeCalMonth(-1)"
                         class="w-8 h-8 bg-white dark:bg-[#253447] hover:bg-slate-200 dark:hover:bg-[#2d4058] text-slate-700 dark:text-slate-300 rounded-xl flex items-center justify-center shadow-xs transition active:scale-90"
                         title="Bulan Sebelumnya">
@@ -1797,7 +1801,8 @@
                 </div>
 
                 <!-- Grid Nama Hari (Ahad sd Sabtu) -->
-                <div class="grid grid-cols-7 gap-1 text-center font-bold text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 py-1.5 border-y border-slate-100 dark:border-[#253447]">
+                <div
+                    class="grid grid-cols-7 gap-1 text-center font-bold text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 py-1.5 border-y border-slate-100 dark:border-[#253447]">
                     <div class="text-red-500 dark:text-red-400">Ahad</div>
                     <div>Senin</div>
                     <div>Selasa</div>
@@ -1832,14 +1837,25 @@
 
                     <!-- TAB 1: AGENDA SAYA -->
                     <div id="cal-tab-content-agenda" class="space-y-3">
-                        <div id="cal-agenda-empty" class="text-center py-6 px-4 bg-slate-50/70 dark:bg-[#1c2836]/40 rounded-2xl border border-dashed border-slate-200 dark:border-[#253447]">
-                            <i class="fa-regular fa-calendar-check text-2xl text-slate-300 dark:text-slate-600 mb-2 block"></i>
-                            <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" id="cal-agenda-empty-text">Belum ada agenda bulan ini</p>
-                            <button type="button" onclick="openModalPengingatSelectedDate()"
-                                class="px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 mx-auto active:scale-95 border border-teal-600 dark:border-emerald-400 text-teal-700 dark:text-emerald-300 bg-white dark:bg-[#1c2836] hover:bg-teal-50 dark:hover:bg-emerald-950/40 shadow-xs">
-                                <i class="fa-solid fa-plus text-xs"></i>
-                                <span id="cal-btn-add-agenda-label">Tambah Agenda 29 November</span>
-                            </button>
+                        <div id="cal-agenda-empty"
+                            class="text-center py-6 px-4 bg-slate-50/70 dark:bg-[#1c2836]/40 rounded-2xl border border-dashed border-slate-200 dark:border-[#253447]">
+                            <i
+                                class="fa-regular fa-calendar-check text-2xl text-slate-300 dark:text-slate-600 mb-2 block"></i>
+                            <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" id="cal-agenda-empty-text">Belum
+                                ada agenda pada tanggal ini</p>
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-sm mx-auto">
+                                <button type="button" onclick="openModalPengingatSelectedDate()"
+                                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 active:scale-95 border border-teal-600 dark:border-emerald-400 text-teal-700 dark:text-emerald-300 bg-white dark:bg-[#1c2836] hover:bg-teal-50 dark:hover:bg-emerald-950/40 shadow-xs">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                    <span id="cal-btn-add-agenda-label">Tambah Agenda 29 November</span>
+                                </button>
+                                <button type="button" onclick="syncFromGoogleCalendar()"
+                                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 active:scale-95 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#1c2836] hover:bg-slate-100 dark:hover:bg-[#253447]"
+                                    title="Tarik pengingat & acara dari Google Calendar Anda">
+                                    <i class="fa-brands fa-google text-amber-500 text-xs"></i>
+                                    <span>Sync Google Calendar</span>
+                                </button>
+                            </div>
                         </div>
                         <div id="cal-agenda-list" class="space-y-2 hidden"></div>
                     </div>
@@ -2330,7 +2346,8 @@
                                     <i class="fa-solid fa-chart-line"></i>
                                 </div>
                                 <span
-                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Evaluasi Tahfidz</span>
+                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Evaluasi
+                                    Tahfidz</span>
                             </button>
 
                             <!-- 7. Keaktifan Asatidz -->
@@ -2353,8 +2370,7 @@
                             </button>
 
                             <!-- 7b. Izin & Badal Asatidz (Pengasuh Restu & Monitoring) -->
-                            <button type="button" data-admin-module="izin-asatidz"
-                                data-role-module="izin-asatidz"
+                            <button type="button" data-admin-module="izin-asatidz" data-role-module="izin-asatidz"
                                 onclick="openAdminModuleFromControlCenter('izin-asatidz')"
                                 class="flex flex-col items-center group transition active:scale-95 text-center relative">
                                 <div
@@ -2364,7 +2380,8 @@
                                         class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-amber-500 text-white text-[9.5px] font-black rounded-full ring-2 ring-white dark:ring-[#15202d] flex items-center justify-center animate-pulse">0</span>
                                 </div>
                                 <span
-                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Izin Asatidz</span>
+                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Izin
+                                    Asatidz</span>
                             </button>
 
                             <!-- 8. PPDB Online -->
@@ -2856,7 +2873,8 @@
                                     <i class="fa-solid fa-chart-line"></i>
                                 </div>
                                 <span
-                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Evaluasi Tahfidz</span>
+                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Evaluasi
+                                    Tahfidz</span>
                             </button>
 
                             <!-- Keaktifan Asatidz (Super Admin & Pengasuh) -->
@@ -2879,8 +2897,7 @@
                             </button>
 
                             <!-- 7b. Izin & Badal Asatidz (Admin Center) -->
-                            <button type="button" data-admin-module="izin-asatidz"
-                                data-role-module="izin-asatidz"
+                            <button type="button" data-admin-module="izin-asatidz" data-role-module="izin-asatidz"
                                 onclick="openAdminModuleFromControlCenter('izin-asatidz')"
                                 class="flex flex-col items-center group transition active:scale-95 text-center relative">
                                 <div
@@ -2890,7 +2907,8 @@
                                         class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-amber-500 text-white text-[9.5px] font-black rounded-full ring-2 ring-white dark:ring-[#15202d] flex items-center justify-center animate-pulse">0</span>
                                 </div>
                                 <span
-                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Izin Asatidz</span>
+                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">Izin
+                                    Asatidz</span>
                             </button>
 
                             <!-- 7. PPDB Online -->
@@ -8210,8 +8228,7 @@
                             <button type="button" onclick="switchTab('beranda', true, '/')"
                                 class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 text-xs font-semibold transition active:scale-95"
                                 title="Lihat Tampilan Website Publik (asnawiyyah.or.id)">
-                                <i
-                                    class="fa-solid fa-globe text-emerald-600 dark:text-emerald-400 text-xs"></i>
+                                <i class="fa-solid fa-globe text-emerald-600 dark:text-emerald-400 text-xs"></i>
                                 <span class="hidden xl:inline">Web Publik</span>
                             </button>
 
@@ -11253,7 +11270,8 @@
                                         <div
                                             class="text-[8px] sm:text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-tight truncate">
                                             <span class="sm:hidden">Tier 1</span><span class="hidden sm:inline">Tier 1
-                                                Pengurus</span></div>
+                                                Pengurus</span>
+                                        </div>
                                         <div id="perpulangan-metric-pengurus"
                                             class="text-sm sm:text-base md:text-lg font-black text-amber-700 dark:text-amber-400 mt-0.5">
                                             0</div>
@@ -11265,7 +11283,8 @@
                                         <div
                                             class="text-[8px] sm:text-[10px] font-bold text-purple-700 dark:text-purple-400 uppercase tracking-tight truncate">
                                             <span class="sm:hidden">Tier 2</span><span class="hidden sm:inline">Tier 2
-                                                Pengasuh</span></div>
+                                                Pengasuh</span>
+                                        </div>
                                         <div id="perpulangan-metric-pengasuh"
                                             class="text-sm sm:text-base md:text-lg font-black text-purple-700 dark:text-purple-400 mt-0.5">
                                             0</div>
@@ -11286,7 +11305,8 @@
                                         <div
                                             class="text-[8px] sm:text-[10px] font-bold text-sky-700 dark:text-sky-400 uppercase tracking-tight truncate">
                                             <span class="sm:hidden">Di Luar</span><span class="hidden sm:inline">Di Luar
-                                                Pondok</span></div>
+                                                Pondok</span>
+                                        </div>
                                         <div id="perpulangan-metric-keluar"
                                             class="text-sm sm:text-base md:text-lg font-black text-sky-700 dark:text-sky-400 mt-0.5">
                                             0</div>
@@ -13692,7 +13712,8 @@
                                                     & Jurnal Setoran</span>
                                                 <span
                                                     class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                                                    <i class="fa-solid fa-book-quran text-[8px] mr-1"></i> Tahfidz Al-Qur'an
+                                                    <i class="fa-solid fa-book-quran text-[8px] mr-1"></i> Tahfidz
+                                                    Al-Qur'an
                                                 </span>
                                             </div>
                                             <h2
@@ -13711,11 +13732,13 @@
                                             <button type="button" id="tahfidz-eval-period-trigger-btn"
                                                 onclick="toggleTahfidzEvalPeriodDropdown(event)"
                                                 class="px-3 py-1.5 bg-white dark:bg-[#16222f] hover:bg-slate-50 dark:hover:bg-[#1c2836] border border-slate-200 dark:border-[#253447] rounded-xl shadow-xs text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 transition active:scale-95 cursor-pointer">
-                                                <span class="text-slate-400 dark:text-slate-400 text-xs">Periode Data</span>
+                                                <span class="text-slate-400 dark:text-slate-400 text-xs">Periode
+                                                    Data</span>
                                                 <span id="tahfidz-eval-period-label-type"
                                                     class="font-extrabold text-slate-900 dark:text-white">Real-time</span>
                                                 <span id="tahfidz-eval-period-label-detail"
-                                                    class="text-slate-600 dark:text-slate-300 font-normal">Hari Ini - Pk 07:00 (GMT+07)</span>
+                                                    class="text-slate-600 dark:text-slate-300 font-normal">Hari Ini - Pk
+                                                    07:00 (GMT+07)</span>
                                                 <i class="fa-regular fa-calendar text-slate-400 text-xs ml-0.5"></i>
                                             </button>
 
@@ -13761,28 +13784,32 @@
                                                                 id="tahfidz-eval-menu-by_day"
                                                                 class="w-full text-left px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1c2836] transition flex items-center justify-between">
                                                                 <span>Per Hari</span>
-                                                                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                                                <i
+                                                                    class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
                                                             </button>
                                                             <button type="button"
                                                                 onclick="selectTahfidzEvalPeriodMenu('by_week')"
                                                                 id="tahfidz-eval-menu-by_week"
                                                                 class="w-full text-left px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1c2836] transition flex items-center justify-between">
                                                                 <span>Per Minggu</span>
-                                                                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                                                <i
+                                                                    class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
                                                             </button>
                                                             <button type="button"
                                                                 onclick="selectTahfidzEvalPeriodMenu('by_month')"
                                                                 id="tahfidz-eval-menu-by_month"
                                                                 class="w-full text-left px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1c2836] transition flex items-center justify-between">
                                                                 <span>Per Bulan</span>
-                                                                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                                                <i
+                                                                    class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
                                                             </button>
                                                             <button type="button"
                                                                 onclick="selectTahfidzEvalPeriodMenu('by_year')"
                                                                 id="tahfidz-eval-menu-by_year"
                                                                 class="w-full text-left px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1c2836] transition flex items-center justify-between">
                                                                 <span>Berdasarkan Tahun</span>
-                                                                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                                                <i
+                                                                    class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
                                                             </button>
                                                         </div>
                                                     </div>
@@ -13816,7 +13843,8 @@
                                         <button type="button" onclick="refreshTahfidzEvaluasiData()"
                                             class="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-[#1c2836] dark:hover:bg-[#253447] text-slate-700 dark:text-slate-300 rounded-xl transition active:scale-95 cursor-pointer"
                                             title="Segarkan Data Evaluasi">
-                                            <i id="btn-refresh-tahfidz-eval-icon" class="fa-solid fa-arrows-rotate text-xs"></i>
+                                            <i id="btn-refresh-tahfidz-eval-icon"
+                                                class="fa-solid fa-arrows-rotate text-xs"></i>
                                         </button>
                                     </div>
                                 </div>
@@ -13824,92 +13852,135 @@
                                 <!-- Ringkasan Metrik / KPI Cards Periode Ini (Berwarna Vibrant Selaras Dashboard Utama & Keaktifan Asatidz) -->
                                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3">
                                     <!-- Stat 1: Total Setoran (Emerald Gradient) -->
-                                    <div class="bg-gradient-to-br from-[#22c55e] to-[#16a34a] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-emerald-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-2 hover:-translate-y-0.5">
+                                    <div
+                                        class="bg-gradient-to-br from-[#22c55e] to-[#16a34a] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-emerald-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-2 hover:-translate-y-0.5">
                                         <div class="flex items-start justify-between">
-                                            <span class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">TOTAL SETORAN</span>
-                                            <div class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
+                                            <span
+                                                class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">TOTAL
+                                                SETORAN</span>
+                                            <div
+                                                class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
                                                 <i class="fa-solid fa-book-bookmark"></i>
                                             </div>
                                         </div>
                                         <div>
                                             <div class="flex items-baseline gap-1.5">
-                                                <h4 id="tahfidz-eval-kpi-total" class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">0</h4>
+                                                <h4 id="tahfidz-eval-kpi-total"
+                                                    class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">
+                                                    0</h4>
                                                 <span class="text-xs font-bold text-white/80">Entri</span>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
-                                            <span id="tahfidz-eval-kpi-sub-total" class="truncate font-normal text-[10px] opacity-90">Periode terpilih</span>
-                                            <span class="px-2 py-0.5 rounded-full bg-white text-emerald-700 font-black shadow-xs shrink-0 text-[9px]">Jurnal</span>
+                                        <div
+                                            class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
+                                            <span id="tahfidz-eval-kpi-sub-total"
+                                                class="truncate font-normal text-[10px] opacity-90">Periode
+                                                terpilih</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded-full bg-white text-emerald-700 font-black shadow-xs shrink-0 text-[9px]">Jurnal</span>
                                         </div>
                                     </div>
 
                                     <!-- Stat 2: Volume Hafalan (Indigo Gradient) -->
-                                    <div class="bg-gradient-to-br from-[#6366f1] to-[#4f46e5] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-indigo-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-3 hover:-translate-y-0.5">
+                                    <div
+                                        class="bg-gradient-to-br from-[#6366f1] to-[#4f46e5] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-indigo-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-3 hover:-translate-y-0.5">
                                         <div class="flex items-start justify-between">
-                                            <span class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">VOLUME HAFALAN</span>
-                                            <div class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
+                                            <span
+                                                class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">VOLUME
+                                                HAFALAN</span>
+                                            <div
+                                                class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
                                                 <i class="fa-solid fa-layer-group"></i>
                                             </div>
                                         </div>
                                         <div>
                                             <div class="flex items-baseline gap-1.5">
-                                                <h4 id="tahfidz-eval-kpi-volume" class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">0</h4>
+                                                <h4 id="tahfidz-eval-kpi-volume"
+                                                    class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">
+                                                    0</h4>
                                                 <span class="text-xs font-bold text-white/80">Halaman</span>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
-                                            <span id="tahfidz-eval-kpi-sub-volume" class="truncate font-normal text-[10px] opacity-90">~ 0.0 Juz disetor</span>
-                                            <span class="px-2 py-0.5 rounded-full bg-white/25 text-white font-bold backdrop-blur-xs shrink-0 text-[9px]">Akumulasi</span>
+                                        <div
+                                            class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
+                                            <span id="tahfidz-eval-kpi-sub-volume"
+                                                class="truncate font-normal text-[10px] opacity-90">~ 0.0 Juz
+                                                disetor</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded-full bg-white/25 text-white font-bold backdrop-blur-xs shrink-0 text-[9px]">Akumulasi</span>
                                         </div>
                                     </div>
 
                                     <!-- Stat 3: Kualitas Nilai (Amber Gradient) -->
-                                    <div class="bg-gradient-to-br from-[#f59e0b] to-[#d97706] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-amber-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-4 hover:-translate-y-0.5">
+                                    <div
+                                        class="bg-gradient-to-br from-[#f59e0b] to-[#d97706] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-amber-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-4 hover:-translate-y-0.5">
                                         <div class="flex items-start justify-between">
-                                            <span class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">KUALITAS NILAI</span>
-                                            <div class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
+                                            <span
+                                                class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">KUALITAS
+                                                NILAI</span>
+                                            <div
+                                                class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
                                                 <i class="fa-solid fa-award"></i>
                                             </div>
                                         </div>
                                         <div>
                                             <div class="flex items-baseline gap-1.5">
-                                                <h4 id="tahfidz-eval-kpi-kualitas" class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">0%</h4>
+                                                <h4 id="tahfidz-eval-kpi-kualitas"
+                                                    class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">
+                                                    0%</h4>
                                                 <span class="text-xs font-bold text-white/80">Mumtaz</span>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
-                                            <span id="tahfidz-eval-kpi-sub-kualitas" class="truncate font-normal text-[10px] opacity-90">Rata-rata kelancaran</span>
-                                            <span class="px-2 py-0.5 rounded-full bg-white/25 text-white font-bold backdrop-blur-xs shrink-0 text-[9px]">Mutqin</span>
+                                        <div
+                                            class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
+                                            <span id="tahfidz-eval-kpi-sub-kualitas"
+                                                class="truncate font-normal text-[10px] opacity-90">Rata-rata
+                                                kelancaran</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded-full bg-white/25 text-white font-bold backdrop-blur-xs shrink-0 text-[9px]">Mutqin</span>
                                         </div>
                                     </div>
 
                                     <!-- Stat 4: Rasio Ziyadah vs Muroja'ah (Sky Gradient) -->
-                                    <div class="bg-gradient-to-br from-[#0284c7] to-[#0369a1] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-sky-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-5 hover:-translate-y-0.5">
+                                    <div
+                                        class="bg-gradient-to-br from-[#0284c7] to-[#0369a1] text-white p-3 md:p-3.5 rounded-2xl shadow-lg shadow-sky-500/20 flex flex-col justify-between space-y-1.5 transition-all duration-300 animate-fade-in-up stagger-5 hover:-translate-y-0.5">
                                         <div class="flex items-start justify-between">
-                                            <span class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">RASIO SETORAN</span>
-                                            <div class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
+                                            <span
+                                                class="text-[11px] font-medium text-white/90 block truncate drop-shadow-2xs">RASIO
+                                                SETORAN</span>
+                                            <div
+                                                class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] shrink-0 backdrop-blur-xs shadow-2xs">
                                                 <i class="fa-solid fa-chart-pie"></i>
                                             </div>
                                         </div>
                                         <div>
                                             <div class="flex items-baseline gap-1.5">
-                                                <h4 id="tahfidz-eval-kpi-rasio" class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">0 Z : 0 M</h4>
+                                                <h4 id="tahfidz-eval-kpi-rasio"
+                                                    class="text-xl md:text-2xl font-black text-white tracking-tight drop-shadow-2xs">
+                                                    0 Z : 0 M</h4>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
-                                            <span id="tahfidz-eval-kpi-sub-rasio" class="truncate font-normal text-[10px] opacity-90">Ziyadah vs Muroja'ah</span>
-                                            <span class="px-2 py-0.5 rounded-full bg-white/25 text-white font-bold backdrop-blur-xs shrink-0 text-[9px]">Keseimbangan</span>
+                                        <div
+                                            class="flex items-center justify-between text-[10px] text-white/90 pt-1 border-t border-white/10">
+                                            <span id="tahfidz-eval-kpi-sub-rasio"
+                                                class="truncate font-normal text-[10px] opacity-90">Ziyadah vs
+                                                Muroja'ah</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded-full bg-white/25 text-white font-bold backdrop-blur-xs shrink-0 text-[9px]">Keseimbangan</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- Toolbar Filter & Pencarian -->
-                                <div class="bg-white dark:bg-[#16222f] p-3 md:p-3.5 rounded-2xl shadow-xs border border-slate-100 dark:border-[#253447] flex flex-wrap items-center justify-between gap-2.5 animate-fade-in-up stagger-3">
+                                <div
+                                    class="bg-white dark:bg-[#16222f] p-3 md:p-3.5 rounded-2xl shadow-xs border border-slate-100 dark:border-[#253447] flex flex-wrap items-center justify-between gap-2.5 animate-fade-in-up stagger-3">
                                     <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[280px]">
                                         <!-- Search Input -->
                                         <div class="relative flex-1 min-w-[180px] max-w-sm">
-                                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                            <input type="text" id="tahfidz-eval-search-input" oninput="onTahfidzEvalSearch(this.value)"
+                                            <i
+                                                class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                            <input type="text" id="tahfidz-eval-search-input"
+                                                oninput="onTahfidzEvalSearch(this.value)"
                                                 placeholder="Cari nama santri, NIS, atau muhafiz..."
                                                 class="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-[#121c27] border border-slate-200 dark:border-[#253447] rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-500">
                                         </div>
@@ -13942,7 +14013,9 @@
                                     </div>
 
                                     <div class="flex items-center gap-2">
-                                        <span id="tahfidz-eval-count-badge" class="text-xs text-slate-500 dark:text-slate-400 font-semibold">0 Entri Setoran</span>
+                                        <span id="tahfidz-eval-count-badge"
+                                            class="text-xs text-slate-500 dark:text-slate-400 font-semibold">0 Entri
+                                            Setoran</span>
                                         <button type="button" onclick="resetTahfidzEvalFilter()"
                                             class="px-2.5 py-1.5 text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-[#1c2836] transition cursor-pointer"
                                             title="Reset Semua Filter">
@@ -13952,11 +14025,13 @@
                                 </div>
 
                                 <!-- Tabel Riwayat Setoran (Tampilan Desktop & Kartu Mobile) -->
-                                <div class="bg-white dark:bg-[#16222f] rounded-2xl shadow-xs border border-slate-100 dark:border-[#253447] overflow-hidden animate-fade-in-up stagger-4">
+                                <div
+                                    class="bg-white dark:bg-[#16222f] rounded-2xl shadow-xs border border-slate-100 dark:border-[#253447] overflow-hidden animate-fade-in-up stagger-4">
                                     <!-- Desktop Table -->
                                     <div class="hidden md:block overflow-x-auto">
                                         <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-                                            <thead class="bg-slate-50 dark:bg-[#121c27] text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-[#253447]">
+                                            <thead
+                                                class="bg-slate-50 dark:bg-[#121c27] text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-[#253447]">
                                                 <tr>
                                                     <th class="px-3 py-3 text-center w-10">No</th>
                                                     <th class="px-3 py-3">Waktu & Sesi</th>
@@ -13970,14 +14045,16 @@
                                                     <th class="px-3 py-3 text-center w-16">Aksi</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="tahfidz-eval-table-body" class="divide-y divide-slate-100 dark:divide-[#253447]">
+                                            <tbody id="tahfidz-eval-table-body"
+                                                class="divide-y divide-slate-100 dark:divide-[#253447]">
                                                 <!-- Rendered dynamically -->
                                             </tbody>
                                         </table>
                                     </div>
 
                                     <!-- Mobile Card List -->
-                                    <div id="tahfidz-eval-mobile-list" class="block md:hidden p-3 space-y-2.5 divide-y divide-slate-100 dark:divide-[#253447]">
+                                    <div id="tahfidz-eval-mobile-list"
+                                        class="block md:hidden p-3 space-y-2.5 divide-y divide-slate-100 dark:divide-[#253447]">
                                         <!-- Rendered dynamically for mobile -->
                                     </div>
 
@@ -13989,11 +14066,14 @@
 
                                     <!-- Empty State -->
                                     <div id="tahfidz-eval-empty" class="hidden py-12 text-center space-y-2">
-                                        <div class="w-12 h-12 bg-slate-100 dark:bg-[#1c2836] text-slate-400 rounded-full flex items-center justify-center mx-auto text-lg">
+                                        <div
+                                            class="w-12 h-12 bg-slate-100 dark:bg-[#1c2836] text-slate-400 rounded-full flex items-center justify-center mx-auto text-lg">
                                             <i class="fa-solid fa-clock-rotate-left"></i>
                                         </div>
-                                        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tidak ada riwayat setoran pada periode ini.</p>
-                                        <p class="text-[11px] text-slate-400">Coba ubah filter periode waktu atau kriteria pencarian di atas.</p>
+                                        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tidak ada
+                                            riwayat setoran pada periode ini.</p>
+                                        <p class="text-[11px] text-slate-400">Coba ubah filter periode waktu atau
+                                            kriteria pencarian di atas.</p>
                                     </div>
                                 </div>
                             </div>
@@ -14504,10 +14584,12 @@
                                         <div>
                                             <div class="flex items-center space-x-2">
                                                 <span
-                                                    class="text-[10px] font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-widest block">Kepegawaian & SDM</span>
+                                                    class="text-[10px] font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-widest block">Kepegawaian
+                                                    & SDM</span>
                                                 <span
                                                     class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
-                                                    <i class="fa-solid fa-handshake text-[8px] mr-1"></i> Izin & Delegasi Badal
+                                                    <i class="fa-solid fa-handshake text-[8px] mr-1"></i> Izin &
+                                                    Delegasi Badal
                                                 </span>
                                             </div>
                                             <h2
@@ -14555,7 +14637,8 @@
                                             </div>
                                             <p id="banner-pengasuh-izin-text"
                                                 class="text-xs text-amber-800/90 dark:text-amber-300/90 mt-0.5">
-                                                Ada permohonan izin mengajar Asatidz yang memerlukan restu Pengasuh untuk mengaktifkan penugasan Badal (pengganti) halaqah santri.
+                                                Ada permohonan izin mengajar Asatidz yang memerlukan restu Pengasuh
+                                                untuk mengaktifkan penugasan Badal (pengganti) halaqah santri.
                                             </p>
                                         </div>
                                     </div>
@@ -14575,19 +14658,26 @@
                                         class="relative overflow-hidden rounded-2xl p-3 md:p-4 text-white shadow-sm flex flex-col justify-between bg-gradient-to-br from-indigo-500 to-indigo-700 animate-fade-in-up stagger-1 min-h-[92px]">
                                         <div class="flex justify-between items-start">
                                             <div class="space-y-0.5">
-                                                <span class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">TOTAL IZIN BULAN INI</span>
+                                                <span
+                                                    class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">TOTAL
+                                                    IZIN BULAN INI</span>
                                                 <div class="flex items-baseline space-x-1.5">
-                                                    <span id="kpi-izin-asatidz-total" class="text-xl md:text-2xl font-black">0</span>
-                                                    <span class="text-[10px] md:text-xs font-semibold opacity-85">Izin</span>
+                                                    <span id="kpi-izin-asatidz-total"
+                                                        class="text-xl md:text-2xl font-black">0</span>
+                                                    <span
+                                                        class="text-[10px] md:text-xs font-semibold opacity-85">Izin</span>
                                                 </div>
                                             </div>
-                                            <div class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+                                            <div
+                                                class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                                                 <i class="fa-solid fa-calendar-check text-xs md:text-sm"></i>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
+                                        <div
+                                            class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
                                             <span>Total database</span>
-                                            <span class="bg-white/20 px-1.5 py-0.5 rounded-full font-bold">Data Induk</span>
+                                            <span class="bg-white/20 px-1.5 py-0.5 rounded-full font-bold">Data
+                                                Induk</span>
                                         </div>
                                     </div>
 
@@ -14596,19 +14686,26 @@
                                         class="relative overflow-hidden rounded-2xl p-3 md:p-4 text-white shadow-sm flex flex-col justify-between bg-gradient-to-br from-amber-500 to-amber-700 animate-fade-in-up stagger-2 min-h-[92px]">
                                         <div class="flex justify-between items-start">
                                             <div class="space-y-0.5">
-                                                <span class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">MENUNGGU RESTU</span>
+                                                <span
+                                                    class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">MENUNGGU
+                                                    RESTU</span>
                                                 <div class="flex items-baseline space-x-1.5">
-                                                    <span id="kpi-izin-asatidz-pending" class="text-xl md:text-2xl font-black">0</span>
-                                                    <span class="text-[10px] md:text-xs font-semibold opacity-85">Menunggu</span>
+                                                    <span id="kpi-izin-asatidz-pending"
+                                                        class="text-xl md:text-2xl font-black">0</span>
+                                                    <span
+                                                        class="text-[10px] md:text-xs font-semibold opacity-85">Menunggu</span>
                                                 </div>
                                             </div>
-                                            <div class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+                                            <div
+                                                class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                                                 <i class="fa-solid fa-hourglass-half text-xs md:text-sm"></i>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
+                                        <div
+                                            class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
                                             <span>Persetujuan Pengasuh</span>
-                                            <span class="bg-white/20 px-1.5 py-0.5 rounded-full font-bold">Pending</span>
+                                            <span
+                                                class="bg-white/20 px-1.5 py-0.5 rounded-full font-bold">Pending</span>
                                         </div>
                                     </div>
 
@@ -14617,19 +14714,26 @@
                                         class="relative overflow-hidden rounded-2xl p-3 md:p-4 text-white shadow-sm flex flex-col justify-between bg-gradient-to-br from-cyan-500 to-blue-600 animate-fade-in-up stagger-3 min-h-[92px]">
                                         <div class="flex justify-between items-start">
                                             <div class="space-y-0.5">
-                                                <span class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">AMANAH BADAL AKTIF</span>
+                                                <span
+                                                    class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">AMANAH
+                                                    BADAL AKTIF</span>
                                                 <div class="flex items-baseline space-x-1.5">
-                                                    <span id="kpi-izin-asatidz-badal" class="text-xl md:text-2xl font-black">0</span>
-                                                    <span class="text-[10px] md:text-xs font-semibold opacity-85">Tugas</span>
+                                                    <span id="kpi-izin-asatidz-badal"
+                                                        class="text-xl md:text-2xl font-black">0</span>
+                                                    <span
+                                                        class="text-[10px] md:text-xs font-semibold opacity-85">Tugas</span>
                                                 </div>
                                             </div>
-                                            <div class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+                                            <div
+                                                class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                                                 <i class="fa-solid fa-handshake text-xs md:text-sm"></i>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
+                                        <div
+                                            class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
                                             <span>Delegasi pengampu halaqah</span>
-                                            <span class="bg-white/20 px-1.5 py-0.5 rounded-full font-bold">Halaqah</span>
+                                            <span
+                                                class="bg-white/20 px-1.5 py-0.5 rounded-full font-bold">Halaqah</span>
                                         </div>
                                     </div>
 
@@ -14638,17 +14742,23 @@
                                         class="relative overflow-hidden rounded-2xl p-3 md:p-4 text-white shadow-sm flex flex-col justify-between bg-gradient-to-br from-emerald-500 to-emerald-700 animate-fade-in-up stagger-4 min-h-[92px]">
                                         <div class="flex justify-between items-start">
                                             <div class="space-y-0.5">
-                                                <span class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">DISETUJUI (QOBUL)</span>
+                                                <span
+                                                    class="text-[10px] md:text-xs font-bold tracking-wide uppercase opacity-90 block">DISETUJUI
+                                                    (QOBUL)</span>
                                                 <div class="flex items-baseline space-x-1.5">
-                                                    <span id="kpi-izin-asatidz-approved" class="text-xl md:text-2xl font-black">0</span>
-                                                    <span class="text-[10px] md:text-xs font-semibold opacity-85">Disetujui</span>
+                                                    <span id="kpi-izin-asatidz-approved"
+                                                        class="text-xl md:text-2xl font-black">0</span>
+                                                    <span
+                                                        class="text-[10px] md:text-xs font-semibold opacity-85">Disetujui</span>
                                                 </div>
                                             </div>
-                                            <div class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
+                                            <div
+                                                class="w-7 h-7 md:w-8 md:h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                                                 <i class="fa-solid fa-circle-check text-xs md:text-sm"></i>
                                             </div>
                                         </div>
-                                        <div class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
+                                        <div
+                                            class="flex items-center justify-between text-[9px] md:text-[10px] font-medium pt-1 border-t border-white/20 mt-1 opacity-90">
                                             <span>Izin resmi terverifikasi</span>
                                             <span class="bg-white/20 px-1.5 py-0.5 rounded-full font-bold">Resmi</span>
                                         </div>
@@ -14656,42 +14766,55 @@
                                 </div>
 
                                 <!-- SUB-NAV TABS & FILTER BAR -->
-                                <div class="bg-white dark:bg-[#16222f] p-3 md:p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-3">
+                                <div
+                                    class="bg-white dark:bg-[#16222f] p-3 md:p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-3">
                                     <!-- TAB NAVIGATION -->
-                                    <div class="flex items-center gap-1.5 border-b border-slate-100 dark:border-[#253447] pb-2 overflow-x-auto no-scrollbar">
-                                        <button type="button" id="tab-btn-izin-page-all" onclick="switchIzinAsatidzPageTab('ALL')"
+                                    <div
+                                        class="flex items-center gap-1.5 border-b border-slate-100 dark:border-[#253447] pb-2 overflow-x-auto no-scrollbar">
+                                        <button type="button" id="tab-btn-izin-page-all"
+                                            onclick="switchIzinAsatidzPageTab('ALL')"
                                             class="izin-page-tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
                                             <i class="fa-solid fa-list-check text-xs"></i>
                                             <span>Semua Permohonan</span>
-                                            <span id="badge-count-izin-page-all" class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-extrabold ml-1">0</span>
+                                            <span id="badge-count-izin-page-all"
+                                                class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-extrabold ml-1">0</span>
                                         </button>
-                                        <button type="button" id="tab-btn-izin-page-approval" onclick="switchIzinAsatidzPageTab('APPROVAL')"
+                                        <button type="button" id="tab-btn-izin-page-approval"
+                                            onclick="switchIzinAsatidzPageTab('APPROVAL')"
                                             class="izin-page-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1c2836] border border-transparent shrink-0">
                                             <i class="fa-solid fa-stamp text-xs text-amber-500"></i>
                                             <span>Menunggu Restu</span>
-                                            <span id="badge-count-izin-page-approval" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-extrabold ml-1">0</span>
+                                            <span id="badge-count-izin-page-approval"
+                                                class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-extrabold ml-1">0</span>
                                         </button>
-                                        <button type="button" id="tab-btn-izin-page-badal" onclick="switchIzinAsatidzPageTab('DELEGATIONS')"
+                                        <button type="button" id="tab-btn-izin-page-badal"
+                                            onclick="switchIzinAsatidzPageTab('DELEGATIONS')"
                                             class="izin-page-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1c2836] border border-transparent shrink-0">
                                             <i class="fa-solid fa-handshake text-xs text-sky-500"></i>
                                             <span>Amanah Badal Halaqah</span>
-                                            <span id="badge-count-izin-page-badal" class="px-1.5 py-0.2 rounded-full text-[10px] bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 font-extrabold ml-1">0</span>
+                                            <span id="badge-count-izin-page-badal"
+                                                class="px-1.5 py-0.2 rounded-full text-[10px] bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 font-extrabold ml-1">0</span>
                                         </button>
-                                        <button type="button" id="tab-btn-izin-page-my" onclick="switchIzinAsatidzPageTab('MY_HISTORY')"
+                                        <button type="button" id="tab-btn-izin-page-my"
+                                            onclick="switchIzinAsatidzPageTab('MY_HISTORY')"
                                             class="izin-page-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1c2836] border border-transparent shrink-0">
                                             <i class="fa-solid fa-clock-rotate-left text-xs text-indigo-500"></i>
                                             <span>Riwayat Izin Saya</span>
-                                            <span id="badge-count-izin-page-my" class="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-extrabold ml-1">0</span>
+                                            <span id="badge-count-izin-page-my"
+                                                class="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-extrabold ml-1">0</span>
                                         </button>
                                     </div>
 
                                     <!-- FILTER & SEARCH BAR -->
-                                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+                                    <div
+                                        class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
                                         <div class="relative flex-1">
-                                            <input type="text" id="izin-page-search-input" oninput="filterIzinAsatidzPageList()"
+                                            <input type="text" id="izin-page-search-input"
+                                                oninput="filterIzinAsatidzPageList()"
                                                 placeholder="Cari nama asatidz, ustadz badal, atau alasan izin..."
                                                 class="w-full pl-9 pr-3.5 py-2 bg-slate-50 dark:bg-[#1c2836] border border-slate-200 dark:border-[#283a4e] rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
-                                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+                                            <i
+                                                class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
                                         </div>
                                         <div class="flex items-center gap-2">
                                             <select id="izin-page-filter-status" onchange="filterIzinAsatidzPageList()"
@@ -14701,7 +14824,8 @@
                                                 <option value="APPROVED">Disetujui (Qobul)</option>
                                                 <option value="REJECTED">Ditolak</option>
                                             </select>
-                                            <select id="izin-page-filter-kategori" onchange="filterIzinAsatidzPageList()"
+                                            <select id="izin-page-filter-kategori"
+                                                onchange="filterIzinAsatidzPageList()"
                                                 class="px-2.5 py-2 bg-slate-50 dark:bg-[#1c2836] border border-slate-200 dark:border-[#283a4e] rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
                                                 <option value="">Semua Kategori</option>
                                                 <option value="SAKIT">Sakit</option>
@@ -16150,7 +16274,8 @@
                                     class="font-bold text-slate-800 dark:text-slate-100 text-lg flex items-center gap-2">
                                     <span
                                         class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">1</span>
-                                    Identitas & Kontak</h3>
+                                    Identitas & Kontak
+                                </h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 pl-8">Masukkan data diri Anda
                                     saat ini.</p>
                             </div>
@@ -16213,7 +16338,8 @@
                                     class="font-bold text-slate-800 dark:text-slate-100 text-lg flex items-center gap-2">
                                     <span
                                         class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">2</span>
-                                    Riwayat & Aktivitas</h3>
+                                    Riwayat & Aktivitas
+                                </h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 pl-8">Riwayat saat di
                                     pesantren dan aktivitas saat ini.</p>
                             </div>
@@ -16301,7 +16427,8 @@
                                     class="font-bold text-slate-800 dark:text-slate-100 text-lg flex items-center gap-2">
                                     <span
                                         class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">3</span>
-                                    Domisili & Peta</h3>
+                                    Domisili & Peta
+                                </h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 pl-8">Bantu kami memetakan
                                     pesebaran alumni.</p>
                             </div>
@@ -23664,25 +23791,34 @@
             <!-- Body -->
             <div class="p-4 space-y-3 text-slate-800 dark:text-slate-100 text-xs">
                 <p class="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">
-                    Pilih penyesuaian hari penanggalan Hijriyah jika terjadi selisih penetapan hasil rukyah hilal Lembaga Falakiyah PBNU:
+                    Pilih penyesuaian hari penanggalan Hijriyah jika terjadi selisih penetapan hasil rukyah hilal
+                    Lembaga Falakiyah PBNU:
                 </p>
                 <div class="space-y-1.5" id="koreksi-hijriyah-options">
-                    <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-[#253447] hover:bg-slate-50 dark:hover:bg-[#1c2836] cursor-pointer transition">
+                    <label
+                        class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-[#253447] hover:bg-slate-50 dark:hover:bg-[#1c2836] cursor-pointer transition">
                         <span class="flex items-center space-x-2">
-                            <input type="radio" name="hijri_offset_radio" value="-1" class="text-teal-600 focus:ring-teal-500">
+                            <input type="radio" name="hijri_offset_radio" value="-1"
+                                class="text-teal-600 focus:ring-teal-500">
                             <span class="font-semibold">-1 Hari (Mundur 1 Hari)</span>
                         </span>
                     </label>
-                    <label class="flex items-center justify-between p-2.5 rounded-xl border border-teal-500/50 bg-teal-50/50 dark:bg-emerald-950/30 hover:bg-teal-50 dark:hover:bg-emerald-950/50 cursor-pointer transition">
+                    <label
+                        class="flex items-center justify-between p-2.5 rounded-xl border border-teal-500/50 bg-teal-50/50 dark:bg-emerald-950/30 hover:bg-teal-50 dark:hover:bg-emerald-950/50 cursor-pointer transition">
                         <span class="flex items-center space-x-2">
-                            <input type="radio" name="hijri_offset_radio" value="0" class="text-teal-600 focus:ring-teal-500">
-                            <span class="font-bold text-teal-800 dark:text-emerald-300">0 Hari (Standar LF PBNU / Default)</span>
+                            <input type="radio" name="hijri_offset_radio" value="0"
+                                class="text-teal-600 focus:ring-teal-500">
+                            <span class="font-bold text-teal-800 dark:text-emerald-300">0 Hari (Standar LF PBNU /
+                                Default)</span>
                         </span>
-                        <span class="text-[9px] bg-teal-100 text-teal-800 dark:bg-emerald-900/60 dark:text-emerald-300 px-1.5 py-0.5 rounded font-bold">Rekomendasi</span>
+                        <span
+                            class="text-[9px] bg-teal-100 text-teal-800 dark:bg-emerald-900/60 dark:text-emerald-300 px-1.5 py-0.5 rounded font-bold">Rekomendasi</span>
                     </label>
-                    <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-[#253447] hover:bg-slate-50 dark:hover:bg-[#1c2836] cursor-pointer transition">
+                    <label
+                        class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-[#253447] hover:bg-slate-50 dark:hover:bg-[#1c2836] cursor-pointer transition">
                         <span class="flex items-center space-x-2">
-                            <input type="radio" name="hijri_offset_radio" value="1" class="text-teal-600 focus:ring-teal-500">
+                            <input type="radio" name="hijri_offset_radio" value="1"
+                                class="text-teal-600 focus:ring-teal-500">
                             <span class="font-semibold">+1 Hari (Maju 1 Hari)</span>
                         </span>
                     </label>
@@ -23724,32 +23860,40 @@
             </div>
             <!-- Body -->
             <div class="p-4 space-y-3 text-slate-700 dark:text-slate-200 text-xs">
-                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
+                <div
+                    class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
                     <h4 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         Penanggalan Hijriyah (Standar LF PBNU)
                     </h4>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Dihitung berdasarkan kriteria visibilitas hilal Imkanur Rukyah MABIMS yang menjadi acuan resmi Lembaga Falakiyah Pengurus Besar Nahdlatul Ulama (LF PBNU) dan Kementerian Agama RI. Angka Arab di pojok kiri atas menunjukkan tanggal Hijriyah.
+                        Dihitung berdasarkan kriteria visibilitas hilal Imkanur Rukyah MABIMS yang menjadi acuan resmi
+                        Lembaga Falakiyah Pengurus Besar Nahdlatul Ulama (LF PBNU) dan Kementerian Agama RI. Angka Arab
+                        di pojok kiri atas menunjukkan tanggal Hijriyah.
                     </p>
                 </div>
-                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
+                <div
+                    class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
                     <h4 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                         Siklus Pasaran Jawa (Pancawara)
                     </h4>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Mengikuti siklus 5 hari tradisi Jawa: <b>Legi, Pahing, Pon, Wage, Kliwon</b>. Menjadi rujukan utama tradisi pesantren nusantara untuk jadwal sambangan, sorogan, dan roan santri.
+                        Mengikuti siklus 5 hari tradisi Jawa: <b>Legi, Pahing, Pon, Wage, Kliwon</b>. Menjadi rujukan
+                        utama tradisi pesantren nusantara untuk jadwal sambangan, sorogan, dan roan santri.
                     </p>
                 </div>
-                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
+                <div
+                    class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
                     <h4 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-teal-500"></span>
                         Indikator Ibadah Puasa & Hari Besar
                     </h4>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1"></span> Dot Kuning: Puasa Sunnah (Ayyamul Bidh / Senin-Kamis).<br>
-                        <span class="inline-block w-2 h-2 rounded-full bg-sky-500 mr-1"></span> Dot Biru: Hari Besar Islam & Agenda Khusus Pesantren.
+                        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1"></span> Dot Kuning: Puasa
+                        Sunnah (Ayyamul Bidh / Senin-Kamis).<br>
+                        <span class="inline-block w-2 h-2 rounded-full bg-sky-500 mr-1"></span> Dot Biru: Hari Besar
+                        Islam & Agenda Khusus Pesantren.
                     </p>
                 </div>
                 <button type="button" onclick="closeModalInfoKalender()"
@@ -24003,7 +24147,8 @@
                             </h5>
                             <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                                 <li>Buka link <strong>https://asnawiyyah.or.id</strong> wajib menggunakan browser
-                                    <strong>Safari</strong> (bukan Chrome/browser lain).</li>
+                                    <strong>Safari</strong> (bukan Chrome/browser lain).
+                                </li>
                                 <li>Klik tombol <strong>Bagikan / Share</strong> (ikon kotak dengan tanda panah mengarah
                                     ke atas ⎋) di bagian tengah bawah layar.</li>
                                 <li>Gulir ke bawah pada menu yang muncul, lalu pilih menu: <strong
@@ -24455,7 +24600,7 @@
     <script src="data-qasidah-burdah.js"></script>
     <script src="data-tahlil-yasin.js"></script>
     <script src="data-manaqib.js"></script>
-    <script src="js/api.js?v=104"></script>
+    <script src="js/api.js?v=105"></script>
     <script src="js/db-adapter.js?v=60"></script>
     <script src="js/data-programs.js"></script>
 

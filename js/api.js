@@ -3767,6 +3767,110 @@
             };
         }
 
+        // ==================== PENYIMPANAN AGENDA PRIBADI & GOOGLE SYNC ====================
+        function getMyLocalAgendas() {
+            try {
+                return JSON.parse(localStorage.getItem('asnawiyyah_agenda_saya') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveMyLocalAgenda(agenda) {
+            const list = getMyLocalAgendas();
+            list.unshift(agenda);
+            localStorage.setItem('asnawiyyah_agenda_saya', JSON.stringify(list));
+        }
+
+        function deleteMyLocalAgenda(id) {
+            const list = getMyLocalAgendas().filter(a => a.id !== id);
+            localStorage.setItem('asnawiyyah_agenda_saya', JSON.stringify(list));
+            const y = currentCalDate.getFullYear();
+            const m = currentCalDate.getMonth();
+            const targetDate = new Date(y, m, selectedCalDay);
+            selectCalDate(y, m, selectedCalDay, getPasaranJawa(targetDate), targetDate.getDay());
+            renderCalendar();
+            if (typeof showToast === 'function') {
+                showToast("🗑️ Agenda berhasil dihapus.");
+            }
+        }
+
+        function getMyGoogleEvents(year, month) {
+            try {
+                return JSON.parse(localStorage.getItem(`asnawiyyah_gcal_events_${year}_${month}`) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function syncFromGoogleCalendar() {
+            const GOOGLE_CLIENT_ID = "967127815898-6padn433letamnjfuacb5eg8pnv728p4.apps.googleusercontent.com";
+            if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
+                if (typeof showToast === 'function') {
+                    showToast("⚠️ Layanan Google Identity sedang memuat. Coba beberapa saat lagi.");
+                }
+                return;
+            }
+
+            try {
+                const tokenClient = google.accounts.oauth2.initTokenClient({
+                    client_id: GOOGLE_CLIENT_ID,
+                    scope: 'https://www.googleapis.com/auth/calendar.events.readonly',
+                    callback: async (resp) => {
+                        if (resp.error) {
+                            if (typeof showToast === 'function') {
+                                showToast("⚠️ Izin sinkronisasi Google Calendar dibatalkan.");
+                            }
+                            return;
+                        }
+                        if (typeof showToast === 'function') {
+                            showToast("🔄 Mengambil jadwal dari Google Calendar...");
+                        }
+                        try {
+                            const year = currentCalDate.getFullYear();
+                            const month = currentCalDate.getMonth();
+                            const timeMin = new Date(year, month, 1).toISOString();
+                            const lastDay = new Date(year, month + 1, 0).getDate();
+                            const timeMax = new Date(year, month, lastDay, 23, 59, 59).toISOString();
+
+                            const res = await fetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events?timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}&singleEvents=true&orderBy=startTime`, {
+                                headers: { 'Authorization': `Bearer ${resp.access_token}` }
+                            });
+                            if (!res.ok) throw new Error("Status " + res.status);
+                            const data = await res.json();
+                            const gEvents = (data.items || []).map(item => ({
+                                id: item.id,
+                                judul: item.summary || 'Agenda Google',
+                                tanggal: item.start?.dateTime ? item.start.dateTime.substring(0, 10) : item.start?.date,
+                                jam: item.start?.dateTime ? item.start.dateTime.substring(11, 16) : 'Sepanjang Hari',
+                                isAllDay: !item.start?.dateTime,
+                                catatan: item.description || '',
+                                source: 'google',
+                                link: item.htmlLink || 'https://calendar.google.com'
+                            }));
+
+                            localStorage.setItem(`asnawiyyah_gcal_events_${year}_${month}`, JSON.stringify(gEvents));
+                            if (typeof showToast === 'function') {
+                                showToast(`✅ Berhasil menyinkronkan ${gEvents.length} agenda dari Google Calendar!`);
+                            }
+                            renderCalendar();
+                        } catch (err) {
+                            console.error("GCal fetch error:", err);
+                            if (typeof showToast === 'function') {
+                                showToast("⚠️ Gagal mengambil agenda: " + err.message);
+                            }
+                        }
+                    }
+                });
+                tokenClient.requestAccessToken({ prompt: '' });
+            } catch (initErr) {
+                console.error("OAuth init error:", initErr);
+                if (typeof showToast === 'function') {
+                    showToast("⚠️ Izinkan pop-up peramban untuk otentikasi Google.");
+                }
+            }
+        }
+
         // ==================== TABS SWITCHER ALA NU ONLINE ====================
         function switchCalTab(tabName) {
             activeCalTab = tabName;
@@ -3840,6 +3944,8 @@
             const today = new Date();
             const eventsInMonth = [];
             const fastingInMonth = [];
+            const allLocalAgendas = getMyLocalAgendas();
+            const allGoogleAgendas = getMyGoogleEvents(year, month);
 
             // Pastikan selectedCalDay berada dalam rentang bulan aktif
             if (selectedCalDay > lastDate) selectedCalDay = 1;
@@ -3851,6 +3957,10 @@
                 const calInfo = getIslamicCalendarInfo(thisDate);
                 const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
                 const isSelected = day === selectedCalDay;
+
+                const pad = n => String(n).padStart(2, '0');
+                const thisDateStr = `${year}-${pad(month + 1)}-${pad(day)}`;
+                const hasPersonalAgenda = allLocalAgendas.some(a => a.tanggal === thisDateStr) || allGoogleAgendas.some(a => a.tanggal === thisDateStr);
 
                 // Koleksi Agenda & Hari Besar Bulan Ini
                 if (calInfo.holiday) {
@@ -3896,20 +4006,21 @@
                     });
                 }
 
-                // Dot Indikator ala NU Online (Kuning: Puasa, Biru: Agenda/Hari Besar)
+                // Dot Indikator ala NU Online (Kuning: Puasa, Biru: Hari Besar, Emerald: Agenda Saya)
+                const dots = [];
+                if (calInfo.fastingInfo) {
+                    dots.push(`<span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" title="${calInfo.fastingInfo.name}"></span>`);
+                }
+                if (calInfo.holiday || calInfo.national) {
+                    dots.push(`<span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" title="${calInfo.holiday ? calInfo.holiday.title : calInfo.national.title}"></span>`);
+                }
+                if (hasPersonalAgenda) {
+                    dots.push(`<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="Agenda Saya"></span>`);
+                }
+
                 let dotHtml = '';
-                if (calInfo.fastingInfo && (calInfo.holiday || calInfo.national)) {
-                    // Tampilkan 2 dot berdampingan jika ada agenda sekaligus puasa
-                    dotHtml = `
-                        <div class="flex items-center gap-0.5 mt-0.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" title="${calInfo.fastingInfo.name}"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" title="${calInfo.holiday ? calInfo.holiday.title : calInfo.national.title}"></span>
-                        </div>
-                    `;
-                } else if (calInfo.fastingInfo) {
-                    dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-0.5 shrink-0" title="${calInfo.fastingInfo.name}"></span>`;
-                } else if (calInfo.holiday || calInfo.national) {
-                    dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-0.5 shrink-0" title="${calInfo.holiday ? calInfo.holiday.title : calInfo.national.title}"></span>`;
+                if (dots.length > 0) {
+                    dotHtml = `<div class="flex items-center gap-0.5 mt-0.5">${dots.join('')}</div>`;
                 } else {
                     dotHtml = `<span class="w-1.5 h-1.5 inline-block mt-0.5"></span>`;
                 }
@@ -4086,34 +4197,138 @@
                 addAgendaLabel.innerText = `Tambah Agenda ${day} ${bulan}`;
             }
 
-            // 3. Muat Agenda yang cocok pada tanggal terpilih
+            // 3. Muat Agenda yang cocok pada tanggal terpilih (Lokal + Google + Hari Besar + Puasa)
             const agendaEmpty = document.getElementById('cal-agenda-empty');
             const agendaList = document.getElementById('cal-agenda-list');
             const emptyText = document.getElementById('cal-agenda-empty-text');
 
-            const eventsOnDay = [];
-            if (info.holiday) eventsOnDay.push(info.holiday);
-            if (info.national) eventsOnDay.push(info.national);
-            if (info.fastingInfo) eventsOnDay.push({ title: info.fastingInfo.name, desc: `Jadwal Puasa ${info.fastingInfo.tag}`, type: 'fasting' });
+            const pad = n => String(n).padStart(2, '0');
+            const targetDateStr = `${year}-${pad(month + 1)}-${pad(day)}`;
 
-            if (eventsOnDay.length > 0 && agendaList) {
+            const localAgendas = getMyLocalAgendas().filter(a => a.tanggal === targetDateStr);
+            const googleAgendas = getMyGoogleEvents(year, month).filter(a => a.tanggal === targetDateStr);
+
+            const allEventsOnDay = [];
+
+            // a. Agenda Pribadi Santri / Wali (Tersimpan Lokal)
+            localAgendas.forEach(a => {
+                allEventsOnDay.push({
+                    id: a.id,
+                    title: a.judul,
+                    desc: `${a.jam || 'Sepanjang Hari'}${a.catatan ? ' • ' + a.catatan : ''}`,
+                    badgeText: "Agenda Saya",
+                    badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+                    isLocal: true,
+                    agendaObj: a
+                });
+            });
+
+            // b. Agenda dari Google Calendar API
+            googleAgendas.forEach(g => {
+                allEventsOnDay.push({
+                    id: g.id,
+                    title: g.judul,
+                    desc: `${g.jam || 'Sepanjang Hari'}${g.catatan ? ' • ' + g.catatan : ''}`,
+                    badgeText: "Google Calendar",
+                    badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+                    isGoogle: true,
+                    link: g.link
+                });
+            });
+
+            // c. Hari Besar Islam & Nasional
+            if (info.holiday) {
+                allEventsOnDay.push({
+                    title: info.holiday.title,
+                    desc: info.holiday.desc,
+                    badgeText: "Hari Besar Islam",
+                    badgeClass: "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300",
+                    isHoliday: true
+                });
+            }
+            if (info.national) {
+                allEventsOnDay.push({
+                    title: info.national.title,
+                    desc: info.national.desc,
+                    badgeText: "Agenda Nasional",
+                    badgeClass: "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300",
+                    isNational: true
+                });
+            }
+
+            // d. Puasa Sunnah
+            if (info.fastingInfo) {
+                allEventsOnDay.push({
+                    title: info.fastingInfo.name,
+                    desc: `Jadwal Puasa ${info.fastingInfo.tag}`,
+                    badgeText: "Puasa Sunnah",
+                    badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+                    isFasting: true
+                });
+            }
+
+            if (allEventsOnDay.length > 0 && agendaList) {
                 if (agendaEmpty) agendaEmpty.classList.add('hidden');
                 agendaList.classList.remove('hidden');
-                agendaList.innerHTML = eventsOnDay.map(ev => `
-                    <div class="p-3 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] flex items-center justify-between">
-                        <div>
-                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">${ev.title}</h4>
-                            <p class="text-[10px] text-slate-400 mt-0.5">${ev.desc || ''}</p>
+                agendaList.innerHTML = `
+                    <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-100 dark:border-[#253447]">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                            Agenda ${hari} ${pasaran}, ${day} ${bulan} (${allEventsOnDay.length})
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openModalPengingatSelectedDate()" class="text-[11px] font-bold text-teal-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-plus text-[10px]"></i> Tambah
+                            </button>
+                            <span class="text-slate-300 dark:text-slate-600">•</span>
+                            <button type="button" onclick="syncFromGoogleCalendar()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1">
+                                <i class="fa-brands fa-google text-amber-500 text-[10px]"></i> Sync
+                            </button>
                         </div>
-                        <button type="button" onclick="openModalPengingatSelectedDate()" class="text-xs text-teal-600 dark:text-emerald-400 font-bold hover:underline">
-                            + Tambah Pengingat
-                        </button>
                     </div>
-                `).join('');
+                    <div class="space-y-2">
+                        ${allEventsOnDay.map(ev => `
+                            <div class="p-3 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] flex items-center justify-between space-x-3 transition hover:border-teal-500/30">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">${escapeHtml(ev.title)}</h4>
+                                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md ${ev.badgeClass}">${ev.badgeText}</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">${escapeHtml(ev.desc || '')}</p>
+                                </div>
+                                <div class="flex items-center space-x-1 shrink-0">
+                                    ${ev.isLocal ? `
+                                        <button type="button" onclick="saveEventToPersonalCalendar('${escapeHtml(ev.title)}', '${escapeHtml(ev.desc || '')}', ${year}, ${month}, ${day})"
+                                            class="p-1.5 rounded-xl bg-white dark:bg-[#253447] hover:bg-teal-50 text-slate-400 hover:text-teal-700 border border-slate-200/70 dark:border-slate-700 transition"
+                                            title="Ekspor / Buka di Google Calendar">
+                                            <i class="fa-brands fa-google text-xs text-amber-500"></i>
+                                        </button>
+                                        <button type="button" onclick="deleteMyLocalAgenda('${ev.id}')"
+                                            class="p-1.5 rounded-xl bg-white dark:bg-[#253447] hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/70 dark:border-slate-700 transition"
+                                            title="Hapus agenda ini">
+                                            <i class="fa-regular fa-trash-can text-xs"></i>
+                                        </button>
+                                    ` : ev.isGoogle ? `
+                                        <a href="${ev.link || 'https://calendar.google.com'}" target="_blank" rel="noopener noreferrer"
+                                            class="p-1.5 rounded-xl bg-white dark:bg-[#253447] hover:bg-amber-50 text-slate-400 hover:text-amber-600 border border-slate-200/70 dark:border-slate-700 transition flex items-center justify-center"
+                                            title="Buka di Google Calendar">
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-amber-500"></i>
+                                        </a>
+                                    ` : `
+                                        <button type="button" onclick="saveEventToPersonalCalendar('${escapeHtml(ev.title)}', '${escapeHtml(ev.desc || '')}', ${year}, ${month}, ${day})"
+                                            class="p-1.5 rounded-xl bg-white dark:bg-[#253447] hover:bg-teal-50 text-slate-400 hover:text-teal-700 border border-slate-200/70 dark:border-slate-700 transition"
+                                            title="Pasang Pengingat di Google Calendar">
+                                            <i class="fa-solid fa-bell text-xs text-teal-600"></i>
+                                        </button>
+                                    `}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
             } else {
                 if (agendaEmpty) agendaEmpty.classList.remove('hidden');
                 if (agendaList) agendaList.classList.add('hidden');
-                if (emptyText) emptyText.innerText = `Belum ada agenda khusus pada ${hari} ${pasaran}, ${day} ${bulan}`;
+                if (emptyText) emptyText.innerText = `Belum ada agenda pada ${hari} ${pasaran}, ${day} ${bulan}`;
             }
 
             // Re-render visual highlight pada grid tanggal
@@ -4397,6 +4612,20 @@
             if (catatan) fullDesc += `Catatan: ${catatan}\n\n`;
             fullDesc += `Waktu Alarm: ${alarmLabel}\nLokasi: ${loc}`;
 
+            // Simpan otomatis ke penyimpanan lokal Asnawiyyah (Tab Agenda Saya)
+            const newAgenda = {
+                id: 'agenda_' + Date.now(),
+                judul: judul,
+                tanggal: tanggal,
+                jam: isAllDay ? 'Sepanjang Hari' : jam,
+                isAllDay: isAllDay,
+                alarmMins: alarmMins,
+                catatan: catatan,
+                source: 'local',
+                createdAt: new Date().toISOString()
+            };
+            saveMyLocalAgenda(newAgenda);
+
             if (exportType === 'gcal') {
                 let startStr = '';
                 let endStr = '';
@@ -4416,8 +4645,11 @@
                 const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(judul)}&dates=${startStr}/${endStr}&details=${encodeURIComponent(fullDesc)}&location=${encodeURIComponent(loc)}`;
                 window.open(gcalUrl, '_blank');
                 closeModalPengingatPribadi();
+                const targetDate = new Date(y, m - 1, d);
+                selectCalDate(y, m - 1, d, getPasaranJawa(targetDate), targetDate.getDay());
+                renderCalendar();
                 if (typeof showToast === 'function') {
-                    showToast("📅 Membuka Google Calendar untuk menyimpan pengingat...");
+                    showToast("✅ Agenda tersimpan di web dan dibuka di Google Calendar!");
                 }
             } else if (exportType === 'ics') {
                 const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -4536,6 +4768,11 @@
         window.submitPengingatPribadi = submitPengingatPribadi;
         window.toggleCalendarSyncBar = toggleCalendarSyncBar;
         window.initCalendarSyncToggle = initCalendarSyncToggle;
+        window.getMyLocalAgendas = getMyLocalAgendas;
+        window.saveMyLocalAgenda = saveMyLocalAgenda;
+        window.deleteMyLocalAgenda = deleteMyLocalAgenda;
+        window.getMyGoogleEvents = getMyGoogleEvents;
+        window.syncFromGoogleCalendar = syncFromGoogleCalendar;
 
         // =====================================================================
         // MODUL 20: IZIN & PERPULANGAN SANTRI (API CLIENT ADAPTER)

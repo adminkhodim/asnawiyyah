@@ -1,11 +1,11 @@
 {
-    "version": "2.7.1",
-    "buildTime": "2026-11-29T23:30:00+07:00",
-    "title": "Penyempurnaan Kalender Tri-Sistem Presisi Ala NU Online (3-Tab & Vibrant Emerald Bar)",
+    "version": "2.7.2",
+    "buildTime": "2026-11-30T09:15:00+07:00",
+    "title": "Sinkronisasi Google Calendar API & Persistensi Agenda Pribadi",
     "highlights": [
-        "Header Kalender Hijau Emerald Presisi ala NU Online (#058864) dengan informasi penanggalan Masehi, Pasaran, dan Hijriyah LF PBNU",
-        "Sistem 3 Tab interaktif (Agenda Saya, Hari Besar, Puasa) yang sinkron langsung dengan tanggal dan bulan kalender aktif",
-        "Visual seleksi tanggal presisi: border 2px emerald (#058864) dengan latar soft mint green dan penanda warna Ahad (merah) serta Jumat (hijau)",
-        "Pembaruan Service Worker cache (v104) dan cache-busting aset untuk menjamin tampilan terbaru langsung aktif di seluruh browser & PWA"
+        "Persistensi otomatis agenda pribadi ke Tab [Agenda Saya] saat membuat pengingat kalender",
+        "Integrasi tombol [🔄 Sync Google Calendar] menggunakan Google Identity & Calendar API untuk menarik agenda pribadi",
+        "Penanda dot hijau/emerald khusus pada grid kalender untuk tanggal yang memiliki agenda pribadi atau Google Calendar",
+        "Pembaruan Service Worker cache (v105) dan cache-busting aset"
     ]
 }
