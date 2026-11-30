@@ -89,7 +89,7 @@ const modalParts = [
 const scriptSnippet = `
     <!-- ================= JAVASCRIPT DEPENDENCIES KHUSUS ADMIN ================= -->
     <script src="js/pwa.js"></script>
-    <script src="js/api.js?v=107"></script>
+    <script src="js/api.js?v=115"></script>
     <script src="js/db-adapter.js?v=60"></script>
     <script src="js/data-programs.js"></script>
     <script src="js/programs.js"></script>
