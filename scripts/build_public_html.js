@@ -326,7 +326,7 @@ const publicScriptSnippet = `
     <script src="js/alumni.js?v=66"></script>
     <script src="js/public-cms.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/main.js?v=90"></script>
+    <script src="js/main.js?v=116"></script>
 </body>
 </html>
 `;

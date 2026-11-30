@@ -433,13 +433,25 @@
         }
 
         function switchTab(tabId, updateUrl = true, customUrl = null) {
-            // Cross-Page Modular Bridge: jika tab target tidak ada di dokumen HTML saat ini, alihkan ke halaman modularnya
+            // Universal Cross-Page Modular Bridge: jika tab target tidak ada di dokumen HTML saat ini, alihkan ke halaman modularnya
             if (tabId === 'admin' && !document.getElementById('page-admin')) {
                 window.location.href = '/admin';
                 return;
             }
-            const ibadahTabs = ['ibadah', 'jadwal-sholat', 'kompas-kiblat', 'wirid-hub', 'manaqib', 'doa-hub', 'tutorial-ibadah-hub', 'maulid-hub', 'quran-index', 'quran-detail', 'quran-page', 'maulid-index', 'maulid-detail', 'burdah-index', 'burdah-detail', 'tahlil-yasin'];
-            if (ibadahTabs.includes(tabId) && !document.getElementById('page-' + tabId)) {
+            if (!document.getElementById('page-' + tabId)) {
+                if (customUrl && (customUrl === '/' || customUrl.startsWith('/app') || customUrl.startsWith('/admin'))) {
+                    window.location.href = customUrl;
+                    return;
+                }
+                const ibadahTabs = ['ibadah', 'jadwal-sholat', 'kompas-kiblat', 'wirid-hub', 'manaqib', 'doa-hub', 'tutorial-ibadah-hub', 'maulid-hub', 'quran-index', 'quran-detail', 'quran-page', 'maulid-index', 'maulid-detail', 'burdah-index', 'burdah-detail', 'tahlil-yasin'];
+                if (ibadahTabs.includes(tabId)) {
+                    window.location.href = '/app?tab=' + encodeURIComponent(tabId);
+                    return;
+                }
+                if (window.location.pathname.startsWith('/admin')) {
+                    window.location.href = (tabId === 'pengaturan') ? '/app?tab=pengaturan' : '/';
+                    return;
+                }
                 window.location.href = '/app?tab=' + encodeURIComponent(tabId);
                 return;
             }

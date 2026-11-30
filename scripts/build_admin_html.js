@@ -96,7 +96,7 @@ const scriptSnippet = `
     <script src="js/ppdb.js"></script>
     <script src="js/roles.js?v=67"></script>
     <script src="js/alumni.js?v=66"></script>
-    <script src="js/auth.js?v=87"></script>
+    <script src="js/auth.js?v=116"></script>
     <script src="js/pegawai.js"></script>
     <script src="js/tahfidz.js?v=71"></script>
     <script src="js/tahfidz-evaluasi.js?v=1"></script>
@@ -107,7 +107,7 @@ const scriptSnippet = `
     <script src="js/kedisiplinan.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
     <script src="js/admin.js?v=88"></script>
-    <script src="js/main.js?v=90"></script>
+    <script src="js/main.js?v=116"></script>
 
     <!-- Inisialisasi Otomatis Portal Admin Desktop -->
     <script>

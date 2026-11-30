@@ -1181,7 +1181,7 @@ const ASNIdentity = {
                 }
             }
         } else if (isAsnAdminRole(this.currentRole)) {
-            if (window.innerWidth >= 768) {
+            if (window.innerWidth >= 768 && document.getElementById('page-admin') && !window.location.pathname.startsWith('/app')) {
                 const pagePengaturan = document.getElementById('page-pengaturan');
                 if (pagePengaturan && !pagePengaturan.classList.contains('hidden')) {
                     setTimeout(() => {
@@ -2294,10 +2294,7 @@ async function handleAdminVerifyOtp(e) {
                     showToast(`Ahlan wa Sahlan, ${result.admin?.name || 'Pengasuh'}`);
                 }
                 setTimeout(() => {
-                    if (typeof switchTab === 'function') switchTab('admin', true);
-                    if (typeof showAdminView === 'function') showAdminView('hub');
-                    if (typeof applyAdminRoleVisibility === 'function') applyAdminRoleVisibility('PENGASUH');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    navigateAfterAdminOrPengasuhLogin('PENGASUH');
                 }, 100);
             } else {
                 ASNIdentity.setAdminSession(result.token, result.admin);
@@ -2306,10 +2303,7 @@ async function handleAdminVerifyOtp(e) {
                     showToast('Login Pengelola Berhasil!');
                 }
                 setTimeout(() => {
-                    if (typeof switchTab === 'function') switchTab('admin', true);
-                    if (typeof showAdminView === 'function') showAdminView('hub');
-                    if (typeof applyAdminRoleVisibility === 'function') applyAdminRoleVisibility(role);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    navigateAfterAdminOrPengasuhLogin(role);
                 }, 100);
             }
         } else {
@@ -3111,6 +3105,23 @@ function togglePintuAksesResmi() {
     }
 }
 
+function navigateAfterAdminOrPengasuhLogin(role) {
+    const hasAdminPage = !!document.getElementById('page-admin');
+    const isAppContext = window.location.pathname.startsWith('/app') || !hasAdminPage;
+
+    if (isAppContext) {
+        if (typeof switchTab === 'function') switchTab('pengaturan', false);
+        if (typeof applyAdminRoleVisibility === 'function') applyAdminRoleVisibility(role);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+
+    if (typeof switchTab === 'function') switchTab('admin', true);
+    if (typeof showAdminView === 'function') showAdminView('hub');
+    if (typeof applyAdminRoleVisibility === 'function') applyAdminRoleVisibility(role);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function openAdminModuleFromControlCenter(viewName) {
     const currentRole = (typeof ASNIdentity !== 'undefined' && ASNIdentity.currentRole) || 
                         sessionStorage.getItem('asnawiyyah_admin_role') || 'ADMIN';
@@ -3398,24 +3409,16 @@ async function handleCredentialResponse(response) {
                 if (typeof closePengasuhAuthModal === 'function') closePengasuhAuthModal();
                 if (typeof showToast === 'function') showToast(`Ahlan wa Sahlan, ${ssoResult.identity?.name || 'Pengasuh'}`);
                 
-                // Langsung arahkan masuk ke tampilan Dashboard Eksekutif Dewan Masyayikh
                 setTimeout(() => {
-                    if (typeof switchTab === 'function') switchTab('admin', true);
-                    if (typeof showAdminView === 'function') showAdminView('hub');
-                    if (typeof applyAdminRoleVisibility === 'function') applyAdminRoleVisibility('PENGASUH');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    navigateAfterAdminOrPengasuhLogin('PENGASUH');
                 }, 100);
             } else if (isAsnAdminRole(role)) {
                 ASNIdentity.setAdminSession(ssoResult.token, ssoResult.admin || ssoResult.identity);
                 if (typeof closeAdminAuthModal === 'function') closeAdminAuthModal();
                 if (typeof showToast === 'function') showToast(`Ahlan wa Sahlan, ${ssoResult.identity?.name || ssoResult.admin?.name || 'Pengelola'}`);
                 
-                // Langsung arahkan masuk ke Dashboard Admin (baik mobile maupun desktop)
                 setTimeout(() => {
-                    if (typeof switchTab === 'function') switchTab('admin', true);
-                    if (typeof showAdminView === 'function') showAdminView('hub');
-                    if (typeof applyAdminRoleVisibility === 'function') applyAdminRoleVisibility(role);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    navigateAfterAdminOrPengasuhLogin(role);
                 }, 100);
             } else if (role === 'WALI_SANTRI') {
                 let finalStudents = ssoResult.students || [];
