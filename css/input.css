@@ -131,15 +131,15 @@ html.dark option {
 /* PROTEKSI MUTLAK ISOLASI LAYOUT DESKTOP VS MOBILE (ANTI-LEAKAGE)           */
 /* ========================================================================= */
 @media (min-width: 768px) {
-  #beranda-mobile-section,
-  #main-mobile-header,
-  #mobile-bottom-nav {
+  body:not([data-app-mode="APP"]) #beranda-mobile-section,
+  body:not([data-app-mode="APP"]) #main-mobile-header,
+  body:not([data-app-mode="APP"]) #mobile-bottom-nav {
     display: none !important;
   }
-  #beranda-desktop-section {
+  body:not([data-app-mode="APP"]) #beranda-desktop-section {
     display: block !important;
   }
-  #account-state-admin {
+  body:not([data-app-mode="APP"]) #account-state-admin {
     display: none !important;
   }
 }

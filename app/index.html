@@ -27,7 +27,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="css/styles.min.css?v=114">
+    <link rel="stylesheet" href="css/styles.min.css?v=117">
 
     <style>
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -38,11 +38,12 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+<body data-app-mode="APP" class="bg-slate-200 dark:bg-[#050a0f] text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden min-h-screen">
+<div class="w-full max-w-md mx-auto min-h-screen bg-slate-50 dark:bg-[#0b131e] shadow-2xl flex flex-col relative">
 
     <!-- ==================== HEADER MOBILE (Sembunyi di PC) ==================== -->
     <header id="main-mobile-header"
-        class="md:hidden bg-brand-900 dark:bg-[#070d14] dark:border-b dark:border-emerald-500/20 text-white px-4 py-3 sticky top-0 z-50 flex justify-between items-center shadow-md">
+        class="bg-brand-900 dark:bg-[#070d14] dark:border-b dark:border-emerald-500/20 text-white px-4 py-3 sticky top-0 z-50 flex justify-between items-center shadow-md">
         <!-- Logo & Nama Pesantren -->
         <div class="flex items-center cursor-pointer" onclick="switchTab('beranda')">
             <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah" class="h-9 w-auto object-contain">
@@ -81,13 +82,13 @@
         </div>
     </header>
 
-<main class="flex-grow w-full mx-auto mb-16 md:mb-0">
+<main class="flex-grow w-full mx-auto mb-16">
         <div id="page-beranda" class="tab-content block">
 
             <!-- =================================================================== -->
             <!-- 1. KHUSUS TAMPILAN MOBILE (Hanya tampil di layar kecil / < 768px)  -->
             <!-- =================================================================== -->
-            <div id="beranda-mobile-section" class="block md:hidden max-w-xl mx-auto px-3.5 pt-2 pb-4 space-y-2.5">
+            <div id="beranda-mobile-section" class="block max-w-xl mx-auto px-3.5 pt-2 pb-4 space-y-2.5">
 
                 <!-- Widget Lokasi & Jadwal Shalat (Mobile - Aesthetic & Compact) -->
                 <section onclick="openJadwalSholatPage()" title="Buka Portal Ibadah Jadwal Sholat"
@@ -264,369 +265,7 @@
                     <div id="headline-news-container" class="space-y-4"></div>
                 </section>
             </div>
-
-
-            <!-- ================================================================= -->
-            <!-- 2. DESKTOP INSTITUTIONAL FLOW (Hanya tampil di md: >= 768px)       -->
-            <!-- ================================================================= -->
-            <div id="beranda-desktop-section"
-                class="hidden md:block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-24 space-y-12">
-
-                <!-- 1. INSTITUTIONAL HERO SECTION (Full-Width Edge-to-Edge) -->
-                <section
-                    class="w-full relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white pt-12 pb-24 overflow-hidden">
-                    <div class="max-w-7xl mx-auto px-6 xl:px-8 grid grid-cols-12 gap-10 items-center">
-
-                        <!-- Headline & Visi (Kiri - 7 Kolom) -->
-                        <div class="col-span-7 space-y-6">
-                            <div
-                                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Pondok Pesantren Tahfidzul Qur'an Asnawiyyah
-                            </div>
-
-                            <h1
-                                class="text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight flex flex-wrap gap-x-3 gap-y-1">
-                                <span class="inline-block opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 100ms;">Mencetak</span>
-                                <span class="inline-block opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 200ms;">Generasi</span>
-                                <span class="inline-block opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 300ms;">Qur'ani,</span>
-                                <span class="basis-full h-0 hidden xl:block"></span>
-                                <span class="inline-block text-emerald-400 opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 400ms;">Berakhlak</span>
-                                <span class="inline-block text-emerald-400 opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 500ms;">Mulia</span>
-                                <span class="inline-block text-emerald-400 opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 600ms;">&</span>
-                                <span class="inline-block text-emerald-400 opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 700ms;">Berdaya</span>
-                                <span class="inline-block text-emerald-400 opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 800ms;">Saing</span>
-                                <span class="inline-block text-emerald-400 opacity-0-init animate-slide-in-left-hero"
-                                    style="animation-delay: 900ms;">Global</span>
-                            </h1>
-
-                            <p class="text-slate-300 text-base leading-relaxed max-w-xl opacity-0-init animate-fade-in-up-hero"
-                                style="animation-delay: 1100ms;">
-                                Menyelenggarakan pendidikan terpadu berbasis Al-Qur'an, serta penguasaan sains dan
-                                teknologi dalam lingkungan pesantren yang asri.
-                                Mulai dari Jenjang SD / MI, SMP / MA, SMA / MA, Kuliah / Pra Sekolah.
-                            </p>
-
-                            <div class="flex items-center gap-4 pt-2 opacity-0-init animate-fade-in-up-hero"
-                                style="animation-delay: 1300ms;">
-                                <button onclick="switchTab('ppdb')"
-                                    class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition duration-200 shadow-lg shadow-emerald-500/20">
-                                    Daftar PPDB Online
-                                </button>
-
-                                <button onclick="switchTab('profil')"
-                                    class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold backdrop-blur border border-white/15 transition duration-200">
-                                    Profil & Kurikulum
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Hero Image (Kanan - 5 Kolom) -->
-                        <div class="col-span-5 relative flex justify-end items-end h-[400px]">
-                            <img src="assets/img/kartu-santri.png" alt="Santri Asnawiyyah"
-                                class="absolute -bottom-[7rem] -right-[2rem] w-[135%] max-w-none object-contain animate-slide-up-dynamic z-10 pointer-events-none">
-                        </div>
-
-                    </div>
-
-                    <!-- Floating Statistics Bar -->
-                    <div class="max-w-7xl mx-auto px-8 mt-12 relative z-20 opacity-0-init animate-fade-in-up-hero"
-                        style="animation-delay: 1500ms;">
-                        <div
-                            class="bg-white/95 dark:bg-[#15202d]/95 backdrop-blur rounded-2xl p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-4 divide-x divide-slate-100 dark:divide-[#253447]">
-                            <div class="px-6 text-center opacity-0-init animate-fade-in-up-hero"
-                                style="animation-delay: 1700ms;">
-                                <p class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">1.250+</p>
-                                <p
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">
-                                    Santri Aktif
-                                </p>
-                            </div>
-                            <div class="px-6 text-center opacity-0-init animate-fade-in-up-hero"
-                                style="animation-delay: 1900ms;">
-                                <p class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">480+</p>
-                                <p
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">
-                                    Muhafizh 30
-                                    Juz</p>
-                            </div>
-                            <div class="px-6 text-center opacity-0-init animate-fade-in-up-hero"
-                                style="animation-delay: 2100ms;">
-                                <p class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">3.500+</p>
-                                <p
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">
-                                    Alumni
-                                    Tersebar</p>
-                            </div>
-                            <div class="px-6 text-center opacity-0-init animate-fade-in-up-hero"
-                                style="animation-delay: 2300ms;">
-                                <p class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">85</p>
-                                <p
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">
-                                    Asatidz &
-                                    Pengajar</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Hero Banner Slider (Desktop) -->
-                <section class="max-w-7xl mx-auto px-8 mt-6">
-                    <div
-                        class="relative w-full aspect-[3/1] rounded-3xl overflow-hidden shadow-sm border border-slate-200 dark:border-[#253447]">
-                        <div id="hero-slider-container-desktop" class="w-full h-full relative">
-                            <div
-                                class="w-full h-full animate-pulse bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 dark:from-[#15202d] dark:via-[#1c2836] dark:to-[#15202d] flex items-center justify-center text-slate-400 dark:text-slate-600">
-                                <i class="fa-regular fa-image text-3xl opacity-40"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="hero-dots-container-desktop" class="flex justify-center items-center space-x-2 pt-3 pb-2">
-                    </div>
-                </section>
-
-                <!-- 2. SECTION SAMBUTAN & PILAR IDENTITAS -->
-                <section class="max-w-7xl mx-auto px-8">
-                    <div
-                        class="grid grid-cols-12 gap-10 items-center bg-white dark:bg-[#15202d] p-10 rounded-3xl border border-slate-200/70 dark:border-[#253447] shadow-sm">
-
-                        <!-- Kutipan Pengasuh -->
-                        <div class="col-span-5 border-r border-slate-100 dark:border-[#253447] pr-10 space-y-5">
-                            <div class="flex items-center gap-4">
-                                <img src="assets/img/abi-cholil.jpg" alt="Pengasuh Pesantren KH. Ibrahim Cholilullah"
-                                    class="w-16 h-16 rounded-full object-cover border-2 border-emerald-600">
-                                <div>
-                                    <h4 class="font-bold text-slate-900 dark:text-slate-100 leading-tight">KH. Ibrahim
-                                        Cholilullah</h4>
-                                    <p class="text-xs text-emerald-700 dark:text-emerald-400 font-medium">Pengasuh &
-                                        Pimpinan Pesantren</p>
-                                </div>
-                            </div>
-                            <blockquote class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed italic">
-                                "Pendidikan pesantren bukan sekadar transfer ilmu pengetahuan, melainkan penanaman adab
-                                dan integritas moral yang berakar pada keteladanan salafus shalih."
-                            </blockquote>
-                        </div>
-
-                        <!-- 3 Pilar Keunggulan -->
-                        <div class="col-span-7 grid grid-cols-3 gap-6">
-                            <div class="space-y-2">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
-                                    01</div>
-                                <h5 class="font-bold text-slate-900 dark:text-slate-100 text-sm">Tahsin & Standarisasi
-                                </h5>
-                                <p class="text-xs text-slate-500 dark:text-slate-300 leading-normal">Pembenaran
-                                    makharijul huruf dan sifat
-                                    huruf secara komprehensif sebelum menghafal.</p>
-                            </div>
-                            <div class="space-y-2">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
-                                    02</div>
-                                <h5 class="font-bold text-slate-900 dark:text-slate-100 text-sm">Tahfidz Mutqin</h5>
-                                <p class="text-xs text-slate-500 dark:text-slate-300 leading-normal">Metode setoran
-                                    hafalan baru terstruktur
-                                    dengan target terukur berstandar sanad.</p>
-                            </div>
-                            <div class="space-y-2">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
-                                    03</div>
-                                <h5 class="font-bold text-slate-900 dark:text-slate-100 text-sm">Muroja'ah Terjadwal
-                                </h5>
-                                <p class="text-xs text-slate-500 dark:text-slate-300 leading-normal">Sistem penjagaan
-                                    hafalan melalui
-                                    pengulangan
-                                    intensif dan ujian tasmi' bil-ghoib.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. SHOWCASE PROGRAM PENDIDIKAN (3 Program Utama) -->
-                <section class="max-w-7xl mx-auto px-8 space-y-8">
-                    <div class="flex justify-between items-end">
-                        <div>
-                            <p
-                                class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest">
-                                Jenjang & Pembinaan
-                            </p>
-                            <h2 class="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1">Program Unggulan
-                                Pesantren</h2>
-                        </div>
-                        <button onclick="switchTab('program-pilihan')"
-                            class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition">
-                            Lihat Seluruh Kurikulum →
-                        </button>
-                    </div>
-
-                    <div id="beranda-program-showcase" class="grid grid-cols-3 gap-8">
-                        <!-- Rendered dynamically from PROGRAM_DATA -->
-                    </div>
-                </section>
-
-                <!-- 4. EDITORIAL NEWS, AGENDA & JADWAL (Grid Asimetris 2:1) -->
-                <section class="max-w-7xl mx-auto px-8">
-                    <div class="grid grid-cols-12 gap-8 items-start">
-
-                        <!-- Sisi Kiri: Warta & Artikel Utama (8 Kolom) -->
-                        <div class="col-span-8 space-y-6">
-                            <div
-                                class="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-[#253447]">
-                                <h3 class="font-black text-xl text-slate-900 dark:text-slate-100">Headline</h3>
-                                <button onclick="switchTab('kabar')"
-                                    class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider hover:underline">Berita
-                                    Selengkapnya →</button>
-                            </div>
-
-                            <div id="headline-news-container-desktop">
-                                <!-- Rendered dynamically via JS -->
-                            </div>
-                        </div>
-
-                        <!-- Sisi Kanan: Agenda Mendatang (4 Kolom) -->
-                        <div
-                            class="col-span-4 bg-white dark:bg-[#15202d] p-5 rounded-2xl border border-slate-200/80 dark:border-[#253447] shadow-sm space-y-4">
-                            <div
-                                class="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-[#253447]">
-                                <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Agenda Pesantren</h4>
-                                <span class="text-xs text-slate-400 dark:text-slate-400">Bulan Ini</span>
-                            </div>
-
-                            <div class="space-y-3">
-                                <div class="flex items-start gap-3">
-                                    <div
-                                        class="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 rounded-lg p-2 text-center min-w-[44px]">
-                                        <span class="block text-xs font-black">20</span>
-                                        <span class="block text-[9px] uppercase font-bold">Agu</span>
-                                    </div>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-900 dark:text-slate-100 leading-tight">
-                                            Kajian Rutin Ahad
-                                            Pagi Bersama Masyayikh</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Masjid Jami'
-                                            Ma'had • 06:00 WIB</p>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-start gap-3">
-                                    <div
-                                        class="bg-slate-100 dark:bg-[#1c2836] text-slate-700 dark:text-slate-200 rounded-lg p-2 text-center min-w-[44px]">
-                                        <span class="block text-xs font-black">28</span>
-                                        <span class="block text-[9px] uppercase font-bold">Agu</span>
-                                    </div>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-900 dark:text-slate-100 leading-tight">
-                                            Simulasi Tes Masuk &
-                                            Wawancara Gelombang 1</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Gedung Aula
-                                            Utama • 08:00 WIB</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- 5. PPDB BANNER & FAST-TRACK ADMISSION FLOW -->
-                <section class="max-w-7xl mx-auto px-8">
-                    <div
-                        class="bg-gradient-to-r from-emerald-900 to-teal-950 rounded-3xl p-10 text-white relative overflow-hidden shadow-xl">
-                        <div
-                            class="absolute -right-10 -bottom-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none">
-                        </div>
-
-                        <div class="relative z-10 space-y-8">
-                            <div class="flex justify-between items-center">
-                                <div>
-                                    <span
-                                        class="text-emerald-400 font-bold text-xs uppercase tracking-widest">Fast-Track
-                                        Admission</span>
-                                    <h2 class="text-3xl font-extrabold mt-1">Alur Pendaftaran Santri Baru (PPDB)</h2>
-                                </div>
-                                <div class="text-right">
-                                    <span
-                                        class="inline-block bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold text-emerald-200">
-                                        Tahun Ajaran 2026/2027
-                                    </span>
-                                </div>
-                            </div>
-
-                            <!-- 4-Step Linear Flow -->
-                            <div class="grid grid-cols-4 gap-4">
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur">
-                                    <div
-                                        class="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center mb-3">
-                                        1</div>
-                                    <h4 class="text-sm font-bold text-white">Buat Akun & Isi Form</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Isi biodata santri dan unggah berkas
-                                        administrasi dasar.</p>
-                                </div>
-
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur">
-                                    <div
-                                        class="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center mb-3">
-                                        2</div>
-                                    <h4 class="text-sm font-bold text-white">Ujian Seleksi</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Tes membaca Al-Qur'an, wawancara santri &
-                                        wali santri.</p>
-                                </div>
-
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur">
-                                    <div
-                                        class="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center mb-3">
-                                        3</div>
-                                    <h4 class="text-sm font-bold text-white">Pengumuman Hasil</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Hasil seleksi dapat diakses langsung via
-                                        portal online & WA.</p>
-                                </div>
-
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur">
-                                    <div
-                                        class="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center mb-3">
-                                        4</div>
-                                    <h4 class="text-sm font-bold text-white">Daftar Ulang</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Konfirmasi kuota kamar, seragam, dan jadwal
-                                        masuk asrama.</p>
-                                </div>
-                            </div>
-
-                            <!-- CTA Action Bar -->
-                            <div class="flex items-center justify-between pt-4 border-t border-white/10">
-                                <div class="flex items-center gap-3">
-                                    <span class="text-xs text-slate-300">Butuh panduan pendaftaran? Hubungi Tim
-                                        Panitia:</span>
-                                    <a href="https://wa.me/6282293199456" target="_blank" rel="noopener noreferrer"
-                                        class="text-xs font-bold text-emerald-300 hover:text-white underline">
-                                        Helpdesk WhatsApp PPDB
-                                    </a>
-                                </div>
-                                <button onclick="switchTab('ppdb')"
-                                    class="px-8 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition shadow-lg cursor-pointer">
-                                    Mulai Pendaftaran Sekarang →
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-            <!-- END DESKTOP FLOW -->
-
         </div>
-        <!-- END TABS 1: BERANDA -->
-
-        <!-- ==================== TABS: NOTIFIKASI & WARTA ==================== -->
         <div id="page-notifikasi" class="tab-content hidden space-y-6 max-w-4xl mx-auto px-4 py-4 md:py-6">
 
             <!-- HEADER BAR NOTIFIKASI -->
@@ -7547,7 +7186,7 @@
     <!-- ==================== BOTTOM NAVIGATION (MOBILE) ==================== -->
 </main>
     <div id="mobile-bottom-nav"
-        class="md:hidden fixed bottom-0 left-0 right-0 bg-brand-900 dark:bg-[#070d14]/95 dark:border-emerald-500/20 backdrop-blur-md border-t border-brand-800 shadow-[0_-4px_16px_rgba(0,0,0,0.25)] px-2 py-2 flex justify-around items-center z-50">
+        class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-brand-900 dark:bg-[#070d14]/95 dark:border-emerald-500/20 backdrop-blur-md border-t border-brand-800 shadow-[0_-4px_16px_rgba(0,0,0,0.25)] px-2 py-2 flex justify-around items-center z-50">
         <!-- 1. Beranda -->
         <button onclick="switchTab('beranda')" id="mobile-nav-beranda"
             class="nav-mob-btn flex flex-col items-center text-emerald-300 font-bold transition">
@@ -7583,13 +7222,7 @@
     </div>
 
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer
-        class="bg-brand-dark dark:bg-[#070d14] text-emerald-100 pt-6 pb-20 md:pb-6 px-4 text-center text-xs border-t border-brand-900 dark:border-[#1c2836] mt-auto">
-        <p class="font-bold text-slate-100">© 2026 PPTQ Asnawiyyah. All Rights Reserved.</p>
-        <p class="text-emerald-400/80 dark:text-emerald-400/90 mt-1">Pilangwetan, Kebonagung, Demak, Jawa Tengah.</p>
-    </footer>
-
+</div>
     <!-- ==================== MODAL AUTHENTICATION: ADMIN EMAIL OTP (PHASE 2A) ==================== -->
     <div id="modal-auth-admin"
         class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">

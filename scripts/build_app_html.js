@@ -46,7 +46,7 @@ const headSnippet = `<!DOCTYPE html>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="css/styles.min.css?v=114">
+    <link rel="stylesheet" href="css/styles.min.css?v=117">
 
     <style>
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -57,17 +57,18 @@ const headSnippet = `<!DOCTYPE html>
         }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+<body data-app-mode="APP" class="bg-slate-200 dark:bg-[#050a0f] text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden min-h-screen">
+<div class="w-full max-w-md mx-auto min-h-screen bg-slate-50 dark:bg-[#0b131e] shadow-2xl flex flex-col relative">
 `;
 
-// Extract Mobile Header (534 to 574)
-const mobileHeader = getSlice(534, 574);
+// Extract Mobile Header (534 to 574) and force visible on all viewports
+const mobileHeader = getSlice(534, 574).replace('class="md:hidden ', 'class="');
 
 // Extract Main Container with PWA Tabs
-const mainStart = '<main class="flex-grow w-full mx-auto mb-16 md:mb-0">';
+const mainStart = '<main class="flex-grow w-full mx-auto mb-16">';
 
-// Tab 1: Beranda (579 - 1123)
-const pageBeranda = getSlice(579, 1123);
+// Tab 1: Beranda (ONLY mobile section 579 - 760, zero public desktop hero!)
+const pageBeranda = getSlice(579, 760).replace('class="block md:hidden ', 'class="block ') + '\n        </div>';
 
 // Tab 2: Notifikasi (1124 - 1197)
 const pageNotifikasi = getSlice(1124, 1197);
@@ -98,11 +99,12 @@ const pageFormAlumni = getSlice(16177, 16513);
 
 const mainEnd = '</main>';
 
-// Bottom Nav (16514 - 16550)
-const bottomNav = getSlice(16514, 16550);
+// Bottom Nav (16514 - 16550) forced visible & centered in mobile frame on desktop
+const bottomNav = getSlice(16514, 16550)
+    .replace('class="md:hidden fixed bottom-0 left-0 right-0 ', 'class="fixed bottom-0 left-0 right-0 max-w-md mx-auto ');
 
-// Footer (16551 - 16557)
-const footer = getSlice(16551, 16557);
+// Close mobile shell wrapper
+const shellEnd = '</div>';
 
 // Modals
 const modals = [
@@ -226,7 +228,7 @@ const finalAppHtml = [
     pageFormAlumni,
     mainEnd,
     bottomNav,
-    footer,
+    shellEnd,
     ...modals,
     scriptSnippet
 ].join('\n');
