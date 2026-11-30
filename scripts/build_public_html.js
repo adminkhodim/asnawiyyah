@@ -15,6 +15,20 @@ function getSlice(start, end) {
 // 1. Head and Header up to line 578
 let headerBlock = getSlice(1, 578);
 
+// Auto-redirect old installed PWAs (standalone mode opening '/') directly to '/app' without reinstalling!
+headerBlock = headerBlock.replace(
+    '<base href="/">',
+    `<base href="/">
+    <script>
+        (function() {
+            var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            if (isStandalone && (window.location.pathname === '/' || window.location.pathname === '/index.html')) {
+                window.location.replace('/app' + window.location.search);
+            }
+        })();
+    </script>`
+);
+
 headerBlock = headerBlock.replace(
     /onclick="switchTab\('beranda', true, '\/app'\)"/g,
     `onclick="window.location.href='/app'"`
@@ -125,6 +139,8 @@ if (!headerBlock.includes('public-mobile-drawer')) {
 // 2. Main Content Blocks: Beranda (Omit #beranda-mobile-section, make #beranda-desktop-section responsive!)
 let desktopBeranda = getSlice(763, 1121);
 desktopBeranda = desktopBeranda
+    // Rename ID so legacy @media rule for #beranda-desktop-section doesn't hide it on mobile
+    .replace('id="beranda-desktop-section"', 'id="beranda-public-section"')
     // Make wrapper visible on all screens
     .replace('class="hidden md:block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-24 space-y-12"',
              'class="block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-12 md:pb-24 space-y-8 md:space-y-12"')
