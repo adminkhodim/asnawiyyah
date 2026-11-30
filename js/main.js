@@ -98,12 +98,12 @@
             initializeProgramRuntime();
             // Eksekusi paralel tanpa blocking waterfall (banner & notifikasi sudah diinisialisasi secepat kilat pada DOMContentLoaded)
             loadNews();
-            loadGaleri();
-            loadPengaturan();
+            if (typeof loadGaleri === 'function') loadGaleri();
+            if (typeof loadPengaturan === 'function') loadPengaturan();
             if (typeof loadPublicProfilLembaga === 'function') {
                 loadPublicProfilLembaga();
             }
-            loadUnitKegiatan();
+            if (typeof loadUnitKegiatan === 'function') loadUnitKegiatan();
             if (typeof loadJadwalKegiatan === 'function') {
                 loadJadwalKegiatan();
             }
@@ -433,6 +433,17 @@
         }
 
         function switchTab(tabId, updateUrl = true, customUrl = null) {
+            // Cross-Page Modular Bridge: jika tab target tidak ada di dokumen HTML saat ini, alihkan ke halaman modularnya
+            if (tabId === 'admin' && !document.getElementById('page-admin')) {
+                window.location.href = '/admin';
+                return;
+            }
+            const ibadahTabs = ['ibadah', 'jadwal-sholat', 'kompas-kiblat', 'wirid-hub', 'manaqib', 'doa-hub', 'tutorial-ibadah-hub', 'maulid-hub', 'quran-index', 'quran-detail', 'quran-page', 'maulid-index', 'maulid-detail', 'burdah-index', 'burdah-detail', 'tahlil-yasin'];
+            if (ibadahTabs.includes(tabId) && !document.getElementById('page-' + tabId)) {
+                window.location.href = '/app?tab=' + encodeURIComponent(tabId);
+                return;
+            }
+
             if (tabId === 'admin') {
                 applyAppModeUI(ASN_APP_MODES.ADMIN);
             } else if (currentAppMode === ASN_APP_MODES.APP) {
@@ -525,7 +536,9 @@
             }
 
             if (tabId === 'profil' || tabId === 'sejarah-berdirinya' || tabId === 'tujuan-visi-misi' || tabId === 'struktur-kepengurusan') {
-                loadPublicProfilLembaga();
+                if (typeof loadPublicProfilLembaga === 'function') {
+                    loadPublicProfilLembaga();
+                }
             }
 
             document.querySelectorAll('.tab-content').forEach(el => {
@@ -779,7 +792,9 @@
         function renderAllNewsViews(newsArray) {
             renderNews(newsArray);
             renderHeadlineNews(newsArray);
-            renderAdminNewsList();
+            if (typeof renderAdminNewsList === 'function') {
+                renderAdminNewsList();
+            }
         }
 
               // ---------- FUNGSI HELPER EDITORIAL BERITA ----------
@@ -2538,3 +2553,28 @@
         window.checkHomePosterPopup = checkHomePosterPopup;
         window.closeHomePoster = closeHomePoster;
         window.openNotifFromPoster = openNotifFromPoster;
+
+        // Safe Cross-Page Fallbacks for Modular Architecture
+        if (typeof window.openJadwalSholatPage !== 'function') {
+            window.openJadwalSholatPage = function() {
+                window.location.href = '/app?tab=jadwal-sholat';
+            };
+        }
+        if (typeof window.closeQuickInfo !== 'function') {
+            window.closeQuickInfo = function() {
+                const m = document.getElementById('quickInfoModal');
+                if (m) m.classList.add('hidden');
+            };
+        }
+        if (typeof window.closeNewsModal !== 'function') {
+            window.closeNewsModal = function() {
+                const m = document.getElementById('newsModal');
+                if (m) m.classList.add('hidden');
+            };
+        }
+        if (typeof window.closeMobileMenu !== 'function') {
+            window.closeMobileMenu = function() {
+                const mobileDrawer = document.getElementById('mobile-menu-drawer') || document.getElementById('mobile-drawer');
+                if (mobileDrawer) mobileDrawer.classList.add('hidden');
+            };
+        }

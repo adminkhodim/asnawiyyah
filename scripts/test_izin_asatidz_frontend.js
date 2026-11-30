@@ -16,8 +16,12 @@ const path = require('path');
 
 console.log('🧪 Memulai Pengujian Frontend: Formulir Izin Asatidz & Persetujuan Pengasuh...');
 
-const indexPath = path.resolve(__dirname, '../index.html');
-const indexHtml = fs.readFileSync(indexPath, 'utf8');
+const targetPath = fs.existsSync(path.resolve(__dirname, '../admin/index.html'))
+    ? path.resolve(__dirname, '../admin/index.html')
+    : path.resolve(__dirname, '../index.html');
+const appPath = path.resolve(__dirname, '../app/index.html');
+const appHtml = fs.existsSync(appPath) ? fs.readFileSync(appPath, 'utf8') : '';
+const indexHtml = fs.readFileSync(targetPath, 'utf8') + '\n' + appHtml;
 
 // 1. Verifikasi Tombol Trigger Modal di Header Modul Tahfidz
 assert(indexHtml.includes('openIzinAsatidzModal()'), 'Tombol openIzinAsatidzModal() harus ada di index.html');

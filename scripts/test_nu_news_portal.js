@@ -40,9 +40,11 @@ assert(indexHtml.includes('id="nu-archive-section"'), 'Bagian arsip #nu-archive-
 assert(indexHtml.includes('id="news-grid-container"'), 'Grid kartu arsip #news-grid-container harus ada');
 console.log('✅ 3. Struktur Tri-Column & Archive Grid valid');
 
-// Form Input Admin Kategori Baru
-assert(indexHtml.includes('<option value="Dawuh Pengasuh">Dawuh Pengasuh</option>'), 'Option Dawuh Pengasuh harus ada di form admin');
-assert(indexHtml.includes('<option value="Kabar Alumni">Kabar Alumni</option>'), 'Option Kabar Alumni harus ada di form admin');
+// Form Input Admin Kategori Baru (admin/index.html)
+const adminHtmlPath = path.join(ROOT_DIR, 'admin', 'index.html');
+const adminHtml = fs.existsSync(adminHtmlPath) ? fs.readFileSync(adminHtmlPath, 'utf8') : indexHtml;
+assert(adminHtml.includes('<option value="Dawuh Pengasuh">Dawuh Pengasuh</option>'), 'Option Dawuh Pengasuh harus ada di form admin');
+assert(adminHtml.includes('<option value="Kabar Alumni">Kabar Alumni</option>'), 'Option Kabar Alumni harus ada di form admin');
 console.log('✅ 4. Opsi kategori Dawuh Pengasuh & Kabar Alumni di Admin Form valid');
 
 // 2. Verifikasi Logika di js/main.js

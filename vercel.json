@@ -71,19 +71,19 @@
     },
     {
       "source": "/admin",
-      "destination": "/"
+      "destination": "/admin/index.html"
     },
     {
       "source": "/admin/:match*",
-      "destination": "/"
+      "destination": "/admin/index.html"
     },
     {
       "source": "/app",
-      "destination": "/"
+      "destination": "/app/index.html"
     },
     {
       "source": "/app/:match*",
-      "destination": "/"
+      "destination": "/app/index.html"
     },
     {
       "source": "/sd-islam-unggulan",

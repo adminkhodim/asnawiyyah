@@ -75,9 +75,13 @@ assert(apiContent.includes('action === "getKedisiplinanStudentSummary"'), 'api.j
 assert(apiContent.includes('isKedisiplinanWrite'), 'api.js harus ada flag isKedisiplinanWrite');
 console.log('   ✅ Integrasi fast-read & write di js/api.js valid');
 
-// 7. Verifikasi index.html UI Integration
+// 7. Verifikasi UI Integration di admin/index.html & app/index.html
 const indexPath = path.join(rootDir, 'index.html');
-const indexContent = fs.readFileSync(indexPath, 'utf8');
+const adminPath = path.join(rootDir, 'admin', 'index.html');
+const appPath = path.join(rootDir, 'app', 'index.html');
+const indexContent = (fs.existsSync(adminPath) ? fs.readFileSync(adminPath, 'utf8') : '') +
+    (fs.existsSync(appPath) ? fs.readFileSync(appPath, 'utf8') : '') +
+    fs.readFileSync(indexPath, 'utf8');
 assert(indexContent.includes('id="admin-view-kedisiplinan"'), 'index.html harus memuat section admin-view-kedisiplinan');
 assert(indexContent.includes('id="modal-catat-kedisiplinan"'), 'index.html harus memuat modal-catat-kedisiplinan');
 assert(indexContent.includes('id="modal-edit-master-rule"'), 'index.html harus memuat modal-edit-master-rule');

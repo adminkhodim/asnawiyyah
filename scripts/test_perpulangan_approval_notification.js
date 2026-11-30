@@ -9,10 +9,14 @@ const assert = require('assert');
 console.log('🧪 Memeriksa integrasi Notifikasi Approval Izin Santri & Perpulangan...');
 
 const indexHtmlPath = path.join(__dirname, '..', 'index.html');
+const adminHtmlPath = path.join(__dirname, '..', 'admin', 'index.html');
+const appHtmlPath = path.join(__dirname, '..', 'app', 'index.html');
 const adminJsPath = path.join(__dirname, '..', 'js', 'admin.js');
 const rolesJsPath = path.join(__dirname, '..', 'js', 'roles.js');
 
-const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8') +
+    (fs.existsSync(adminHtmlPath) ? fs.readFileSync(adminHtmlPath, 'utf8') : '') +
+    (fs.existsSync(appHtmlPath) ? fs.readFileSync(appHtmlPath, 'utf8') : '');
 const adminJs = fs.readFileSync(adminJsPath, 'utf8');
 const rolesJs = fs.readFileSync(rolesJsPath, 'utf8');
 

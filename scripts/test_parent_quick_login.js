@@ -7,8 +7,11 @@ const path = require('path');
 
 console.log('🧪 Testing Parent Quick Login (NIS & Birthdate PIN)...');
 
-// 1. Verifikasi index.html memiliki tab switcher dan form login cepat NIS
-const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+// 1. Verifikasi app/index.html memiliki tab switcher dan form login cepat NIS
+const targetHtmlPath = fs.existsSync(path.join(__dirname, '../app/index.html'))
+    ? path.join(__dirname, '../app/index.html')
+    : path.join(__dirname, '../index.html');
+const html = fs.readFileSync(targetHtmlPath, 'utf8');
 
 assert(html.includes('id="tab-btn-parent-nis"'), 'index.html harus memiliki tab-btn-parent-nis');
 assert(html.includes('id="tab-btn-parent-otp"'), 'index.html harus memiliki tab-btn-parent-otp');

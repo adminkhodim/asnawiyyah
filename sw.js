@@ -1,8 +1,12 @@
-const CACHE_NAME = 'asnawiyyah-cache-v107';
+const CACHE_NAME = 'asnawiyyah-cache-v109';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/app',
+  '/app/index.html',
+  '/admin',
+  '/admin/index.html',
   '/manifest.json',
   '/css/styles.min.css',
   '/assets/img/brand-header.png',
@@ -97,7 +101,10 @@ self.addEventListener('fetch', event => {
         })
         .catch(() => {
           return caches.match(event.request).then(cached => {
-            return cached || caches.match('/index.html') || caches.match('/');
+            if (cached) return cached;
+            if (url.pathname.startsWith('/app')) return caches.match('/app/index.html') || caches.match('/app');
+            if (url.pathname.startsWith('/admin')) return caches.match('/admin/index.html') || caches.match('/admin');
+            return caches.match('/index.html') || caches.match('/');
           });
         })
     );

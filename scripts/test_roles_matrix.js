@@ -186,8 +186,11 @@ assert.strictEqual(mockWindow.isModuleAllowedForRole('wali-santri', 'ASATIDZ'), 
 assert.strictEqual(mockWindow.isModuleAllowedForRole('wali-santri', 'WALI_SANTRI'), false, 'Modul Data Wali Santri harus ditutup untuk peran WALI_SANTRI');
 console.log('✅ Verifikasi hak akses dinamis Modul Data Wali Santri (wali-santri) berhasil!');
 
-// 8. Verifikasi Keberadaan Tombol Alumni di Kedua Grid (Admin & Pengasuh) pada index.html
-const indexHtmlContent = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+// 8. Verifikasi Keberadaan Tombol Alumni di Kedua Grid (Admin & Pengasuh) pada app/index.html / index.html
+const targetGridHtmlPath = fs.existsSync(path.join(__dirname, '../app/index.html'))
+    ? path.join(__dirname, '../app/index.html')
+    : path.join(__dirname, '../index.html');
+const indexHtmlContent = fs.readFileSync(targetGridHtmlPath, 'utf8');
 const adminGridStart = indexHtmlContent.indexOf('id="admin-control-center-grid"');
 const adminGridEnd = indexHtmlContent.indexOf('<!-- Security & Session Info Card -->', adminGridStart);
 const adminGridHtml = indexHtmlContent.substring(adminGridStart, adminGridEnd);

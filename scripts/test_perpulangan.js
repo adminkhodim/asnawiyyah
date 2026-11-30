@@ -24,12 +24,19 @@ assert(perpulanganContent.includes('openModalGateCheck'), 'Fungsi openModalGateC
 assert(perpulanganContent.includes('openModalPrintSuratIzin'), 'Fungsi openModalPrintSuratIzin (Cetak Dokumen) harus ada');
 console.log('✅ 1. File js/perpulangan.js valid dan memuat seluruh fungsionalitas inti');
 
-// 2. Verifikasi Integrasi di index.html
-const indexHtmlPath = path.join(ROOT_DIR, 'index.html');
-const indexHtmlContent = fs.readFileSync(indexHtmlPath, 'utf8');
+// 2. Verifikasi Integrasi di admin/index.html & app/index.html
+const adminHtmlPath = fs.existsSync(path.join(ROOT_DIR, 'admin', 'index.html'))
+    ? path.join(ROOT_DIR, 'admin', 'index.html')
+    : path.join(ROOT_DIR, 'index.html');
+const indexHtmlContent = fs.readFileSync(adminHtmlPath, 'utf8');
 
-// Cek Tombol Menu di Hub
-assert(indexHtmlContent.includes('data-admin-module="perpulangan"'), 'Tombol modul perpulangan harus ada di Control Center Hub');
+const appHtmlPath = fs.existsSync(path.join(ROOT_DIR, 'app', 'index.html'))
+    ? path.join(ROOT_DIR, 'app', 'index.html')
+    : adminHtmlPath;
+const appHtmlContent = fs.readFileSync(appHtmlPath, 'utf8');
+
+// Cek Tombol Menu di Hub (app/index.html)
+assert(appHtmlContent.includes('data-admin-module="perpulangan"'), 'Tombol modul perpulangan harus ada di Control Center Hub');
 
 // Cek Navigasi Sidebar
 assert(indexHtmlContent.includes('data-view="perpulangan"'), 'Tombol navigasi perpulangan harus ada di sidebar admin');
@@ -80,9 +87,9 @@ assert(apiJsContent.includes('gateCheckIzin'), 'gateCheckIzin harus terdaftar di
 assert(apiJsContent.includes('deleteIzinPerpulangan'), 'deleteIzinPerpulangan harus terdaftar di api.js');
 assert(perpulanganContent.includes('confirmDeleteIzin'), 'Fungsi confirmDeleteIzin harus ada di js/perpulangan.js');
 console.log('✅ 5. API Dual-Sync penghapusan izin (Supabase & Spreadsheet) terverifikasi');
-// 6. Verifikasi Integrasi Langkah 5: Portal Wali Santri
-assert(indexHtmlContent.includes('id="parent-perpulangan-tracking-list"'), 'Kontainer tracking pelacakan izin santri harus ada di portal wali santri index.html');
-assert(indexHtmlContent.includes('id="parent-perpulangan-count-badge"'), 'Badge count izin harus ada di portal wali santri index.html');
+// 6. Verifikasi Integrasi Langkah 5: Portal Wali Santri (app/index.html)
+assert(appHtmlContent.includes('id="parent-perpulangan-tracking-list"'), 'Kontainer tracking pelacakan izin santri harus ada di portal wali santri app/index.html');
+assert(appHtmlContent.includes('id="parent-perpulangan-count-badge"'), 'Badge count izin harus ada di portal wali santri app/index.html');
 
 const authJsPath = path.join(ROOT_DIR, 'js', 'auth.js');
 const authJsContent = fs.readFileSync(authJsPath, 'utf8');

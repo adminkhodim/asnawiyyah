@@ -13,7 +13,10 @@ console.log('   TEST SUITE: KELOLA KELAS & SEKOLAH DATA SANTRI');
 console.log('   ========================================================\n');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+const targetHtmlPath = fs.existsSync(path.join(ROOT_DIR, 'admin', 'index.html'))
+    ? path.join(ROOT_DIR, 'admin', 'index.html')
+    : path.join(ROOT_DIR, 'index.html');
+const indexHtml = fs.readFileSync(targetHtmlPath, 'utf8');
 const adminJs = fs.readFileSync(path.join(ROOT_DIR, 'js/admin.js'), 'utf8');
 const apiJs = fs.readFileSync(path.join(ROOT_DIR, 'js/api.js'), 'utf8');
 const codeGs = fs.readFileSync(path.join(ROOT_DIR, 'legacy/Code.gs'), 'utf8');

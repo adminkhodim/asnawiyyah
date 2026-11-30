@@ -8,7 +8,10 @@ const path = require('path');
 const assert = require('assert');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+const targetHtmlPath = fs.existsSync(path.join(ROOT_DIR, 'admin', 'index.html'))
+    ? path.join(ROOT_DIR, 'admin', 'index.html')
+    : path.join(ROOT_DIR, 'index.html');
+const indexHtml = fs.readFileSync(targetHtmlPath, 'utf8');
 const adminJs = fs.readFileSync(path.join(ROOT_DIR, 'js', 'admin.js'), 'utf8');
 
 console.log('🧪 Memulai Pengujian Fitur Santri Belum Terhubung & Follow-up WA...');

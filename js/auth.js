@@ -3127,6 +3127,10 @@ function openAdminModuleFromControlCenter(viewName) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
     }
+    if (!document.getElementById('page-admin')) {
+        window.location.href = '/admin?view=' + encodeURIComponent(viewName || 'hub');
+        return;
+    }
     if (typeof switchTab === 'function') {
         switchTab('admin', false);
     }

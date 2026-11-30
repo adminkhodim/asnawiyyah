@@ -47,15 +47,20 @@ assert.strictEqual(isModuleAllowedForRole('keaktifan-asatidz', 'SANTRI'), false,
 assert.strictEqual(isModuleAllowedForRole('keaktifan-asatidz', 'WALI'), false, 'WALI tidak boleh diizinkan');
 console.log('   ✅ Hak akses RBAC lulus: Hanya SUPER_ADMIN dan PENGASUH yang berhak.');
 
-// 2. VERIFIKASI SEPARASI MENU DI index.html
-console.log('\n▶️  2. Menguji Struktur Menu di index.html (di luar menu Tahfidz)...');
-const htmlContent = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+// 2. VERIFIKASI SEPARASI MENU DI admin/index.html (Modular Portal Admin)
+console.log('\n▶️  2. Menguji Struktur Menu di admin/index.html (di luar menu Tahfidz)...');
+const adminHtmlPath = fs.existsSync(path.join(__dirname, '../admin/index.html'))
+    ? path.join(__dirname, '../admin/index.html')
+    : path.join(__dirname, '../index.html');
+const htmlContent = fs.readFileSync(adminHtmlPath, 'utf8');
+const appHtmlPath = path.join(__dirname, '../app/index.html');
+const appHtml = fs.existsSync(appHtmlPath) ? fs.readFileSync(appHtmlPath, 'utf8') : htmlContent;
 
 // Memastikan menu keaktifan terpisah dari menu tahfidz
 assert(htmlContent.includes('id="admin-view-keaktifan-asatidz"'), 'Container admin-view-keaktifan-asatidz harus ada di index.html');
 assert(htmlContent.includes('id="modal-keaktifan-detail"'), 'Modal modal-keaktifan-detail harus ada di index.html');
 assert(htmlContent.includes('data-view="keaktifan-asatidz"'), 'Nav link data-view="keaktifan-asatidz" harus ada di sidebar');
-assert(htmlContent.includes('data-admin-module="keaktifan-asatidz"'), 'Quick link data-admin-module="keaktifan-asatidz" harus ada di hub & mobile grid');
+assert(appHtml.includes('data-admin-module="keaktifan-asatidz"'), 'Quick link data-admin-module="keaktifan-asatidz" harus ada di hub & mobile grid');
 assert(htmlContent.includes('src="js/keaktifan-asatidz.js"') || htmlContent.includes('src="js/keaktifan-asatidz.js?'), 'Script js/keaktifan-asatidz.js harus disertakan');
 
 // Memastikan semua komponen keaktifan terbungkus di dalam admin-view-keaktifan-asatidz (tidak bocor ke dashboard)
