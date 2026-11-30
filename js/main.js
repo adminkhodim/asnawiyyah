@@ -1727,8 +1727,9 @@
 
             if (activeBanners.length > 1) {
                 heroSlideTimer = setInterval(() => {
-                    const activeSelector = isDesktop ? '#hero-slider-container-desktop .hero-slide' : '#hero-slider-container .hero-slide';
-                    const slides = document.querySelectorAll(activeSelector);
+                    const desktopSlides = document.querySelectorAll('#hero-slider-container-desktop .hero-slide');
+                    const mobileSlides = document.querySelectorAll('#hero-slider-container .hero-slide');
+                    const slides = (desktopSlides.length > 0 && (window.innerWidth >= 768 || mobileSlides.length === 0)) ? desktopSlides : mobileSlides;
                     if (slides.length > 0) {
                         currentHeroSlide = (currentHeroSlide + 1) % slides.length;
                         setHeroSlide(currentHeroSlide);

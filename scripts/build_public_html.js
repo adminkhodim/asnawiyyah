@@ -125,7 +125,9 @@ let headerBlock = getSlice(1, 487) + `
 `;
 
 // Bump CSS version so sw.js never pairs new HTML with stale CSS
-headerBlock = headerBlock.replace('css/styles.min.css?v=107', 'css/styles.min.css?v=118');
+headerBlock = headerBlock
+    .replace('<html lang="id">', '<html lang="id" class="overflow-x-hidden">')
+    .replace('css/styles.min.css?v=107', 'css/styles.min.css?v=119');
 
 // Auto-redirect old installed PWAs (standalone mode opening '/') directly to '/app' without reinstalling!
 headerBlock = headerBlock.replace(
@@ -146,25 +148,27 @@ let desktopBeranda = getSlice(763, 1121);
 desktopBeranda = desktopBeranda
     // Rename ID so legacy @media rule for #beranda-desktop-section doesn't hide it on mobile
     .replace('id="beranda-desktop-section"', 'id="beranda-public-section"')
-    // Make wrapper visible on all screens
+    // Make wrapper visible on all screens and prevent horizontal overflow
     .replace('class="hidden md:block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-24 space-y-12"',
-             'class="block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-12 md:pb-24 space-y-8 md:space-y-12"')
+             'class="block w-full max-w-full overflow-x-hidden bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-12 md:pb-24 space-y-8 md:space-y-12"')
     // Hero section responsive padding & grid
     .replace('pt-12 pb-24 overflow-hidden', 'pt-8 pb-12 md:pt-12 md:pb-24 overflow-hidden')
     .replace('px-6 xl:px-8 grid grid-cols-12 gap-10 items-center', 'px-4 sm:px-6 xl:px-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center')
     .replace('<div class="col-span-7 space-y-6">', '<div class="col-span-1 md:col-span-7 space-y-4 md:space-y-6 relative z-20">')
     .replace('text-4xl xl:text-5xl font-extrabold', 'text-3xl sm:text-4xl xl:text-5xl font-extrabold')
     .replace('flex items-center gap-4 pt-2', 'flex flex-wrap items-center gap-3 md:gap-4 pt-2')
-    .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="flex col-span-1 md:col-span-5 relative justify-center md:justify-end items-end h-56 sm:h-72 md:h-[400px] mt-2 md:mt-0">')
+    .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="flex col-span-1 md:col-span-5 relative justify-center md:justify-end items-end h-56 sm:h-72 md:h-[400px] mt-2 md:mt-0 overflow-hidden md:overflow-visible">')
     .replace('class="absolute -bottom-[7rem] -right-[2rem] w-[135%] max-w-none object-contain animate-slide-up-dynamic z-10 pointer-events-none"',
-             'class="h-full w-auto md:w-[135%] md:h-auto max-w-none object-contain md:absolute md:-bottom-[7rem] md:-right-[2rem] animate-slide-up-dynamic z-10 pointer-events-none"')
+             'class="w-full max-w-xs sm:max-w-sm h-full max-h-56 sm:max-h-72 md:w-[135%] md:h-auto md:max-h-none md:max-w-none object-contain md:absolute md:-bottom-[7rem] md:-right-[2rem] animate-slide-up-dynamic z-10 pointer-events-none"')
     // Floating Stats bar responsive
     .replace('max-w-7xl mx-auto px-8 mt-12 relative z-20', 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-2 md:mt-12 relative z-20')
     .replace('p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-4 divide-x divide-slate-100 dark:divide-[#253447]',
-             'p-4 md:p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x divide-slate-100 dark:divide-[#253447]')
+             'p-3.5 sm:p-5 md:p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-0 md:divide-x divide-slate-100 dark:divide-[#253447]')
+    .replace(/<div class="px-6 text-center/g, '<div class="px-2 sm:px-4 md:px-6 text-center')
+    .replace(/text-3xl font-extrabold text-emerald-700/g, 'text-2xl md:text-3xl font-extrabold text-emerald-700')
     // Padding & Grids across sections
     .replace(/max-w-7xl mx-auto px-8 mt-6/g, 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-4 md:mt-6')
-    .replace(/aspect-\[3\/1\] rounded-3xl/g, 'aspect-[16/7] sm:aspect-[21/9] md:aspect-[3/1] rounded-2xl md:rounded-3xl bg-emerald-950/10')
+    .replace(/aspect-\[3\/1\] rounded-3xl/g, 'aspect-[3/1] rounded-2xl md:rounded-3xl bg-emerald-950/10')
     .replace(/max-w-7xl mx-auto px-8/g, 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8')
     .replace('grid grid-cols-12 gap-10 items-center bg-white dark:bg-[#15202d] p-10 rounded-3xl',
              'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center bg-white dark:bg-[#15202d] p-6 md:p-10 rounded-3xl')
@@ -330,7 +334,7 @@ const publicScriptSnippet = `
     <script src="js/alumni.js?v=66"></script>
     <script src="js/public-cms.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/main.js?v=116"></script>
+    <script src="js/main.js?v=119"></script>
 </body>
 </html>
 `;
