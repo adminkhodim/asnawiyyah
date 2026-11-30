@@ -69,7 +69,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="/css/styles.min.css?v=114">
+    <link rel="stylesheet" href="/css/styles.min.css?v=118">
 
     <!-- Anti-Flicker Dark Mode Script -->
     <script>
@@ -493,40 +493,8 @@
 
                 </nav>
 
-                <!-- Tombol Aksi Kanan (Rata Kanan Presisi dengan Kartu Beranda) -->
+                <!-- Tombol Aksi Kanan Desktop: Hanya Daftar PPDB -->
                 <div id="desk-action-menu" class="flex items-center space-x-2">
-                    <!-- Tombol Buka Mobile App PWA (/app) -->
-                    <button onclick="window.location.href='/app'"
-                        class="bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white px-3 py-2 rounded-xl font-bold text-xs border border-white/10 transition-all duration-200 flex items-center space-x-1.5"
-                        title="Buka Aplikasi Santri, Wali & Asatidz (Mobile PWA)">
-                        <i class="fa-solid fa-mobile-screen-button text-emerald-300"></i>
-                        <span>Buka App</span>
-                    </button>
-
-                    <!-- Tombol Portal Admin (/admin) -->
-                    <button onclick="window.location.href='/admin'"
-                        class="bg-white/10 hover:bg-white/20 text-amber-200 hover:text-white px-3 py-2 rounded-xl font-bold text-xs border border-white/10 transition-all duration-200 flex items-center space-x-1.5"
-                        title="Masuk ke Portal Administrator 22 Modul">
-                        <i class="fa-solid fa-shield-halved text-amber-300"></i>
-                        <span>Admin</span>
-                    </button>
-
-                    <!-- Tombol Install PWA Desktop (Otomatis tampil jika belum diinstal) -->
-                    <button id="desk-btn-install-app" onclick="triggerInstallApp()"
-                        class="hidden bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl font-bold text-xs shadow-sm border border-emerald-400/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 items-center space-x-1.5"
-                        title="Pasang Aplikasi PPTQ Asnawiyyah">
-                        <i class="fa-solid fa-cloud-arrow-down text-emerald-200"></i>
-                        <span>Pasang App</span>
-                    </button>
-
-                    <!-- Tombol Notifikasi Desktop -->
-                    <button onclick="switchTab('notifikasi')"
-                        class="relative w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 flex items-center justify-center text-sm border border-white/10 shadow-sm transition active:scale-95"
-                        title="Pusat Notifikasi">
-                        <i class="fa-solid fa-bell"></i>
-                        <span id="desk-notif-badge"
-                            class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center shadow border-2 border-brand-900 leading-none">0</span>
-                    </button>
                     <button onclick="switchTab('ppdb')"
                         class="bg-amber-500 hover:bg-amber-400 text-brand-dark px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center space-x-1.5">
                         <i class="fa-solid fa-user-plus text-xs"></i>
@@ -539,44 +507,22 @@
 
     </div>
 
-    <!-- ==================== HEADER MOBILE (Sembunyi di PC) ==================== -->
+    <!-- ==================== HEADER MOBILE WEB PUBLIK (Hanya Pasang App + Menu) ==================== -->
     <header id="main-mobile-header"
         class="md:hidden bg-brand-900 dark:bg-[#070d14] dark:border-b dark:border-emerald-500/20 text-white px-4 py-3 sticky top-0 z-50 flex justify-between items-center shadow-md">
-        <!-- Logo & Nama Pesantren -->
         <div class="flex items-center cursor-pointer" onclick="switchTab('beranda')">
             <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah" class="h-9 w-auto object-contain">
         </div>
 
-        <!-- Tombol Aksi Kanan: Install & Notifikasi -->
-        <div class="flex items-center space-x-1.5">
-            <!-- Tombol Buka App /admin & /app -->
-            <button type="button" onclick="window.location.href='/app'"
-                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-emerald-300 flex items-center justify-center text-xs border border-white/10 shadow-xs transition active:scale-95"
-                title="Buka Mode Mobile App (/app)">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-            </button>
-            <button type="button" onclick="window.location.href='/admin'"
-                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 flex items-center justify-center text-xs border border-white/10 shadow-xs transition active:scale-95"
-                title="Portal Admin (/admin)">
-                <i class="fa-solid fa-shield-halved"></i>
-            </button>
-
-            <!-- Tombol Install PWA Mobile (Otomatis tampil jika belum diinstal) -->
+        <div class="flex items-center space-x-2">
+            <!-- Tombol Install PWA Khusus Mobile Web Publik -->
             <button id="mobile-btn-install-app" onclick="triggerInstallApp()"
-                class="hidden bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-1.5 rounded-xl font-bold text-[10px] shadow-sm border border-emerald-400/30 items-center space-x-1 transition active:scale-95"
+                class="hidden bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-xl font-bold text-[10.5px] shadow-sm border border-emerald-400/30 items-center space-x-1 transition active:scale-95"
                 title="Pasang Aplikasi Asnawiyyah">
                 <i class="fa-solid fa-cloud-arrow-down text-emerald-200"></i>
                 <span>Pasang</span>
             </button>
 
-            <!-- Tombol Notifikasi Mobile -->
-            <button id="main-mobile-notif-btn" type="button" onclick="switchTab('notifikasi')"
-                class="relative w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-amber-400 flex items-center justify-center text-sm border border-white/10 shadow-sm transition active:scale-95"
-                title="Pemberitahuan & Approval Izin">
-                <i class="fa-solid fa-bell"></i>
-                <span id="mobile-notif-badge"
-                    class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-rose-600 text-white text-[9.5px] font-black rounded-full flex items-center justify-center shadow border-2 border-brand-900 leading-none animate-pulse">0</span>
-            </button>
             <!-- Tombol Hamburger Menu Website Publik -->
             <button type="button" onclick="togglePublicMobileDrawer()"
                 class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm border border-white/10 shadow-xs transition active:scale-95"
@@ -656,7 +602,6 @@
     <!-- ==================== AREA UTAMA (RESPONSIVE WRAPPER) ==================== -->
     <main class="flex-grow w-full mx-auto mb-0">
 
-        <!-- ==================== TABS 1: BERANDA ==================== -->
         <!-- ==================== TABS 1: BERANDA (RESPONSIVE PUBLIC WEB) ==================== -->
         <div id="page-beranda" class="tab-content block">
             <!-- ================================================================= -->
@@ -723,15 +668,15 @@
                         </div>
 
                         <!-- Hero Image (Kanan - 5 Kolom) -->
-                        <div class="hidden md:flex md:col-span-5 relative justify-end items-end h-[400px]">
+                        <div class="flex col-span-1 md:col-span-5 relative justify-center md:justify-end items-end h-56 sm:h-72 md:h-[400px] mt-2 md:mt-0">
                             <img src="assets/img/kartu-santri.png" alt="Santri Asnawiyyah"
-                                class="absolute -bottom-[7rem] -right-[2rem] w-[135%] max-w-none object-contain animate-slide-up-dynamic z-10 pointer-events-none">
+                                class="h-full w-auto md:w-[135%] md:h-auto max-w-none object-contain md:absolute md:-bottom-[7rem] md:-right-[2rem] animate-slide-up-dynamic z-10 pointer-events-none">
                         </div>
 
                     </div>
 
                     <!-- Floating Statistics Bar -->
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-8 md:mt-12 relative z-20 opacity-0-init animate-fade-in-up-hero"
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-2 md:mt-12 relative z-20 opacity-0-init animate-fade-in-up-hero"
                         style="animation-delay: 1500ms;">
                         <div
                             class="bg-white/95 dark:bg-[#15202d]/95 backdrop-blur rounded-2xl p-4 md:p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x divide-slate-100 dark:divide-[#253447]">
@@ -774,7 +719,7 @@
                 <!-- Hero Banner Slider (Desktop) -->
                 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-4 md:mt-6">
                     <div
-                        class="relative w-full aspect-[2/1] md:aspect-[3/1] rounded-2xl md:rounded-3xl overflow-hidden shadow-sm border border-slate-200 dark:border-[#253447]">
+                        class="relative w-full aspect-[16/7] sm:aspect-[21/9] md:aspect-[3/1] rounded-2xl md:rounded-3xl bg-emerald-950/10 overflow-hidden shadow-sm border border-slate-200 dark:border-[#253447]">
                         <div id="hero-slider-container-desktop" class="w-full h-full relative">
                             <div
                                 class="w-full h-full animate-pulse bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 dark:from-[#15202d] dark:via-[#1c2836] dark:to-[#15202d] flex items-center justify-center text-slate-400 dark:text-slate-600">

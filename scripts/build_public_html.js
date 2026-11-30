@@ -12,47 +12,39 @@ function getSlice(start, end) {
     return lines.slice(start - 1, end).join('\n');
 }
 
-// 1. Head and Header up to line 578
-let headerBlock = getSlice(1, 578);
+// 1. Head and Header up to line 487, then clean Desktop & Mobile headers for Public Web ONLY
+let headerBlock = getSlice(1, 487) + `
+                <!-- Tombol Aksi Kanan Desktop: Hanya Daftar PPDB -->
+                <div id="desk-action-menu" class="flex items-center space-x-2">
+                    <button onclick="switchTab('ppdb')"
+                        class="bg-amber-500 hover:bg-amber-400 text-brand-dark px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center space-x-1.5">
+                        <i class="fa-solid fa-user-plus text-xs"></i>
+                        <span>Daftar PPDB</span>
+                    </button>
+                </div>
 
-// Bump CSS version so sw.js never pairs new HTML with stale CSS
-headerBlock = headerBlock.replace('css/styles.min.css?v=107', 'css/styles.min.css?v=114');
+            </div>
+        </header>
 
-// Auto-redirect old installed PWAs (standalone mode opening '/') directly to '/app' without reinstalling!
-headerBlock = headerBlock.replace(
-    '<base href="/">',
-    `<base href="/">
-    <script>
-        (function() {
-            var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-            if (isStandalone && (window.location.pathname === '/' || window.location.pathname === '/index.html')) {
-                window.location.replace('/app' + window.location.search);
-            }
-        })();
-    </script>`
-);
+    </div>
 
-headerBlock = headerBlock.replace(
-    /onclick="switchTab\('beranda', true, '\/app'\)"/g,
-    `onclick="window.location.href='/app'"`
-);
-headerBlock = headerBlock.replace(
-    /onclick="switchTab\('admin', true, '\/admin'\)"/g,
-    `onclick="window.location.href='/admin'"`
-);
-headerBlock = headerBlock.replace(
-    /onclick="handleMobileNotificationClick\(event\)"/g,
-    `onclick="switchTab('notifikasi')"`
-);
-// Remove bottom margin reserved for PWA bottom nav
-headerBlock = headerBlock.replace(
-    'class="flex-grow w-full mx-auto mb-16 md:mb-0"',
-    'class="flex-grow w-full mx-auto mb-0"'
-);
+    <!-- ==================== HEADER MOBILE WEB PUBLIK (Hanya Pasang App + Menu) ==================== -->
+    <header id="main-mobile-header"
+        class="md:hidden bg-brand-900 dark:bg-[#070d14] dark:border-b dark:border-emerald-500/20 text-white px-4 py-3 sticky top-0 z-50 flex justify-between items-center shadow-md">
+        <div class="flex items-center cursor-pointer" onclick="switchTab('beranda')">
+            <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah" class="h-9 w-auto object-contain">
+        </div>
 
-// Add Hamburger Menu button to #main-mobile-header and clean Public Mobile Drawer
-const mobileHeaderEndMarker = '        </div>\n    </header>';
-const mobileDrawerHtml = `            <!-- Tombol Hamburger Menu Website Publik -->
+        <div class="flex items-center space-x-2">
+            <!-- Tombol Install PWA Khusus Mobile Web Publik -->
+            <button id="mobile-btn-install-app" onclick="triggerInstallApp()"
+                class="hidden bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-xl font-bold text-[10.5px] shadow-sm border border-emerald-400/30 items-center space-x-1 transition active:scale-95"
+                title="Pasang Aplikasi Asnawiyyah">
+                <i class="fa-solid fa-cloud-arrow-down text-emerald-200"></i>
+                <span>Pasang</span>
+            </button>
+
+            <!-- Tombol Hamburger Menu Website Publik -->
             <button type="button" onclick="togglePublicMobileDrawer()"
                 class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm border border-white/10 shadow-xs transition active:scale-95"
                 title="Menu Navigasi Website">
@@ -126,18 +118,28 @@ const mobileDrawerHtml = `            <!-- Tombol Hamburger Menu Website Publik 
                 </a>
             </div>
         </div>
-    </div>`;
+    </div>
 
+    <!-- ==================== AREA UTAMA (RESPONSIVE WRAPPER) ==================== -->
+    <main class="flex-grow w-full mx-auto mb-0">
+`;
+
+// Bump CSS version so sw.js never pairs new HTML with stale CSS
+headerBlock = headerBlock.replace('css/styles.min.css?v=107', 'css/styles.min.css?v=118');
+
+// Auto-redirect old installed PWAs (standalone mode opening '/') directly to '/app' without reinstalling!
 headerBlock = headerBlock.replace(
-    '        </div>\r\n    </header>\r\n\r\n    <!-- ==================== AREA UTAMA',
-    mobileDrawerHtml + '\r\n\r\n    <!-- ==================== AREA UTAMA'
+    '<base href="/">',
+    `<base href="/">
+    <script>
+        (function() {
+            var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            if (isStandalone && (window.location.pathname === '/' || window.location.pathname === '/index.html')) {
+                window.location.replace('/app' + window.location.search);
+            }
+        })();
+    </script>`
 );
-if (!headerBlock.includes('public-mobile-drawer')) {
-    headerBlock = headerBlock.replace(
-        '        </div>\n    </header>\n\n    <!-- ==================== AREA UTAMA',
-        mobileDrawerHtml + '\n\n    <!-- ==================== AREA UTAMA'
-    );
-}
 
 // 2. Main Content Blocks: Beranda (Omit #beranda-mobile-section, make #beranda-desktop-section responsive!)
 let desktopBeranda = getSlice(763, 1121);
@@ -153,14 +155,16 @@ desktopBeranda = desktopBeranda
     .replace('<div class="col-span-7 space-y-6">', '<div class="col-span-1 md:col-span-7 space-y-4 md:space-y-6 relative z-20">')
     .replace('text-4xl xl:text-5xl font-extrabold', 'text-3xl sm:text-4xl xl:text-5xl font-extrabold')
     .replace('flex items-center gap-4 pt-2', 'flex flex-wrap items-center gap-3 md:gap-4 pt-2')
-    .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="hidden md:flex md:col-span-5 relative justify-end items-end h-[400px]">')
+    .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="flex col-span-1 md:col-span-5 relative justify-center md:justify-end items-end h-56 sm:h-72 md:h-[400px] mt-2 md:mt-0">')
+    .replace('class="absolute -bottom-[7rem] -right-[2rem] w-[135%] max-w-none object-contain animate-slide-up-dynamic z-10 pointer-events-none"',
+             'class="h-full w-auto md:w-[135%] md:h-auto max-w-none object-contain md:absolute md:-bottom-[7rem] md:-right-[2rem] animate-slide-up-dynamic z-10 pointer-events-none"')
     // Floating Stats bar responsive
-    .replace('max-w-7xl mx-auto px-8 mt-12 relative z-20', 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-8 md:mt-12 relative z-20')
+    .replace('max-w-7xl mx-auto px-8 mt-12 relative z-20', 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-2 md:mt-12 relative z-20')
     .replace('p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-4 divide-x divide-slate-100 dark:divide-[#253447]',
              'p-4 md:p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x divide-slate-100 dark:divide-[#253447]')
     // Padding & Grids across sections
     .replace(/max-w-7xl mx-auto px-8 mt-6/g, 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-4 md:mt-6')
-    .replace(/aspect-\[3\/1\] rounded-3xl/g, 'aspect-[2/1] md:aspect-[3/1] rounded-2xl md:rounded-3xl')
+    .replace(/aspect-\[3\/1\] rounded-3xl/g, 'aspect-[16/7] sm:aspect-[21/9] md:aspect-[3/1] rounded-2xl md:rounded-3xl bg-emerald-950/10')
     .replace(/max-w-7xl mx-auto px-8/g, 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8')
     .replace('grid grid-cols-12 gap-10 items-center bg-white dark:bg-[#15202d] p-10 rounded-3xl',
              'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center bg-white dark:bg-[#15202d] p-6 md:p-10 rounded-3xl')

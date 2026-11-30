@@ -61,8 +61,26 @@ const headSnippet = `<!DOCTYPE html>
 <div class="w-full max-w-md mx-auto min-h-screen bg-slate-50 dark:bg-[#0b131e] shadow-2xl flex flex-col relative">
 `;
 
-// Extract Mobile Header (534 to 574) and force visible on all viewports
-const mobileHeader = getSlice(534, 574).replace('class="md:hidden ', 'class="');
+// Extract Mobile Header (534 to 574), force visible on all viewports, and keep ONLY Notification button on the right
+const mobileHeader = `    <!-- ==================== HEADER MOBILE APP (/app) ==================== -->
+    <header id="main-mobile-header"
+        class="bg-brand-900 dark:bg-[#070d14] dark:border-b dark:border-emerald-500/20 text-white px-4 py-3 sticky top-0 z-50 flex justify-between items-center shadow-md">
+        <!-- Logo & Nama Pesantren -->
+        <div class="flex items-center cursor-pointer" onclick="switchTab('beranda')">
+            <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah" class="h-9 w-auto object-contain">
+        </div>
+
+        <!-- Tombol Aksi Kanan: Hanya Notifikasi -->
+        <div class="flex items-center space-x-1.5">
+            <button id="main-mobile-notif-btn" type="button" onclick="handleMobileNotificationClick(event)"
+                class="relative w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-amber-400 flex items-center justify-center text-sm border border-white/10 shadow-sm transition active:scale-95"
+                title="Pemberitahuan & Approval Izin">
+                <i class="fa-solid fa-bell"></i>
+                <span id="mobile-notif-badge"
+                    class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-rose-600 text-white text-[9.5px] font-black rounded-full flex items-center justify-center shadow border-2 border-brand-900 leading-none animate-pulse">0</span>
+            </button>
+        </div>
+    </header>`;
 
 // Extract Main Container with PWA Tabs
 const mainStart = '<main class="flex-grow w-full mx-auto mb-16">';
