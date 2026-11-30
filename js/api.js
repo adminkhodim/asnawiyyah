@@ -291,6 +291,7 @@ async function fetchFromSupabase(action, params = {}) {
             const res = await fetch(`${sbUrl}/rest/v1/alumni?izin_publikasi=eq.Ya&order=id.desc&select=*`, { headers });
             if (!res.ok) return null;
             const rows = await res.json();
+            if (!Array.isArray(rows) || rows.length === 0) return null;
             return rows.filter(a => a.kesan_pesan && String(a.kesan_pesan).trim() !== "").map(a => {
                 let fotoUrl = a.foto || "";
                 if (fotoUrl && fotoUrl.includes('drive.google.com')) {
@@ -320,6 +321,7 @@ async function fetchFromSupabase(action, params = {}) {
             const res = await fetch(`${sbUrl}/rest/v1/alumni?order=id.desc&select=*`, { headers });
             if (!res.ok) return null;
             const rows = await res.json();
+            if (!Array.isArray(rows) || rows.length === 0) return null;
             return {
                 status: "success",
                 success: true,
@@ -363,8 +365,10 @@ async function fetchFromSupabase(action, params = {}) {
             const res = await fetch(`${sbUrl}/rest/v1/pengaturan?select=*`, { headers });
             if (!res.ok) return null;
             const rows = await res.json();
+            if (!Array.isArray(rows) || rows.length === 0) return null;
             const settings = {};
             rows.forEach(r => { settings[r.key] = r.value; });
+            if (!settings.sejarah && !settings.visi_misi && !settings.struktur_kepengurusan) return null;
             return {
                 status: "success",
                 data: settings
