@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asnawiyyah-cache-v109';
+const CACHE_NAME = 'asnawiyyah-cache-v110';
 
 const PRECACHE_URLS = [
   '/',

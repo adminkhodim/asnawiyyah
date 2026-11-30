@@ -27,9 +27,141 @@ headerBlock = headerBlock.replace(
     /onclick="handleMobileNotificationClick\(event\)"/g,
     `onclick="switchTab('notifikasi')"`
 );
+// Remove bottom margin reserved for PWA bottom nav
+headerBlock = headerBlock.replace(
+    'class="flex-grow w-full mx-auto mb-16 md:mb-0"',
+    'class="flex-grow w-full mx-auto mb-0"'
+);
 
-// 2. Main Content Blocks
-const pageBeranda = getSlice(579, 1123);
+// Add Hamburger Menu button to #main-mobile-header and clean Public Mobile Drawer
+const mobileHeaderEndMarker = '        </div>\n    </header>';
+const mobileDrawerHtml = `            <!-- Tombol Hamburger Menu Website Publik -->
+            <button type="button" onclick="togglePublicMobileDrawer()"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm border border-white/10 shadow-xs transition active:scale-95"
+                title="Menu Navigasi Website">
+                <i class="fa-solid fa-bars" id="public-mobile-menu-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MOBILE WEBSITE DRAWER (PUBLIC WEB ONLY) ==================== -->
+    <div id="public-mobile-drawer" class="hidden md:hidden fixed inset-0 z-[9990] bg-slate-950/60 backdrop-blur-xs transition-opacity" onclick="if(event.target === this) togglePublicMobileDrawer(false)">
+        <div class="bg-white dark:bg-[#0f172a] w-72 max-w-[85vw] h-full shadow-2xl border-r border-slate-200 dark:border-slate-800 flex flex-col overflow-y-auto animate-fade-in-up">
+            <div class="p-4 bg-brand-900 dark:bg-[#070d14] text-white flex items-center justify-between border-b border-brand-800">
+                <div class="flex items-center gap-2.5">
+                    <img src="assets/img/logo-asnawiyyah.jpg" alt="Logo" class="w-8 h-8 rounded-xl object-cover">
+                    <div>
+                        <p class="text-xs font-black tracking-wide uppercase">PPTQ Asnawiyyah</p>
+                        <p class="text-[10px] text-emerald-300">Website Resmi Lembaga</p>
+                    </div>
+                </div>
+                <button type="button" onclick="togglePublicMobileDrawer(false)" class="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="flex-1 p-3 space-y-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <button onclick="switchTab('beranda'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-house text-emerald-600 w-4 text-center"></i><span>Beranda</span>
+                </button>
+                <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Tentang Kami</div>
+                <button onclick="switchTab('profil', true, '/sejarah-berdirinya'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-landmark text-emerald-600 w-4 text-center"></i><span>Profil & Sejarah</span>
+                </button>
+                <button onclick="switchTab('profil', true, '/tujuan-visi-misi'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-bullseye text-emerald-600 w-4 text-center"></i><span>Visi & Misi</span>
+                </button>
+                <button onclick="switchTab('profil', true, '/struktur-kepengurusan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-sitemap text-emerald-600 w-4 text-center"></i><span>Struktur Pengurus</span>
+                </button>
+                <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Pendidikan & Santri</div>
+                <button onclick="switchTab('program-pilihan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-graduation-cap text-amber-600 w-4 text-center"></i><span>Semua Program Pilihan</span>
+                </button>
+                <button onclick="switchTab('jadwal-kegiatan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-calendar-check text-rose-600 w-4 text-center"></i><span>Jadwal Kegiatan</span>
+                </button>
+                <button onclick="switchTab('unit-kegiatan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-people-group text-blue-600 w-4 text-center"></i><span>Unit Kegiatan Santri</span>
+                </button>
+                <button onclick="switchTab('alumni'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-graduate text-indigo-600 w-4 text-center"></i><span>Ikatan Alumni</span>
+                </button>
+                <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Informasi & Layanan</div>
+                <button onclick="switchTab('kabar'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-newspaper text-emerald-600 w-4 text-center"></i><span>Berita & Warta</span>
+                </button>
+                <button onclick="switchTab('galeri'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-photo-film text-sky-600 w-4 text-center"></i><span>Galeri Dokumentasi</span>
+                </button>
+                <button onclick="switchTab('kalender'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-calendar-days text-amber-600 w-4 text-center"></i><span>Kalender Pesantren</span>
+                </button>
+                <button onclick="switchTab('ppdb'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2.5 mt-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center gap-2.5 shadow-sm">
+                    <i class="fa-solid fa-user-plus w-4 text-center"></i><span>Daftar PPDB Online</span>
+                </button>
+            </nav>
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2 bg-slate-50 dark:bg-slate-900/50">
+                <a href="/app" class="w-full px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-mobile-screen-button"></i><span>Buka Aplikasi PWA (/app)</span>
+                </a>
+                <a href="/admin" class="w-full px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-500"></i><span>Portal Admin (/admin)</span>
+                </a>
+            </div>
+        </div>
+    </div>`;
+
+headerBlock = headerBlock.replace(
+    '        </div>\r\n    </header>\r\n\r\n    <!-- ==================== AREA UTAMA',
+    mobileDrawerHtml + '\r\n\r\n    <!-- ==================== AREA UTAMA'
+);
+if (!headerBlock.includes('public-mobile-drawer')) {
+    headerBlock = headerBlock.replace(
+        '        </div>\n    </header>\n\n    <!-- ==================== AREA UTAMA',
+        mobileDrawerHtml + '\n\n    <!-- ==================== AREA UTAMA'
+    );
+}
+
+// 2. Main Content Blocks: Beranda (Omit #beranda-mobile-section, make #beranda-desktop-section responsive!)
+let desktopBeranda = getSlice(763, 1121);
+desktopBeranda = desktopBeranda
+    // Make wrapper visible on all screens
+    .replace('class="hidden md:block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-24 space-y-12"',
+             'class="block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-12 md:pb-24 space-y-8 md:space-y-12"')
+    // Hero section responsive padding & grid
+    .replace('pt-12 pb-24 overflow-hidden', 'pt-8 pb-12 md:pt-12 md:pb-24 overflow-hidden')
+    .replace('px-6 xl:px-8 grid grid-cols-12 gap-10 items-center', 'px-4 sm:px-6 xl:px-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center')
+    .replace('<div class="col-span-7 space-y-6">', '<div class="col-span-1 md:col-span-7 space-y-4 md:space-y-6">')
+    .replace('text-4xl xl:text-5xl font-extrabold', 'text-3xl sm:text-4xl xl:text-5xl font-extrabold')
+    .replace('flex items-center gap-4 pt-2', 'flex flex-wrap items-center gap-3 md:gap-4 pt-2')
+    .replace('<div class="col-span-5 relative flex justify-end items-end h-[400px]">', '<div class="hidden md:flex md:col-span-5 relative justify-end items-end h-[400px]">')
+    // Floating Stats bar responsive
+    .replace('max-w-7xl mx-auto px-8 mt-12 relative z-20', 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-8 md:mt-12 relative z-20')
+    .replace('p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-4 divide-x divide-slate-100 dark:divide-[#253447]',
+             'p-4 md:p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x divide-slate-100 dark:divide-[#253447]')
+    // Padding & Grids across sections
+    .replace(/max-w-7xl mx-auto px-8 mt-6/g, 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-4 md:mt-6')
+    .replace(/aspect-\[3\/1\] rounded-3xl/g, 'aspect-[2/1] md:aspect-[3/1] rounded-2xl md:rounded-3xl')
+    .replace(/max-w-7xl mx-auto px-8/g, 'max-w-7xl mx-auto px-4 sm:px-6 md:px-8')
+    .replace('grid grid-cols-12 gap-10 items-center bg-white dark:bg-[#15202d] p-10 rounded-3xl',
+             'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center bg-white dark:bg-[#15202d] p-6 md:p-10 rounded-3xl')
+    .replace('col-span-5 border-r border-slate-100 dark:border-[#253447] pr-10 space-y-5',
+             'col-span-1 lg:col-span-5 lg:border-r border-slate-100 dark:border-[#253447] lg:pr-10 space-y-4 md:space-y-5')
+    .replace('col-span-7 grid grid-cols-3 gap-6', 'col-span-1 lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-6')
+    .replace('id="beranda-program-showcase" class="grid grid-cols-3 gap-8"',
+             'id="beranda-program-showcase" class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8"')
+    .replace('grid grid-cols-12 gap-8 items-start', 'grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start')
+    .replace('col-span-8 space-y-6', 'col-span-1 lg:col-span-8 space-y-6')
+    .replace('col-span-4 bg-white', 'col-span-1 lg:col-span-4 bg-white')
+    .replace('rounded-3xl p-10 text-white', 'rounded-3xl p-6 md:p-10 text-white')
+    .replace('grid grid-cols-4 gap-4', 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4')
+    .replace('flex items-center justify-between pt-4 border-t border-white/10',
+             'flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-white/10');
+
+const pageBeranda = `        <!-- ==================== TABS 1: BERANDA (RESPONSIVE PUBLIC WEB) ==================== -->
+        <div id="page-beranda" class="tab-content block">
+${desktopBeranda}`;
+
 const pageNotifikasi = getSlice(1124, 1197);
 const pageKabar = getSlice(1198, 1313);
 const pagePPDB = getSlice(1314, 1539);
@@ -39,7 +171,6 @@ const pageVisiMisi = getSlice(1683, 1712);
 const pagePengurus = getSlice(1713, 1743);
 const pageKalender = getSlice(1744, 1879);
 
-// Public version of page-pengaturan
 const publicPengaturan = `
         <!-- ==================== TABS 10: PORTAL AKSES & PENGATURAN ==================== -->
         <div id="page-pengaturan" class="tab-content hidden max-w-2xl mx-auto px-4 py-6 space-y-6">
@@ -52,7 +183,6 @@ const publicPengaturan = `
             </div>
 
             <div class="grid grid-cols-1 gap-4 pt-2">
-                <!-- 1. Portal Wali Santri -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4 transition hover:shadow-md">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
@@ -68,7 +198,6 @@ const publicPengaturan = `
                     </a>
                 </div>
 
-                <!-- 2. Portal Asatidz & Pengasuh -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4 transition hover:shadow-md">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
@@ -84,7 +213,6 @@ const publicPengaturan = `
                     </a>
                 </div>
 
-                <!-- 3. Portal Admin Desktop -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4 transition hover:shadow-md">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
@@ -100,7 +228,6 @@ const publicPengaturan = `
                     </a>
                 </div>
 
-                <!-- 4. Pengaturan Tampilan Tema -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xl shrink-0">
@@ -122,7 +249,9 @@ const publicPengaturan = `
 const programsAndPages = getSlice(3406, 4282);
 const pageDetailBerita = getSlice(7523, 7704);
 const pageFormAlumni = getSlice(16177, 16513);
-const bottomNavAndFooter = getSlice(16514, 16557);
+
+// Clean Footer without PWA mobile bottom nav bar
+const footerOnly = getSlice(16551, 16557).replace('pb-20 md:pb-6', 'pb-8 md:pb-6');
 
 // Public Modals
 const publicModals = [
@@ -155,6 +284,18 @@ const publicScriptSnippet = `
                 });
             });
         }
+
+        function togglePublicMobileDrawer(forceState) {
+            const drawer = document.getElementById('public-mobile-drawer');
+            if (!drawer) return;
+            const shouldShow = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+            if (shouldShow) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+        window.togglePublicMobileDrawer = togglePublicMobileDrawer;
     </script>
 
     <!-- Public Core Scripts -->
@@ -164,6 +305,7 @@ const publicScriptSnippet = `
     <script src="js/programs.js"></script>
     <script src="js/ppdb.js"></script>
     <script src="js/alumni.js?v=66"></script>
+    <script src="js/public-cms.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
     <script src="js/main.js?v=90"></script>
 </body>
@@ -185,12 +327,12 @@ const finalPublicHtml = [
     programsAndPages,
     pageDetailBerita,
     pageFormAlumni,
-    bottomNavAndFooter,
+    footerOnly,
     ...publicModals,
     publicScriptSnippet
 ].join('\n');
 
 fs.writeFileSync(targetPath, finalPublicHtml, 'utf8');
-console.log('✅ index.html (Web Publik) berhasil dirampingkan!');
+console.log('✅ index.html (Web Publik Responsif) berhasil diperbarui!');
 console.log('Ukuran file baru:', fs.statSync(targetPath).size, 'bytes');
 console.log('Total baris:', finalPublicHtml.split('\n').length);

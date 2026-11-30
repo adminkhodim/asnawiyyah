@@ -569,210 +569,101 @@
                 <span id="mobile-notif-badge"
                     class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-rose-600 text-white text-[9.5px] font-black rounded-full flex items-center justify-center shadow border-2 border-brand-900 leading-none animate-pulse">0</span>
             </button>
+            <!-- Tombol Hamburger Menu Website Publik -->
+            <button type="button" onclick="togglePublicMobileDrawer()"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm border border-white/10 shadow-xs transition active:scale-95"
+                title="Menu Navigasi Website">
+                <i class="fa-solid fa-bars" id="public-mobile-menu-icon"></i>
+            </button>
         </div>
     </header>
 
+    <!-- ==================== MOBILE WEBSITE DRAWER (PUBLIC WEB ONLY) ==================== -->
+    <div id="public-mobile-drawer" class="hidden md:hidden fixed inset-0 z-[9990] bg-slate-950/60 backdrop-blur-xs transition-opacity" onclick="if(event.target === this) togglePublicMobileDrawer(false)">
+        <div class="bg-white dark:bg-[#0f172a] w-72 max-w-[85vw] h-full shadow-2xl border-r border-slate-200 dark:border-slate-800 flex flex-col overflow-y-auto animate-fade-in-up">
+            <div class="p-4 bg-brand-900 dark:bg-[#070d14] text-white flex items-center justify-between border-b border-brand-800">
+                <div class="flex items-center gap-2.5">
+                    <img src="assets/img/logo-asnawiyyah.jpg" alt="Logo" class="w-8 h-8 rounded-xl object-cover">
+                    <div>
+                        <p class="text-xs font-black tracking-wide uppercase">PPTQ Asnawiyyah</p>
+                        <p class="text-[10px] text-emerald-300">Website Resmi Lembaga</p>
+                    </div>
+                </div>
+                <button type="button" onclick="togglePublicMobileDrawer(false)" class="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="flex-1 p-3 space-y-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <button onclick="switchTab('beranda'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-house text-emerald-600 w-4 text-center"></i><span>Beranda</span>
+                </button>
+                <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Tentang Kami</div>
+                <button onclick="switchTab('profil', true, '/sejarah-berdirinya'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-landmark text-emerald-600 w-4 text-center"></i><span>Profil & Sejarah</span>
+                </button>
+                <button onclick="switchTab('profil', true, '/tujuan-visi-misi'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-bullseye text-emerald-600 w-4 text-center"></i><span>Visi & Misi</span>
+                </button>
+                <button onclick="switchTab('profil', true, '/struktur-kepengurusan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-sitemap text-emerald-600 w-4 text-center"></i><span>Struktur Pengurus</span>
+                </button>
+                <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Pendidikan & Santri</div>
+                <button onclick="switchTab('program-pilihan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-graduation-cap text-amber-600 w-4 text-center"></i><span>Semua Program Pilihan</span>
+                </button>
+                <button onclick="switchTab('jadwal-kegiatan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-calendar-check text-rose-600 w-4 text-center"></i><span>Jadwal Kegiatan</span>
+                </button>
+                <button onclick="switchTab('unit-kegiatan'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-people-group text-blue-600 w-4 text-center"></i><span>Unit Kegiatan Santri</span>
+                </button>
+                <button onclick="switchTab('alumni'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-graduate text-indigo-600 w-4 text-center"></i><span>Ikatan Alumni</span>
+                </button>
+                <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Informasi & Layanan</div>
+                <button onclick="switchTab('kabar'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-newspaper text-emerald-600 w-4 text-center"></i><span>Berita & Warta</span>
+                </button>
+                <button onclick="switchTab('galeri'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-photo-film text-sky-600 w-4 text-center"></i><span>Galeri Dokumentasi</span>
+                </button>
+                <button onclick="switchTab('kalender'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-calendar-days text-amber-600 w-4 text-center"></i><span>Kalender Pesantren</span>
+                </button>
+                <button onclick="switchTab('ppdb'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2.5 mt-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center gap-2.5 shadow-sm">
+                    <i class="fa-solid fa-user-plus w-4 text-center"></i><span>Daftar PPDB Online</span>
+                </button>
+            </nav>
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2 bg-slate-50 dark:bg-slate-900/50">
+                <a href="/app" class="w-full px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-mobile-screen-button"></i><span>Buka Aplikasi PWA (/app)</span>
+                </a>
+                <a href="/admin" class="w-full px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-500"></i><span>Portal Admin (/admin)</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== AREA UTAMA (RESPONSIVE WRAPPER) ==================== -->
-    <main class="flex-grow w-full mx-auto mb-16 md:mb-0">
+    <main class="flex-grow w-full mx-auto mb-0">
 
         <!-- ==================== TABS 1: BERANDA ==================== -->
+        <!-- ==================== TABS 1: BERANDA (RESPONSIVE PUBLIC WEB) ==================== -->
         <div id="page-beranda" class="tab-content block">
-
-            <!-- =================================================================== -->
-            <!-- 1. KHUSUS TAMPILAN MOBILE (Hanya tampil di layar kecil / < 768px)  -->
-            <!-- =================================================================== -->
-            <div id="beranda-mobile-section" class="block md:hidden max-w-xl mx-auto px-3.5 pt-2 pb-4 space-y-2.5">
-
-                <!-- Widget Lokasi & Jadwal Shalat (Mobile - Aesthetic & Compact) -->
-                <section onclick="openJadwalSholatPage()" title="Buka Portal Ibadah Jadwal Sholat"
-                    class="bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-800 text-white px-3.5 py-2.5 rounded-xl shadow-sm border border-brand-700/80 relative overflow-hidden space-y-1.5 cursor-pointer active:scale-[0.99] transition hover:brightness-105">
-                    <div class="absolute -right-6 -bottom-6 text-white/5 text-8xl pointer-events-none">
-                        <i class="fa-solid fa-kaaba"></i>
-                    </div>
-
-                    <!-- 1. Bagian Atas: Kiri (Lokasi & Hari) | Kanan (Shalat Terdekat & Countdown) -->
-                    <div class="flex justify-between items-start gap-2 relative z-10">
-                        <!-- Sebelah Kiri -->
-                        <div class="flex flex-col items-start space-y-1 min-w-0 flex-1">
-                            <!-- Baris 1: Lokasi -->
-                            <div class="flex items-center space-x-1.5 font-bold text-white leading-tight min-w-0 w-full"
-                                style="font-size: 11px;">
-                                <i class="fa-solid fa-location-dot text-amber-400 shrink-0 text-xs"></i>
-                                <span id="home-prayer-location" class="truncate tracking-tight">Kab. Demak, Jawa
-                                    Tengah</span>
-                            </div>
-                            <!-- Baris 2: Hari (Model & Font Disamakan dengan Countdown Waktu Shalat) -->
-                            <div id="home-current-day"
-                                class="font-mono font-bold text-amber-300 bg-black/40 px-2 py-0.5 rounded border border-amber-400/20 shadow-inner inline-flex items-center tracking-wide"
-                                style="font-size: 10.5px; line-height: 1;">
-                                Rabu Kliwon
-                            </div>
-                        </div>
-
-                        <!-- Sebelah Kanan -->
-                        <div class="flex flex-col items-end space-y-1 shrink-0 ml-1">
-                            <!-- Baris 1: Waktu Shalat Terdekat -->
-                            <div id="home-next-prayer-name" class="font-bold text-white text-right leading-tight"
-                                style="font-size: 11.5px;">
-                                Zuhur <span id="home-next-prayer-time" class="text-amber-300 font-semibold ml-1">11:30
-                                    WIB</span>
-                            </div>
-                            <!-- Baris 2: Countdown Waktu Shalat -->
-                            <div id="home-prayer-countdown"
-                                class="font-mono font-bold text-amber-300 bg-black/40 px-2 py-0.5 rounded border border-amber-400/20 shadow-inner inline-flex items-center tracking-wider"
-                                style="font-size: 10.5px; line-height: 1;">
-                                00:00:00
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Baris 3 Paling Bawah: (Tanggal Masehi / Tanggal Hijriyah) Rata Kanan Kiri (Font Diperkecil & Estetik) -->
-                    <div class="flex justify-between items-center text-emerald-100/90 relative z-10 pt-0.5"
-                        style="font-size: 10px; line-height: 1.2;">
-                        <!-- Tanggal Masehi (Rata Kiri) -->
-                        <div id="home-date-masehi" class="flex items-center space-x-1.5 text-slate-200/90"
-                            style="white-space: nowrap; font-size: 10px;">
-                            <i class="fa-regular fa-calendar text-emerald-300 text-[10px]"></i>
-                            <span class="home-date-masehi-val font-medium">30 September 2026</span>
-                        </div>
-                        <!-- Tanggal Hijriyah (Rata Kanan) -->
-                        <div id="home-date-hijri" class="flex items-center space-x-1.5 text-amber-200/90"
-                            style="white-space: nowrap; font-size: 10px;">
-                            <i class="fa-solid fa-moon text-amber-300 text-[10px]"></i>
-                            <span class="home-date-hijri-val font-medium">18 Rabi'ul Akhir 1448 H</span>
-                        </div>
-                    </div>
-                    <span id="home-current-date" class="sr-only">Rabu Kliwon, 30 September 2026</span>
-                </section>
-
-                <!-- Menu Grid Layanan Cepat (Mobile - 4 Kolom) -->
-                <div class="grid grid-cols-4 gap-2">
-                    <button onclick="switchTab('program-pilihan')"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-layer-group"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">Program
-                            Pilihan</span>
-                    </button>
-                    <button onclick="switchTab('jadwal-kegiatan')"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">Jadwal
-                            Kegiatan</span>
-                    </button>
-                    <button onclick="switchTab('unit-kegiatan')"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-people-group"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">Unit
-                            Kegiatan</span>
-                    </button>
-                    <a href="/sd-islam-unggulan/"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-school"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">SD
-                            Islam Unggulan</span>
-                    </a>
-                    <button onclick="switchTab('profil')"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">Profil</span>
-                    </button>
-                    <button onclick="switchTab('alumni')"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-orange-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">Alumni</span>
-                    </button>
-                    <button onclick="switchTab('galeri')"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-sky-600 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-photo-film"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">Galeri</span>
-                    </button>
-                    <button onclick="switchTab('ppdb')"
-                        class="flex flex-col items-center text-center w-full group transition">
-                        <div
-                            class="w-12 h-12 bg-emerald-50 dark:bg-emerald-950/40 text-brand-700 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-xl shadow-sm group-hover:bg-brand-700 group-hover:text-white transition-all duration-300">
-                            <i class="fa-solid fa-user-graduate"></i>
-                        </div>
-                        <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">PPDB</span>
-                    </button>
-                </div>
-
-                <!-- Banner Slider (Mobile) -->
-                <section class="space-y-2">
-                    <div
-                        class="relative w-full aspect-[3/1] rounded-2xl overflow-hidden shadow-sm bg-slate-100 dark:bg-[#15202d] border border-slate-100 dark:border-[#253447]">
-                        <div id="hero-slider-container" class="w-full h-full relative">
-                            <div
-                                class="w-full h-full animate-pulse bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 dark:from-[#15202d] dark:via-[#1c2836] dark:to-[#15202d] flex items-center justify-center text-slate-400 dark:text-slate-600">
-                                <i class="fa-regular fa-image text-2xl opacity-40"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="hero-dots-container" class="flex justify-center items-center space-x-1.5 pt-0.5"></div>
-                </section>
-
-                <!-- Headline Berita (Mobile) -->
-                <section
-                    class="bg-white dark:bg-[#15202d] p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-4">
-                    <div
-                        class="flex justify-between items-center pb-2.5 border-b border-slate-100 dark:border-[#253447]">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-1.5 h-5 bg-amber-600 rounded-full"></span>
-                            <h3 class="text-base font-extrabold text-slate-800 dark:text-slate-100">Headline</h3>
-                        </div>
-                        <button onclick="switchTab('kabar')"
-                            class="text-slate-400 dark:text-slate-400 hover:text-brand-700 dark:hover:text-emerald-400 transition flex items-center space-x-1 group">
-                            <span class="text-xs font-semibold">Lihat Semua</span>
-                            <i
-                                class="fa-solid fa-chevron-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
-                        </button>
-                    </div>
-                    <div id="headline-news-container" class="space-y-4"></div>
-                </section>
-            </div>
-
-
             <!-- ================================================================= -->
             <!-- 2. DESKTOP INSTITUTIONAL FLOW (Hanya tampil di md: >= 768px)       -->
             <!-- ================================================================= -->
             <div id="beranda-desktop-section"
-                class="hidden md:block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-24 space-y-12">
+                class="block w-full bg-slate-50 dark:bg-[#0b131e] text-slate-800 dark:text-slate-100 pb-12 md:pb-24 space-y-8 md:space-y-12">
 
                 <!-- 1. INSTITUTIONAL HERO SECTION (Full-Width Edge-to-Edge) -->
                 <section
-                    class="w-full relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white pt-12 pb-24 overflow-hidden">
-                    <div class="max-w-7xl mx-auto px-6 xl:px-8 grid grid-cols-12 gap-10 items-center">
+                    class="w-full relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white pt-8 pb-12 md:pt-12 md:pb-24 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center">
 
                         <!-- Headline & Visi (Kiri - 7 Kolom) -->
-                        <div class="col-span-7 space-y-6">
+                        <div class="col-span-1 md:col-span-7 space-y-4 md:space-y-6">
                             <div
                                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -780,7 +671,7 @@
                             </div>
 
                             <h1
-                                class="text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight flex flex-wrap gap-x-3 gap-y-1">
+                                class="text-3xl sm:text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight flex flex-wrap gap-x-3 gap-y-1">
                                 <span class="inline-block opacity-0-init animate-slide-in-left-hero"
                                     style="animation-delay: 100ms;">Mencetak</span>
                                 <span class="inline-block opacity-0-init animate-slide-in-left-hero"
@@ -809,7 +700,7 @@
                                 Mulai dari Jenjang SD / MI, SMP / MA, SMA / MA, Kuliah / Pra Sekolah.
                             </p>
 
-                            <div class="flex items-center gap-4 pt-2 opacity-0-init animate-fade-in-up-hero"
+                            <div class="flex flex-wrap items-center gap-3 md:gap-4 pt-2 opacity-0-init animate-fade-in-up-hero"
                                 style="animation-delay: 1300ms;">
                                 <button onclick="switchTab('ppdb')"
                                     class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition duration-200 shadow-lg shadow-emerald-500/20">
@@ -824,7 +715,7 @@
                         </div>
 
                         <!-- Hero Image (Kanan - 5 Kolom) -->
-                        <div class="col-span-5 relative flex justify-end items-end h-[400px]">
+                        <div class="hidden md:flex md:col-span-5 relative justify-end items-end h-[400px]">
                             <img src="assets/img/kartu-santri.png" alt="Santri Asnawiyyah"
                                 class="absolute -bottom-[7rem] -right-[2rem] w-[135%] max-w-none object-contain animate-slide-up-dynamic z-10 pointer-events-none">
                         </div>
@@ -832,10 +723,10 @@
                     </div>
 
                     <!-- Floating Statistics Bar -->
-                    <div class="max-w-7xl mx-auto px-8 mt-12 relative z-20 opacity-0-init animate-fade-in-up-hero"
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-8 md:mt-12 relative z-20 opacity-0-init animate-fade-in-up-hero"
                         style="animation-delay: 1500ms;">
                         <div
-                            class="bg-white/95 dark:bg-[#15202d]/95 backdrop-blur rounded-2xl p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-4 divide-x divide-slate-100 dark:divide-[#253447]">
+                            class="bg-white/95 dark:bg-[#15202d]/95 backdrop-blur rounded-2xl p-4 md:p-6 shadow-xl border border-slate-200/80 dark:border-[#253447] text-slate-900 dark:text-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x divide-slate-100 dark:divide-[#253447]">
                             <div class="px-6 text-center opacity-0-init animate-fade-in-up-hero"
                                 style="animation-delay: 1700ms;">
                                 <p class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">1.250+</p>
@@ -873,9 +764,9 @@
                 </section>
 
                 <!-- Hero Banner Slider (Desktop) -->
-                <section class="max-w-7xl mx-auto px-8 mt-6">
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-4 md:mt-6">
                     <div
-                        class="relative w-full aspect-[3/1] rounded-3xl overflow-hidden shadow-sm border border-slate-200 dark:border-[#253447]">
+                        class="relative w-full aspect-[2/1] md:aspect-[3/1] rounded-2xl md:rounded-3xl overflow-hidden shadow-sm border border-slate-200 dark:border-[#253447]">
                         <div id="hero-slider-container-desktop" class="w-full h-full relative">
                             <div
                                 class="w-full h-full animate-pulse bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 dark:from-[#15202d] dark:via-[#1c2836] dark:to-[#15202d] flex items-center justify-center text-slate-400 dark:text-slate-600">
@@ -888,12 +779,12 @@
                 </section>
 
                 <!-- 2. SECTION SAMBUTAN & PILAR IDENTITAS -->
-                <section class="max-w-7xl mx-auto px-8">
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
                     <div
-                        class="grid grid-cols-12 gap-10 items-center bg-white dark:bg-[#15202d] p-10 rounded-3xl border border-slate-200/70 dark:border-[#253447] shadow-sm">
+                        class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center bg-white dark:bg-[#15202d] p-6 md:p-10 rounded-3xl border border-slate-200/70 dark:border-[#253447] shadow-sm">
 
                         <!-- Kutipan Pengasuh -->
-                        <div class="col-span-5 border-r border-slate-100 dark:border-[#253447] pr-10 space-y-5">
+                        <div class="col-span-1 lg:col-span-5 lg:border-r border-slate-100 dark:border-[#253447] lg:pr-10 space-y-4 md:space-y-5">
                             <div class="flex items-center gap-4">
                                 <img src="assets/img/abi-cholil.jpg" alt="Pengasuh Pesantren KH. Ibrahim Cholilullah"
                                     class="w-16 h-16 rounded-full object-cover border-2 border-emerald-600">
@@ -911,7 +802,7 @@
                         </div>
 
                         <!-- 3 Pilar Keunggulan -->
-                        <div class="col-span-7 grid grid-cols-3 gap-6">
+                        <div class="col-span-1 lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-6">
                             <div class="space-y-2">
                                 <div
                                     class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
@@ -947,7 +838,7 @@
                 </section>
 
                 <!-- 3. SHOWCASE PROGRAM PENDIDIKAN (3 Program Utama) -->
-                <section class="max-w-7xl mx-auto px-8 space-y-8">
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 space-y-8">
                     <div class="flex justify-between items-end">
                         <div>
                             <p
@@ -963,17 +854,17 @@
                         </button>
                     </div>
 
-                    <div id="beranda-program-showcase" class="grid grid-cols-3 gap-8">
+                    <div id="beranda-program-showcase" class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8">
                         <!-- Rendered dynamically from PROGRAM_DATA -->
                     </div>
                 </section>
 
                 <!-- 4. EDITORIAL NEWS, AGENDA & JADWAL (Grid Asimetris 2:1) -->
-                <section class="max-w-7xl mx-auto px-8">
-                    <div class="grid grid-cols-12 gap-8 items-start">
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
 
                         <!-- Sisi Kiri: Warta & Artikel Utama (8 Kolom) -->
-                        <div class="col-span-8 space-y-6">
+                        <div class="col-span-1 lg:col-span-8 space-y-6">
                             <div
                                 class="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-[#253447]">
                                 <h3 class="font-black text-xl text-slate-900 dark:text-slate-100">Headline</h3>
@@ -989,7 +880,7 @@
 
                         <!-- Sisi Kanan: Agenda Mendatang (4 Kolom) -->
                         <div
-                            class="col-span-4 bg-white dark:bg-[#15202d] p-5 rounded-2xl border border-slate-200/80 dark:border-[#253447] shadow-sm space-y-4">
+                            class="col-span-1 lg:col-span-4 bg-white dark:bg-[#15202d] p-5 rounded-2xl border border-slate-200/80 dark:border-[#253447] shadow-sm space-y-4">
                             <div
                                 class="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-[#253447]">
                                 <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Agenda Pesantren</h4>
@@ -1033,9 +924,9 @@
                 </section>
 
                 <!-- 5. PPDB BANNER & FAST-TRACK ADMISSION FLOW -->
-                <section class="max-w-7xl mx-auto px-8">
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
                     <div
-                        class="bg-gradient-to-r from-emerald-900 to-teal-950 rounded-3xl p-10 text-white relative overflow-hidden shadow-xl">
+                        class="bg-gradient-to-r from-emerald-900 to-teal-950 rounded-3xl p-6 md:p-10 text-white relative overflow-hidden shadow-xl">
                         <div
                             class="absolute -right-10 -bottom-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none">
                         </div>
@@ -1057,7 +948,7 @@
                             </div>
 
                             <!-- 4-Step Linear Flow -->
-                            <div class="grid grid-cols-4 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur">
                                     <div
                                         class="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center mb-3">
@@ -1096,7 +987,7 @@
                             </div>
 
                             <!-- CTA Action Bar -->
-                            <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
                                 <div class="flex items-center gap-3">
                                     <span class="text-xs text-slate-300">Butuh panduan pendaftaran? Hubungi Tim
                                         Panitia:</span>
@@ -1119,8 +1010,6 @@
 
         </div>
         <!-- END TABS 1: BERANDA -->
-
-        <!-- ==================== TABS: NOTIFIKASI & WARTA ==================== -->
         <div id="page-notifikasi" class="tab-content hidden space-y-6 max-w-4xl mx-auto px-4 py-4 md:py-6">
 
             <!-- HEADER BAR NOTIFIKASI -->
@@ -1889,7 +1778,6 @@
             </div>
 
             <div class="grid grid-cols-1 gap-4 pt-2">
-                <!-- 1. Portal Wali Santri -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4 transition hover:shadow-md">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
@@ -1905,7 +1793,6 @@
                     </a>
                 </div>
 
-                <!-- 2. Portal Asatidz & Pengasuh -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4 transition hover:shadow-md">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
@@ -1921,7 +1808,6 @@
                     </a>
                 </div>
 
-                <!-- 3. Portal Admin Desktop -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4 transition hover:shadow-md">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
@@ -1937,7 +1823,6 @@
                     </a>
                 </div>
 
-                <!-- 4. Pengaturan Tampilan Tema -->
                 <div class="bg-white dark:bg-[#15202d] p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xl shrink-0">
@@ -3351,46 +3236,9 @@
     </main>
 
     <!-- ==================== BOTTOM NAVIGATION (MOBILE) ==================== -->
-    <div id="mobile-bottom-nav"
-        class="md:hidden fixed bottom-0 left-0 right-0 bg-brand-900 dark:bg-[#070d14]/95 dark:border-emerald-500/20 backdrop-blur-md border-t border-brand-800 shadow-[0_-4px_16px_rgba(0,0,0,0.25)] px-2 py-2 flex justify-around items-center z-50">
-        <!-- 1. Beranda -->
-        <button onclick="switchTab('beranda')" id="mobile-nav-beranda"
-            class="nav-mob-btn flex flex-col items-center text-emerald-300 font-bold transition">
-            <i class="fa-solid fa-house text-base"></i>
-            <span class="text-[9px] mt-1">Beranda</span>
-        </button>
-        <!-- 2. Ibadah (Baru) -->
-        <button onclick="switchTab('ibadah')" id="mobile-nav-ibadah"
-            class="nav-mob-btn flex flex-col items-center text-emerald-300 transition">
-            <i class="fa-solid fa-book-quran text-base"></i>
-            <span class="text-[9px] mt-1">Ibadah</span>
-        </button>
-        <!-- 3. Berita -->
-        <button onclick="switchTab('kabar')" id="mobile-nav-kabar"
-            class="nav-mob-btn flex flex-col items-center text-emerald-300 transition">
-            <i class="fa-solid fa-newspaper text-base"></i>
-            <span class="text-[9px] mt-1">Berita</span>
-        </button>
-        <!-- 4. Kalender -->
-        <button onclick="switchTab('kalender')" id="mobile-nav-kalender"
-            class="nav-mob-btn flex flex-col items-center text-emerald-300 transition">
-            <i class="fa-solid fa-calendar-days text-base"></i>
-            <span class="text-[9px] mt-1">Kalender</span>
-        </button>
-        <!-- 5. Pengaturan -->
-        <button onclick="switchTab('pengaturan')" id="mobile-nav-pengaturan"
-            class="nav-mob-btn flex flex-col items-center text-emerald-300 transition relative">
-            <i class="fa-solid fa-gear text-base"></i>
-            <span id="mobile-nav-pengaturan-badge"
-                class="hidden absolute top-0.5 right-3 min-w-[7px] h-[7px] bg-rose-500 rounded-full ring-2 ring-brand-900 animate-pulse"></span>
-            <span class="text-[9px] mt-1">Pengaturan</span>
-        </button>
-    </div>
-
-
     <!-- ==================== FOOTER ==================== -->
     <footer
-        class="bg-brand-dark dark:bg-[#070d14] text-emerald-100 pt-6 pb-20 md:pb-6 px-4 text-center text-xs border-t border-brand-900 dark:border-[#1c2836] mt-auto">
+        class="bg-brand-dark dark:bg-[#070d14] text-emerald-100 pt-6 pb-8 md:pb-6 px-4 text-center text-xs border-t border-brand-900 dark:border-[#1c2836] mt-auto">
         <p class="font-bold text-slate-100">© 2026 PPTQ Asnawiyyah. All Rights Reserved.</p>
         <p class="text-emerald-400/80 dark:text-emerald-400/90 mt-1">Pilangwetan, Kebonagung, Demak, Jawa Tengah.</p>
     </footer>
@@ -4058,6 +3906,18 @@
                 });
             });
         }
+
+        function togglePublicMobileDrawer(forceState) {
+            const drawer = document.getElementById('public-mobile-drawer');
+            if (!drawer) return;
+            const shouldShow = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+            if (shouldShow) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+        window.togglePublicMobileDrawer = togglePublicMobileDrawer;
     </script>
 
     <!-- Public Core Scripts -->
@@ -4067,6 +3927,7 @@
     <script src="js/programs.js"></script>
     <script src="js/ppdb.js"></script>
     <script src="js/alumni.js?v=66"></script>
+    <script src="js/public-cms.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
     <script src="js/main.js?v=90"></script>
 </body>
