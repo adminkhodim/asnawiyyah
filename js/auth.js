@@ -3110,7 +3110,7 @@ function navigateAfterAdminOrPengasuhLogin(role) {
     const isAppContext = window.location.pathname.startsWith('/app') || !hasAdminPage;
 
     if (isAppContext) {
-        if (typeof switchTab === 'function') switchTab('pengaturan', false);
+        if (typeof switchTab === 'function') switchTab('pengaturan', true);
         if (typeof applyAdminRoleVisibility === 'function') applyAdminRoleVisibility(role);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;

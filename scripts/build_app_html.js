@@ -187,7 +187,7 @@ const scriptSnippet = `
     <script src="js/jadwal-sholat.js"></script>
     <script src="js/kiblat.js?v=86"></script>
     <script src="js/roles.js?v=67"></script>
-    <script src="js/auth.js?v=116"></script>
+    <script src="js/auth.js?v=123"></script>
     <script src="js/tahfidz.js?v=71"></script>
     <script src="js/tahfidz-evaluasi.js?v=1"></script>
     <script src="js/perpulangan.js?v=66"></script>
@@ -196,7 +196,7 @@ const scriptSnippet = `
     <script src="js/izin-asatidz.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
     <script src="js/admin.js?v=120"></script>
-    <script src="js/main.js?v=122"></script>
+    <script src="js/main.js?v=123"></script>
 
     <!-- Bootstrap Inisialisasi PWA SuperApp Multi-Role -->
     <script>

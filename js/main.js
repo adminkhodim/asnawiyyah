@@ -220,6 +220,7 @@
                     else if (appSubPath === '/layanan/portal-ibadah') switchTab('ibadah', false);
                     else if (appSubPath === '/ppdb') switchTab('ppdb', false);
                     else if (appSubPath === '/notifikasi') switchTab('notifikasi', false);
+                    else if (appSubPath === '/pengaturan' || appSubPath === '/akun') switchTab('pengaturan', false);
                     else switchTab('beranda', false, '/app');
                 } else {
                     switchTab('beranda', false, '/app');
@@ -513,8 +514,8 @@
                 }
             }
 
-            // Pada mobile, navigasi ke tab 'pengaturan' tidak memodifikasi URL browser (tetap di URL saat ini / bersih tanpa /pengaturan)
-            if (tabId === 'pengaturan' && window.innerWidth < 1024) {
+            // Pada mobile Web Publik, navigasi ke tab 'pengaturan' tidak memodifikasi URL, namun di PWA (/app) tetap pakai /app/pengaturan agar reload tidak kembali ke beranda
+            if (tabId === 'pengaturan' && window.innerWidth < 1024 && currentAppMode !== ASN_APP_MODES.APP && !window.location.pathname.startsWith('/app')) {
                 updateUrl = false;
             }
 
