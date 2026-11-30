@@ -184,17 +184,43 @@
             if (path === '/app' || path.startsWith('/app/')) {
                 applyAppModeUI(ASN_APP_MODES.APP);
                 const subTab = params.get('tab') || '';
+                const appSubPath = path.replace(/^\/app/, '').replace(/\/+$/, '') || '/';
                 if (subTab === 'ibadah') {
-                    switchTab('ibadah', false, '/app?tab=ibadah');
+                    switchTab('ibadah', false, '/app/layanan/portal-ibadah/');
                 } else if (subTab === 'kabar' || subTab === 'berita') {
-                    switchTab('kabar', false, '/app?tab=berita');
+                    switchTab('kabar', false, '/app/berita/');
                 } else if (subTab === 'notifikasi') {
-                    switchTab('notifikasi', false, '/app?tab=notifikasi');
+                    switchTab('notifikasi', false, '/app/notifikasi');
                 } else if (subTab === 'tahfidz' || subTab === 'mutabaah') {
                     if (typeof openTahfidzEvaluasiView === 'function') openTahfidzEvaluasiView();
                     else switchTab('tahfidz', false, '/app?tab=tahfidz');
                 } else if (subTab === 'pengaturan' || subTab === 'akun') {
                     switchTab('pengaturan', false, '/app?tab=akun');
+                } else if (subTab && document.getElementById('page-' + subTab)) {
+                    switchTab(subTab, false);
+                } else if (appSubPath !== '/') {
+                    if (appSubPath === '/berita') switchTab('kabar', false);
+                    else if (appSubPath === '/tentang-kami') switchTab('profil', false);
+                    else if (appSubPath === '/sejarah-berdirinya') switchTab('sejarah-berdirinya', false);
+                    else if (appSubPath === '/tujuan-visi-misi') switchTab('tujuan-visi-misi', false);
+                    else if (appSubPath === '/struktur-kepengurusan') switchTab('struktur-kepengurusan', false);
+                    else if (appSubPath === '/pendidikan/semua-program-pilihan') switchTab('program-pilihan', false);
+                    else if (appSubPath === '/pendidikan/sd-islam-unggulan') switchTab('sd-islam', false);
+                    else if (appSubPath === '/pendidikan/pesantren-tahfidz-anak') switchTab('tahfidz-anak', false);
+                    else if (appSubPath === '/pendidikan/pesantren-dewasa-putra') switchTab('dewasa-putra', false);
+                    else if (appSubPath === '/pendidikan/pesantren-dewasa-putri') switchTab('dewasa-putri', false);
+                    else if (appSubPath === '/kehidupan-santri/jadwal-kegiatan') switchTab('jadwal-kegiatan', false);
+                    else if (appSubPath === '/kehidupan-santri/unit-kegiatan') switchTab('unit-kegiatan', false);
+                    else if (appSubPath === '/kehidupan-santri/poskestren') switchTab('poskestren', false);
+                    else if (appSubPath === '/kehidupan-santri/ikatan-alumni') switchTab('alumni', false);
+                    else if (appSubPath === '/kehidupan-santri/ikatan-alumni/form-data-alumni') switchTab('form-alumni', false);
+                    else if (appSubPath === '/layanan') switchTab('layanan-hub', false);
+                    else if (appSubPath === '/layanan/galeri') switchTab('galeri', false);
+                    else if (appSubPath === '/layanan/kalender') switchTab('kalender', false);
+                    else if (appSubPath === '/layanan/portal-ibadah') switchTab('ibadah', false);
+                    else if (appSubPath === '/ppdb') switchTab('ppdb', false);
+                    else if (appSubPath === '/notifikasi') switchTab('notifikasi', false);
+                    else switchTab('beranda', false, '/app');
                 } else {
                     switchTab('beranda', false, '/app');
                 }
@@ -206,6 +232,8 @@
 
             if (path === '/berita') {
                 switchTab('kabar', false);
+            } else if (path === '/ppdb') {
+                switchTab('ppdb', false);
             } else if (path === '/tentang-kami') {
                 switchTab('profil', false);
             } else if (path === '/sejarah-berdirinya') {
@@ -531,10 +559,18 @@
                 else if (tabId === 'manaqib') targetUrl = '/layanan/portal-ibadah/wirid/manaqib';
                 else if (tabId === 'doa-hub') targetUrl = '/layanan/portal-ibadah/doa/';
                 else if (tabId === 'tutorial-ibadah-hub') targetUrl = '/layanan/portal-ibadah/tutorial-ibadah/';
+                else if (tabId === 'ppdb') targetUrl = '/ppdb/';
+
+                // Isolasi Mutlak Prefix /app untuk PWA Mobile agar tidak pernah bercampur dengan rute Web Publik
+                const isAppMode = currentAppMode === ASN_APP_MODES.APP || window.location.pathname.startsWith('/app');
+                if (isAppMode && targetUrl !== '/admin' && !targetUrl.startsWith('/admin/') && !targetUrl.startsWith('/app')) {
+                    targetUrl = '/app' + (targetUrl.startsWith('/') ? targetUrl : '/' + targetUrl);
+                    if (targetUrl === '/app/') targetUrl = '/app';
+                }
 
                 if (window.location.pathname !== targetUrl && (
                     tabId === 'profil' || tabId === 'sejarah-berdirinya' || tabId === 'tujuan-visi-misi' || tabId === 'struktur-kepengurusan' ||
-                    tabId === 'kabar' || tabId === 'program-pilihan' ||
+                    tabId === 'kabar' || tabId === 'program-pilihan' || tabId === 'ppdb' ||
                     tabId === 'sd-islam' || tabId === 'tahfidz-anak' || tabId === 'dewasa-putra' || tabId === 'dewasa-putri' ||
                     tabId === 'jadwal-kegiatan' || tabId === 'unit-kegiatan' || tabId === 'poskestren' || tabId === 'admin' || tabId === 'pengaturan' || tabId === 'notifikasi' || tabId === 'alumni' || tabId === 'form-alumni' ||
                     tabId === 'layanan-hub' || tabId === 'galeri' || tabId === 'kalender' || tabId === 'ibadah' ||

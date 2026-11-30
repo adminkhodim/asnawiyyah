@@ -196,7 +196,7 @@ const scriptSnippet = `
     <script src="js/izin-asatidz.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
     <script src="js/admin.js?v=120"></script>
-    <script src="js/main.js?v=116"></script>
+    <script src="js/main.js?v=122"></script>
 
     <!-- Bootstrap Inisialisasi PWA SuperApp Multi-Role -->
     <script>
@@ -206,18 +206,17 @@ const scriptSnippet = `
                 applyAppModeUI(ASN_APP_MODES.APP);
             }
 
-            // Baca parameter URL tab
-            const urlParams = new URLSearchParams(window.location.search);
-            const targetTab = urlParams.get('tab') || 'beranda';
-            
-            if (targetTab === 'berita' || targetTab === 'kabar') {
-                switchTab('kabar', false);
-            } else if (targetTab === 'akun' || targetTab === 'pengaturan') {
-                switchTab('pengaturan', false);
-            } else if (document.getElementById('page-' + targetTab)) {
-                switchTab(targetTab, false);
+            // Sinkronkan rute /app/... maupun ?tab=...
+            if (typeof handleClientRouting === 'function') {
+                handleClientRouting();
             } else {
-                switchTab('beranda', false);
+                const urlParams = new URLSearchParams(window.location.search);
+                const targetTab = urlParams.get('tab') || 'beranda';
+                if (document.getElementById('page-' + targetTab)) {
+                    switchTab(targetTab, false);
+                } else {
+                    switchTab('beranda', false);
+                }
             }
 
             // Pastikan identitas & tampilan role di tab Pengaturan diperbarui
