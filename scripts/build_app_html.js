@@ -86,7 +86,12 @@ const mobileHeader = `    <!-- ==================== HEADER MOBILE APP (/app) ===
 const mainStart = '<main class="flex-grow w-full mx-auto mb-16">';
 
 // Tab 1: Beranda (ONLY mobile section 579 - 760, zero public desktop hero!)
-const pageBeranda = getSlice(579, 760).replace('class="block md:hidden ', 'class="block ') + '\n        </div>';
+const pageBeranda = getSlice(579, 760)
+    .replace('class="block md:hidden ', 'class="block ')
+    .replace(
+        /<a href="\/sd-islam-unggulan\/"([\s\S]*?)<\/a>/,
+        '<button type="button" onclick="switchTab(\'sd-islam\')"$1</button>'
+    ) + '\n        </div>';
 
 // Tab 2: Notifikasi (1124 - 1197)
 const pageNotifikasi = getSlice(1124, 1197);

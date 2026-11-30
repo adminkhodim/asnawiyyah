@@ -141,7 +141,8 @@
         }
 
         function navigateToNews() {
-            const target = '/berita/';
+            const isApp = currentAppMode === ASN_APP_MODES.APP || window.location.pathname.startsWith('/app');
+            const target = isApp ? '/app/berita/' : '/berita/';
 
             if (window.location.pathname !== target) {
                 history.pushState({}, '', target);
@@ -149,6 +150,105 @@
 
             switchTab('kabar');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let _isHandlingPopstate = false;
+
+        /**
+         * Memetakan subpath (/berita/..., /layanan/portal-ibadah/..., dll) secara seragam
+         * untuk Web Publik maupun PWA (/app/...). Mengembalikan true jika rute dikenali.
+         */
+        function dispatchSubPathRoute(subPath) {
+            const cleanPath = (subPath || '/').replace(/\/+$/, '') || '/';
+            if (cleanPath.startsWith('/berita/')) {
+                const rawSlug = cleanPath.split('/berita/')[1];
+                const slug = rawSlug ? decodeURIComponent(rawSlug.split('/')[0]).trim() : '';
+                if (slug && typeof bacaBerita === 'function') {
+                    bacaBerita(slug, true);
+                    return true;
+                }
+            }
+            const directTabMap = {
+                '/berita': 'kabar',
+                '/ppdb': 'ppdb',
+                '/tentang-kami': 'profil',
+                '/sejarah-berdirinya': 'sejarah-berdirinya',
+                '/tujuan-visi-misi': 'tujuan-visi-misi',
+                '/struktur-kepengurusan': 'struktur-kepengurusan',
+                '/pendidikan/semua-program-pilihan': 'program-pilihan',
+                '/pendidikan/sd-islam-unggulan': 'sd-islam',
+                '/pendidikan/pesantren-tahfidz-anak': 'tahfidz-anak',
+                '/pendidikan/pesantren-dewasa-putra': 'dewasa-putra',
+                '/pendidikan/pesantren-dewasa-putri': 'dewasa-putri',
+                '/kehidupan-santri/jadwal-kegiatan': 'jadwal-kegiatan',
+                '/kehidupan-santri/unit-kegiatan': 'unit-kegiatan',
+                '/kehidupan-santri/poskestren': 'poskestren',
+                '/kehidupan-santri/ikatan-alumni': 'alumni',
+                '/kehidupan-santri/ikatan-alumni/form-data-alumni': 'form-alumni',
+                '/layanan': 'layanan-hub',
+                '/layanan/galeri': 'galeri',
+                '/layanan/kalender': 'kalender',
+                '/layanan/portal-ibadah': 'ibadah',
+                '/layanan/portal-ibadah/quran': 'quran-index',
+                '/layanan/portal-ibadah/quran/baca': 'quran-detail',
+                '/layanan/portal-ibadah/quran/halaman': 'quran-page',
+                '/layanan/portal-ibadah/maulid': 'maulid-hub',
+                '/layanan/portal-ibadah/maulid/ad-dibai': 'maulid-index',
+                '/layanan/portal-ibadah/maulid/ad-dibai/baca': 'maulid-detail',
+                '/notifikasi': 'notifikasi',
+                '/pengaturan': 'pengaturan',
+                '/akun': 'pengaturan'
+            };
+            if (directTabMap[cleanPath]) {
+                switchTab(directTabMap[cleanPath], false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/burdah') {
+                if (typeof openBurdahIndex === 'function') openBurdahIndex();
+                else switchTab('burdah-index', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/tahlil-dan-yasin') {
+                if (typeof openTahlilYasinPage === 'function') openTahlilYasinPage();
+                else switchTab('tahlil-yasin', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/quran/pojok') {
+                if (typeof openQuranPojokIndexTab === 'function') openQuranPojokIndexTab();
+                else switchTab('quran-index', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/arah-kiblat' || cleanPath === '/layanan/portal-ibadah/kompas-kiblat') {
+                if (typeof openKompasKiblatPage === 'function') openKompasKiblatPage();
+                else switchTab('kompas-kiblat', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/jadwal-sholat') {
+                if (typeof openJadwalSholatPage === 'function') openJadwalSholatPage();
+                else switchTab('jadwal-sholat', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/wirid/manaqib' || cleanPath === '/wirid/manaqib' || cleanPath === '/manaqib') {
+                if (typeof openManaqibPage === 'function') openManaqibPage(false);
+                else switchTab('manaqib', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/wirid') {
+                if (typeof openWiridPage === 'function') openWiridPage(false);
+                else switchTab('wirid-hub', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/doa') {
+                if (typeof openDoaPage === 'function') openDoaPage(false);
+                else switchTab('doa-hub', false);
+                return true;
+            }
+            if (cleanPath === '/layanan/portal-ibadah/tutorial-ibadah') {
+                if (typeof openTutorialIbadahPage === 'function') openTutorialIbadahPage(false);
+                else switchTab('tutorial-ibadah-hub', false);
+                return true;
+            }
+            return false;
         }
         function handleClientRouting() {
             // Cek URL fallback dari 404.html (GitHub Pages)
@@ -182,6 +282,10 @@
 
             // 2. CEK RUTE MOBILE APP PWA (/app)
             if (path === '/app' || path.startsWith('/app/')) {
+                if (document.body && document.body.getAttribute('data-app-mode') !== 'APP') {
+                    window.location.replace('/app/?route=' + encodeURIComponent(window.location.pathname + window.location.search + window.location.hash));
+                    return;
+                }
                 applyAppModeUI(ASN_APP_MODES.APP);
                 const subTab = params.get('tab') || '';
                 const appSubPath = path.replace(/^\/app/, '').replace(/\/+$/, '') || '/';
@@ -195,33 +299,13 @@
                     if (typeof openTahfidzEvaluasiView === 'function') openTahfidzEvaluasiView();
                     else switchTab('tahfidz', false, '/app?tab=tahfidz');
                 } else if (subTab === 'pengaturan' || subTab === 'akun') {
-                    switchTab('pengaturan', false, '/app?tab=akun');
+                    switchTab('pengaturan', false, '/app/pengaturan');
                 } else if (subTab && document.getElementById('page-' + subTab)) {
                     switchTab(subTab, false);
                 } else if (appSubPath !== '/') {
-                    if (appSubPath === '/berita') switchTab('kabar', false);
-                    else if (appSubPath === '/tentang-kami') switchTab('profil', false);
-                    else if (appSubPath === '/sejarah-berdirinya') switchTab('sejarah-berdirinya', false);
-                    else if (appSubPath === '/tujuan-visi-misi') switchTab('tujuan-visi-misi', false);
-                    else if (appSubPath === '/struktur-kepengurusan') switchTab('struktur-kepengurusan', false);
-                    else if (appSubPath === '/pendidikan/semua-program-pilihan') switchTab('program-pilihan', false);
-                    else if (appSubPath === '/pendidikan/sd-islam-unggulan') switchTab('sd-islam', false);
-                    else if (appSubPath === '/pendidikan/pesantren-tahfidz-anak') switchTab('tahfidz-anak', false);
-                    else if (appSubPath === '/pendidikan/pesantren-dewasa-putra') switchTab('dewasa-putra', false);
-                    else if (appSubPath === '/pendidikan/pesantren-dewasa-putri') switchTab('dewasa-putri', false);
-                    else if (appSubPath === '/kehidupan-santri/jadwal-kegiatan') switchTab('jadwal-kegiatan', false);
-                    else if (appSubPath === '/kehidupan-santri/unit-kegiatan') switchTab('unit-kegiatan', false);
-                    else if (appSubPath === '/kehidupan-santri/poskestren') switchTab('poskestren', false);
-                    else if (appSubPath === '/kehidupan-santri/ikatan-alumni') switchTab('alumni', false);
-                    else if (appSubPath === '/kehidupan-santri/ikatan-alumni/form-data-alumni') switchTab('form-alumni', false);
-                    else if (appSubPath === '/layanan') switchTab('layanan-hub', false);
-                    else if (appSubPath === '/layanan/galeri') switchTab('galeri', false);
-                    else if (appSubPath === '/layanan/kalender') switchTab('kalender', false);
-                    else if (appSubPath === '/layanan/portal-ibadah') switchTab('ibadah', false);
-                    else if (appSubPath === '/ppdb') switchTab('ppdb', false);
-                    else if (appSubPath === '/notifikasi') switchTab('notifikasi', false);
-                    else if (appSubPath === '/pengaturan' || appSubPath === '/akun') switchTab('pengaturan', false);
-                    else switchTab('beranda', false, '/app');
+                    if (!dispatchSubPathRoute(appSubPath)) {
+                        switchTab('beranda', false, '/app');
+                    }
                 } else {
                     switchTab('beranda', false, '/app');
                 }
@@ -426,11 +510,19 @@
                 switchTab('admin', false, '/admin');
             } else if (path === '/app' || path.startsWith('/app/')) {
                 applyAppModeUI(ASN_APP_MODES.APP);
-                const subTab = new URLSearchParams(window.location.search).get('tab');
-                if (subTab && typeof switchTab === 'function') {
-                    switchTab(subTab, false, window.location.pathname + window.location.search);
-                } else {
-                    switchTab('beranda', false, '/app');
+                _isHandlingPopstate = true;
+                try {
+                    const subTab = new URLSearchParams(window.location.search).get('tab');
+                    const appSubPath = path.replace(/^\/app/, '').replace(/\/+$/, '') || '/';
+                    if (subTab && typeof switchTab === 'function') {
+                        switchTab(subTab, false, window.location.pathname + window.location.search);
+                    } else if (appSubPath !== '/' && dispatchSubPathRoute(appSubPath)) {
+                        // Ditangani oleh dispatchSubPathRoute
+                    } else {
+                        switchTab('beranda', false, '/app');
+                    }
+                } finally {
+                    _isHandlingPopstate = false;
                 }
             } else if (path === '/pengaturan') {
                 const isMobile = window.innerWidth < 768;
@@ -478,7 +570,7 @@
                     return;
                 }
                 if (window.location.pathname.startsWith('/admin')) {
-                    window.location.href = (tabId === 'pengaturan') ? '/app?tab=pengaturan' : '/';
+                    window.location.href = (tabId === 'pengaturan') ? '/app/pengaturan' : '/';
                     return;
                 }
                 window.location.href = '/app?tab=' + encodeURIComponent(tabId);
@@ -498,14 +590,15 @@
                 (typeof localStorage !== 'undefined' && (localStorage.getItem('asnawiyyah_admin_token') || localStorage.getItem('asnawiyyah_pengasuh_token')))
             );
             if (tabId === 'admin' && window.innerWidth < 768 && !isAdminLoggedIn && !hasAdminToken) {
-                if (updateUrl) {
-                    window.history.replaceState({ tab: 'pengaturan' }, '', '/');
+                if (updateUrl && !_isHandlingPopstate) {
+                    const fallbackUrl = (currentAppMode === ASN_APP_MODES.APP || window.location.pathname.startsWith('/app')) ? '/app/pengaturan' : '/';
+                    window.history.replaceState({ tab: 'pengaturan' }, '', fallbackUrl);
                 }
                 switchTab('pengaturan', updateUrl);
                 return;
             }
 
-            if (tabId === 'pengaturan' && window.innerWidth >= 1024) {
+            if (tabId === 'pengaturan' && window.innerWidth >= 1024 && currentAppMode !== ASN_APP_MODES.APP && !window.location.pathname.startsWith('/app')) {
                 const isAdmin = (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn) || 
                                 (typeof ASNIdentity !== 'undefined' && (ASNIdentity.currentRole === 'admin' || ASNIdentity.currentRole === 'editor' || ASNIdentity.currentRole === 'PENGASUH' || (typeof isAsnAdminRole === 'function' && isAsnAdminRole(ASNIdentity.currentRole))));
                 if (isAdmin) {
@@ -519,7 +612,7 @@
                 updateUrl = false;
             }
 
-            if (updateUrl) {
+            if (updateUrl && !_isHandlingPopstate) {
                 let targetUrl = '/';
                 if (customUrl) {
                     targetUrl = customUrl;
@@ -1504,7 +1597,8 @@
             currentActiveNews = news;
 
             if (!skipHistory) {
-                const canonicalUrl = `/berita/${news.slug}`;
+                const isApp = currentAppMode === ASN_APP_MODES.APP || window.location.pathname.startsWith('/app');
+                const canonicalUrl = isApp ? `/app/berita/${news.slug}` : `/berita/${news.slug}`;
                 if (window.location.pathname !== canonicalUrl) {
                     window.history.pushState({ id: news.news_id }, news.judul, canonicalUrl);
                 }

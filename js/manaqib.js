@@ -21,7 +21,7 @@
 
     function openManaqibPage(updateUrl = true) {
         if (typeof switchTab === 'function') {
-            switchTab('manaqib', updateUrl, '/layanan/portal-ibadah/wirid/manaqib');
+            switchTab('manaqib', updateUrl);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         renderManaqibContent();

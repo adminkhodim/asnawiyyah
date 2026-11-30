@@ -4,9 +4,16 @@
     <meta charset="utf-8">
     <title>Redirecting...</title>
     <script>
-      // Fallback routing untuk GitHub Pages SPA
+      // Fallback routing untuk GitHub Pages / static host SPA dengan isolasi domain (/app, /admin, /)
       var path = window.location.pathname;
-      window.location.replace('/?route=' + encodeURIComponent(path));
+      var fullRoute = path + window.location.search + window.location.hash;
+      if (path === '/app' || path.indexOf('/app/') === 0) {
+        window.location.replace('/app/?route=' + encodeURIComponent(fullRoute));
+      } else if (path === '/admin' || path.indexOf('/admin/') === 0 || path === '/administrator' || path.indexOf('/administrator/') === 0) {
+        window.location.replace('/admin/?route=' + encodeURIComponent(fullRoute));
+      } else {
+        window.location.replace('/?route=' + encodeURIComponent(fullRoute));
+      }
     </script>
   </head>
   <body>
