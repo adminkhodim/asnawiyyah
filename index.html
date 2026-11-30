@@ -61,7 +61,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
-    <link rel="stylesheet" href="/css/styles.min.css?v=105">
+    <link rel="stylesheet" href="/css/styles.min.css?v=106">
 
     <!-- Anti-Flicker Dark Mode Script -->
     <script>
@@ -1841,16 +1841,16 @@
                             class="text-center py-6 px-4 bg-slate-50/70 dark:bg-[#1c2836]/40 rounded-2xl border border-dashed border-slate-200 dark:border-[#253447]">
                             <i
                                 class="fa-regular fa-calendar-check text-2xl text-slate-300 dark:text-slate-600 mb-2 block"></i>
-                            <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" id="cal-agenda-empty-text">Belum
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3.5" id="cal-agenda-empty-text">Belum
                                 ada agenda pada tanggal ini</p>
                             <div class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-sm mx-auto">
                                 <button type="button" onclick="openModalPengingatSelectedDate()"
-                                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 active:scale-95 border border-teal-600 dark:border-emerald-400 text-teal-700 dark:text-emerald-300 bg-white dark:bg-[#1c2836] hover:bg-teal-50 dark:hover:bg-emerald-950/40 shadow-xs">
+                                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 active:scale-95 border border-emerald-600 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs">
                                     <i class="fa-solid fa-plus text-xs"></i>
                                     <span id="cal-btn-add-agenda-label">Tambah Agenda 29 November</span>
                                 </button>
                                 <button type="button" onclick="syncFromGoogleCalendar()"
-                                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 active:scale-95 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#1c2836] hover:bg-slate-100 dark:hover:bg-[#253447]"
+                                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-2 active:scale-95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-[#1c2836] hover:bg-amber-50/50 dark:hover:bg-[#253447] shadow-xs"
                                     title="Tarik pengingat & acara dari Google Calendar Anda">
                                     <i class="fa-brands fa-google text-amber-500 text-xs"></i>
                                     <span>Sync Google Calendar</span>
@@ -1871,47 +1871,6 @@
                     </div>
                 </div>
 
-            </div>
-
-            <!-- 4. BILAH SINKRONISASI KALENDER HP (FITUR EKSKLUSIF ASNAWIYYAH) -->
-            <div id="cal-sync-wrapper">
-                <div id="cal-sync-buttons-box"
-                    class="bg-white dark:bg-[#15202d] p-1.5 sm:p-2 rounded-2xl md:rounded-3xl shadow-xs border border-slate-100 dark:border-[#253447] flex items-center gap-1.5 sm:gap-2 transition-all">
-                    <div class="grid grid-cols-4 gap-1.5 sm:gap-2 flex-1">
-                        <button type="button" onclick="openModalPengingatPribadi()"
-                            class="py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/60 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/40 flex items-center justify-center transition active:scale-95 shadow-2xs"
-                            title="Buat Pengingat Pribadi Saya ke Google Calendar">
-                            <i class="fa-solid fa-bell text-sm"></i>
-                        </button>
-                        <button type="button" onclick="subscribeToGoogleCalendar()"
-                            class="py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[#1c2836] dark:hover:bg-[#253447] text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-[#253447] flex items-center justify-center transition active:scale-95 shadow-2xs"
-                            title="Langganan ke Google Calendar">
-                            <i class="fa-brands fa-google text-sm text-amber-500"></i>
-                        </button>
-                        <button type="button" onclick="subscribeToAppleCalendar()"
-                            class="py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[#1c2836] dark:hover:bg-[#253447] text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-[#253447] flex items-center justify-center transition active:scale-95 shadow-2xs"
-                            title="Apple Calendar (iPhone/iPad) / Kalender Bawaan HP">
-                            <i class="fa-brands fa-apple text-sm text-slate-800 dark:text-slate-100"></i>
-                        </button>
-                        <button type="button" onclick="downloadIcalFile()"
-                            class="py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[#1c2836] dark:hover:bg-[#253447] text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-[#253447] flex items-center justify-center transition active:scale-95 shadow-2xs"
-                            title="Unduh Berkas Kalender .ICS">
-                            <i class="fa-solid fa-download text-sm text-emerald-600 dark:text-emerald-400"></i>
-                        </button>
-                    </div>
-                    <button type="button" onclick="toggleCalendarSyncBar()"
-                        class="w-8 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[#1c2836] dark:hover:bg-[#253447] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 border border-slate-200/70 dark:border-[#253447] flex items-center justify-center transition active:scale-95 shrink-0"
-                        title="Sembunyikan Bilah Tombol">
-                        <i class="fa-solid fa-chevron-up text-xs"></i>
-                    </button>
-                </div>
-
-                <button type="button" id="cal-sync-collapsed-pill" onclick="toggleCalendarSyncBar()"
-                    class="w-full py-1.5 px-3 bg-white dark:bg-[#15202d] hover:bg-slate-50 dark:hover:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] text-[10.5px] font-bold text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400 flex items-center justify-center gap-2 shadow-2xs transition active:scale-98 hidden">
-                    <i class="fa-solid fa-bell text-amber-500 text-xs"></i>
-                    <span>Sinkronisasi & Pengingat Kalender HP</span>
-                    <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
-                </button>
             </div>
 
         </div>
@@ -23896,6 +23855,36 @@
                         Islam & Agenda Khusus Pesantren.
                     </p>
                 </div>
+                <!-- Langganan Kalender Pesantren Resmi -->
+                <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-800/40 space-y-2">
+                    <h4 class="font-bold text-emerald-900 dark:text-emerald-200 flex items-center justify-between">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-calendar-plus text-emerald-600 dark:text-emerald-400"></i>
+                            Langganan Jadwal Pesantren
+                        </span>
+                        <span class="text-[10px] font-normal text-emerald-600 dark:text-emerald-400">Otomatis Terupdate</span>
+                    </h4>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Sinkronkan agenda resmi, libur santri, dan hari besar Islam langsung ke kalender di HP Anda:
+                    </p>
+                    <div class="grid grid-cols-3 gap-1.5 pt-1">
+                        <button type="button" onclick="subscribeToGoogleCalendar()"
+                            class="py-2 px-2 rounded-xl bg-white dark:bg-[#1c2836] hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95">
+                            <i class="fa-brands fa-google text-amber-500"></i>
+                            <span>Google</span>
+                        </button>
+                        <button type="button" onclick="subscribeToAppleCalendar()"
+                            class="py-2 px-2 rounded-xl bg-white dark:bg-[#1c2836] hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95">
+                            <i class="fa-brands fa-apple text-slate-800 dark:text-slate-100"></i>
+                            <span>Apple</span>
+                        </button>
+                        <button type="button" onclick="downloadIcalFile()"
+                            class="py-2 px-2 rounded-xl bg-white dark:bg-[#1c2836] hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95">
+                            <i class="fa-solid fa-download text-emerald-600"></i>
+                            <span>File .ICS</span>
+                        </button>
+                    </div>
+                </div>
                 <button type="button" onclick="closeModalInfoKalender()"
                     class="w-full py-2.5 bg-slate-100 dark:bg-[#1c2836] hover:bg-slate-200 dark:hover:bg-[#253447] text-slate-800 dark:text-slate-100 rounded-xl text-xs font-bold transition">
                     Mengerti & Tutup
@@ -24600,7 +24589,7 @@
     <script src="data-qasidah-burdah.js"></script>
     <script src="data-tahlil-yasin.js"></script>
     <script src="data-manaqib.js"></script>
-    <script src="js/api.js?v=105"></script>
+    <script src="js/api.js?v=106"></script>
     <script src="js/db-adapter.js?v=60"></script>
     <script src="js/data-programs.js"></script>
 

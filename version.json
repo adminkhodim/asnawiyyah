@@ -1,11 +1,11 @@
 {
-    "version": "2.7.2",
-    "buildTime": "2026-11-30T09:15:00+07:00",
-    "title": "Sinkronisasi Google Calendar API & Persistensi Agenda Pribadi",
+    "version": "2.7.3",
+    "buildTime": "2026-11-30T10:18:00+07:00",
+    "title": "Penyederhanaan UI/UX Kalender & Pemusatan Sinkronisasi Google Calendar",
     "highlights": [
-        "Persistensi otomatis agenda pribadi ke Tab [Agenda Saya] saat membuat pengingat kalender",
-        "Integrasi tombol [🔄 Sync Google Calendar] menggunakan Google Identity & Calendar API untuk menarik agenda pribadi",
-        "Penanda dot hijau/emerald khusus pada grid kalender untuk tanggal yang memiliki agenda pribadi atau Google Calendar",
-        "Pembaruan Service Worker cache (v105) dan cache-busting aset"
+        "Pemusatan tombol Google Calendar hanya di Tab [Agenda Saya] sehingga antarmuka kalender bersih dan tidak membingungkan",
+        "Penghapusan bilah aksi ganda bawah untuk memaksimalkan area tampilan kalender di layar ponsel",
+        "Pemindahan fitur langganan jadwal pesantren resmi (Google, Apple, ICS) ke modal Informasi Kalender (ikon info)",
+        "Pembaruan Service Worker cache (v106) dan cache-busting aset"
     ]
 }
