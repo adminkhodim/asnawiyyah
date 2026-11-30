@@ -1,11 +1,11 @@
 {
-    "version": "2.7.3",
-    "buildTime": "2026-11-30T10:18:00+07:00",
-    "title": "Penyederhanaan UI/UX Kalender & Pemusatan Sinkronisasi Google Calendar",
+    "version": "2.7.4",
+    "buildTime": "2026-11-30T10:25:00+07:00",
+    "title": "Penyempurnaan Proporsi Banner Hijau Kalender & Tombol Aksi",
     "highlights": [
-        "Pemusatan tombol Google Calendar hanya di Tab [Agenda Saya] sehingga antarmuka kalender bersih dan tidak membingungkan",
-        "Penghapusan bilah aksi ganda bawah untuk memaksimalkan area tampilan kalender di layar ponsel",
-        "Pemindahan fitur langganan jadwal pesantren resmi (Google, Apple, ICS) ke modal Informasi Kalender (ikon info)",
-        "Pembaruan Service Worker cache (v106) dan cache-busting aset"
+        "Penyerasian Kartu Hijau Kalender agar menyatu proporsional dengan kotak kalender di bawahnya",
+        "Penambahan jeda presisi (padding & margin) dari header navbar dan sisi kanan-kiri layar",
+        "Penyempurnaan gaya visual 2 tombol ikon (Info & Koreksi Hijriyah) menjadi rounded squircle modern",
+        "Pembaruan Service Worker cache (v107) dan cache-busting aset"
     ]
 }
