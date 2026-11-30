@@ -75,17 +75,26 @@ const pageNotifikasi = getSlice(1124, 1197);
 // Tab 3: Kabar (1198 - 1313)
 const pageKabar = getSlice(1198, 1313);
 
+// PPDB, Profil, Sejarah, Visi Misi, Struktur (1314 - 1743)
+const pagePublicInfo = getSlice(1314, 1743);
+
 // Tab 4: Kalender (1744 - 1879)
 const pageKalender = getSlice(1744, 1879);
 
 // Tab 5: Pengaturan (1880 - 3405) - Contains all 5 role dashboards (Wali, Asatidz, Pengasuh, Admin)
 const pagePengaturan = getSlice(1880, 3405);
 
+// Program Pilihan, Jadwal Kegiatan, Unit Kegiatan, Poskestren, Layanan, Galeri, Alumni (3406 - 4282)
+const pageProgramsAndLife = getSlice(3406, 4282);
+
 // Ibadah pages (4283 - 7522)
 const pageIbadahGroup = getSlice(4283, 7522);
 
 // Detail Berita (7523 - 7704)
 const pageDetailBerita = getSlice(7523, 7704);
+
+// Form Alumni (16177 - 16513)
+const pageFormAlumni = getSlice(16177, 16513);
 
 const mainEnd = '</main>';
 
@@ -151,6 +160,8 @@ const scriptSnippet = `
     <script src="js/db-adapter.js?v=60"></script>
     <script src="js/data-programs.js"></script>
     <script src="js/programs.js"></script>
+    <script src="js/ppdb.js"></script>
+    <script src="js/alumni.js?v=66"></script>
     <script src="js/ibadah.js?v=73"></script>
     <script src="js/manaqib.js?v=1"></script>
     <script src="js/jadwal-sholat.js"></script>
@@ -206,10 +217,13 @@ const finalAppHtml = [
     pageBeranda,
     pageNotifikasi,
     pageKabar,
+    pagePublicInfo,
     pageKalender,
     pagePengaturan,
+    pageProgramsAndLife,
     pageIbadahGroup,
     pageDetailBerita,
+    pageFormAlumni,
     mainEnd,
     bottomNav,
     footer,

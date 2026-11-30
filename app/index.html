@@ -817,6 +817,436 @@
         </div>
 
         <!-- ==================== TABS 3: PPDB HUB ==================== -->
+        <div id="page-ppdb" class="tab-content hidden space-y-6">
+
+            <!-- BARIS KEMBALI & HEADER UTAMA -->
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-5 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <button onclick="switchTab('beranda')"
+                        class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                        title="Kembali ke Beranda">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                    <div>
+                        <span
+                            class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Layanan
+                            Pendaftaran</span>
+                        <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Penerimaan Santri
+                            Baru (PPDB)</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB SELECTOR (Formulir Daftar / Cek Kelulusan) -->
+            <div
+                class="flex p-1 bg-slate-100 dark:bg-[#1c2836] rounded-2xl max-w-sm mx-auto border border-transparent dark:border-[#253447]">
+                <button onclick="togglePPDBSubPage('daftar')" id="ppdb-sub-daftar"
+                    class="flex-1 text-center py-2 text-xs font-bold rounded-xl bg-white dark:bg-[#15202d] text-brand-900 dark:text-emerald-400 shadow-sm transition">
+                    <i class="fa-solid fa-file-signature mr-1.5"></i> Formulir Daftar
+                </button>
+                <button onclick="togglePPDBSubPage('cek')" id="ppdb-sub-cek"
+                    class="flex-1 text-center py-2 text-xs font-bold rounded-xl text-slate-500 dark:text-slate-400 hover:text-brand-900 dark:hover:text-emerald-300 transition">
+                    <i class="fa-solid fa-circle-check mr-1.5"></i> Cek Kelulusan
+                </button>
+            </div>
+
+            <!-- CONTAINER 1: FORMULIR PENDAFTARAN -->
+            <div id="ppdb-container-daftar" class="space-y-6">
+                <div
+                    class="bg-white dark:bg-[#15202d] p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-4">
+                    <div class="text-center max-w-md mx-auto mb-6">
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">Pendaftaran Santri Baru TA
+                            2026/2027</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lengkapi berkas pendaftaran santri
+                            secara online lewat
+                            formulir interaktif di bawah ini.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mb-6 border-b border-slate-100 pb-5 text-center">
+                        <div class="p-2 rounded-xl bg-brand-50 border border-brand-100">
+                            <span class="block text-xs font-bold text-brand-800">Langkah 1</span>
+                            <span class="text-[10px] text-brand-600">Isi Formulir</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50">
+                            <span class="block text-xs font-bold text-slate-400">Langkah 2</span>
+                            <span class="text-[10px] text-slate-400 dark:text-slate-500">Verifikasi Dokumen</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50">
+                            <span class="block text-xs font-bold text-slate-400">Langkah 3</span>
+                            <span class="text-[10px] text-slate-400 dark:text-slate-500">Ujian Seleksi</span>
+                        </div>
+                    </div>
+
+                    <form id="ppdbForm" onsubmit="handlePPDBSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nama Lengkap
+                                    Calon Santri</label>
+                                <input type="text" id="ppdb-nama" required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
+                                    placeholder="Masukkan nama sesuai ijazah">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nomor Induk Siswa
+                                    Nasional (NISN)</label>
+                                <input type="number" id="ppdb-nisn" required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
+                                    placeholder="Masukkan 10 digit NISN">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nama Ayah / Ibu
+                                    Kandung</label>
+                                <input type="text" id="ppdb-wali" required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
+                                    placeholder="Nama wali pendaftar">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nomor WhatsApp
+                                    Aktif</label>
+                                <input type="tel" id="ppdb-whatsapp" required
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
+                                    placeholder="Contoh: 08123456789">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Program Pendidikan
+                                Pilihan</label>
+                            <select id="ppdb-program" required
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white">
+                                <option value="" disabled selected>Pilih salah satu jenjang pendidikan</option>
+                                <option value="SD Islam Unggulan">SD Islam Unggulan (Usia 6 - 12 Tahun)</option>
+                                <option value="Pesantren Tahfidz Anak">Pesantren Tahfidz Anak (Usia 6 - 12 Tahun)
+                                </option>
+                                <option value="Pesantren Dewasa Putra">Pesantren Dewasa Putra (Lulusan SMA/Umum)
+                                </option>
+                                <option value="Pesantren Dewasa Putri">Pesantren Dewasa Putri (Lulusan SMA/Umum)
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit" id="submit-btn"
+                                class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-circle-check" id="submit-btn-icon"></i>
+                                <span id="submit-btn-text">Kirim Formulir Pendaftaran</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- UNDUH DOKUMEN RESMI -->
+                <section class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2
+                            class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center">
+                            <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Dokumen Resmi & Download
+                        </h2>
+                        <span class="text-[11px] font-bold text-brand-700 bg-brand-50 px-2 py-1 rounded-lg">3 Berkas
+                            Aktif</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div
+                            class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 rounded-2xl transition border border-slate-100">
+                            <div class="flex items-center space-x-3.5 min-w-0">
+                                <div
+                                    class="w-10 h-10 bg-red-50 text-red-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-pdf text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="text-xs md:text-sm font-bold text-slate-700 truncate">Brosur & Rincian
+                                        Biaya PPDB 2026.pdf</h4>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Ukuran: 4.2 MB • Diunduh: 1,200x</p>
+                                </div>
+                            </div>
+                            <a href="#" onclick="simulateDownload('Brosur PPDB 2026.pdf')"
+                                class="w-9 h-9 bg-white text-slate-500 hover:text-brand-700 hover:bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm border border-slate-200 transition">
+                                <i class="fa-solid fa-download"></i>
+                            </a>
+                        </div>
+
+                        <div
+                            class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 rounded-2xl transition border border-slate-100">
+                            <div class="flex items-center space-x-3.5 min-w-0">
+                                <div
+                                    class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-word text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="text-xs md:text-sm font-bold text-slate-700 truncate">Formulir
+                                        Pendaftaran Santri Baru.docx</h4>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Ukuran: 840 KB • Diunduh: 540x</p>
+                                </div>
+                            </div>
+                            <a href="#" onclick="simulateDownload('Formulir Pendaftaran.docx')"
+                                class="w-9 h-9 bg-white text-slate-500 hover:text-brand-700 hover:bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm border border-slate-200 transition">
+                                <i class="fa-solid fa-download"></i>
+                            </a>
+                        </div>
+
+                        <div
+                            class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 rounded-2xl transition border border-slate-100">
+                            <div class="flex items-center space-x-3.5 min-w-0">
+                                <div
+                                    class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-shield text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="text-xs md:text-sm font-bold text-slate-700 truncate">Tata Tertib & Buku
+                                        Saku Santri.pdf</h4>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Ukuran: 1.8 MB • Diunduh: 890x</p>
+                                </div>
+                            </div>
+                            <a href="#" onclick="simulateDownload('Tata Tertib Santri.pdf')"
+                                class="w-9 h-9 bg-white text-slate-500 hover:text-brand-700 hover:bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm border border-slate-200 transition">
+                                <i class="fa-solid fa-download"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- CONTAINER 2: CEK STATUS PENDAFTARAN -->
+            <div id="ppdb-container-cek"
+                class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-6 hidden">
+                <div class="text-center max-w-md mx-auto">
+                    <h2 class="text-xl font-bold text-slate-800">Cek Status Hasil Seleksi</h2>
+                    <p class="text-xs text-slate-500 mt-1">Cari status pendaftaran Anda secara real-time langsung ke
+                        database kami dengan memasukkan NISN terdaftar.</p>
+                </div>
+
+                <div class="max-w-md mx-auto space-y-3">
+                    <div class="relative">
+                        <input type="number" id="search-nisn-input"
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
+                            placeholder="Masukkan 10 digit NISN Anda...">
+                        <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                    </div>
+                    <button onclick="handleStatusCheck()" id="search-btn"
+                        class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 rounded-2xl text-xs transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-spinner animate-spin hidden" id="search-spinner"></i>
+                        <span id="search-btn-text">Cari Data Santri</span>
+                    </button>
+                </div>
+
+                <div id="status-result-box"
+                    class="max-w-md mx-auto bg-slate-50 p-5 rounded-2xl border border-slate-100 hidden">
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TABS: PROFIL PESANTREN ==================== -->
+        <div id="page-profil" class="tab-content hidden space-y-8 px-4 md:px-8 py-4 md:py-6">
+
+            <!-- PROFILE HEADER -->
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('beranda')"
+                        class="w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-xl flex items-center justify-center transition active:scale-95 shrink-0"
+                        title="Kembali ke Beranda">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+
+                    <div>
+                        <span
+                            class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-[0.18em] block">
+                            Tentang Kami
+                        </span>
+                        <h2 class="text-base md:text-xl font-bold text-slate-800 dark:text-slate-100">
+                            Profil PPTQ Asnawiyyah
+                        </h2>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('ppdb')"
+                    class="hidden md:inline-flex px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow-sm transition items-center gap-2">
+                    <span>Daftar PPDB</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- IDENTITY HERO -->
+            <section class="relative overflow-hidden rounded-[2rem] text-white shadow-lg"
+                style="background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #047857 100%);">
+
+                <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/5"></div>
+                <div class="absolute -right-8 -bottom-20 w-72 h-72 rounded-full border-[32px] border-white/5"></div>
+
+                <div class="relative z-10 p-6 md:p-10">
+                    <div class="flex flex-wrap items-center gap-2 mb-5">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand-950">
+                            <i class="fa-solid fa-location-dot text-[9px]"></i>
+                            Pilangwetan, Demak
+                        </span>
+
+                        <span
+                            class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-50">
+                            Berdiri sejak 1981
+                        </span>
+                    </div>
+
+                    <div class="max-w-4xl">
+                        <p class="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-emerald-200 mb-3">
+                            Pondok Pesantren Tahfidzul Qur'an
+                        </p>
+
+                        <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                            PPTQ Asnawiyyah
+                        </h1>
+
+                        <p class="mt-4 max-w-2xl text-sm md:text-base leading-relaxed text-emerald-50">
+                            Mencetak Generasi Qur'ani, Berakhlak Mulia, Unggul dalam Ilmu Syariah,
+                            dan Berwawasan Luas.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFIL SUB-MENU GRID -->
+            <section class="grid grid-cols-3 gap-3 md:gap-5 mt-6">
+                <button onclick="switchTab('sejarah-berdirinya')"
+                    class="flex flex-col items-center bg-white dark:bg-[#15202d] border border-slate-100 dark:border-[#253447] rounded-[1.5rem] p-4 md:p-6 shadow-sm hover:shadow-md transition group">
+                    <div
+                        class="w-12 h-12 md:w-16 md:h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 rounded-full flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-4 group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <span
+                        class="text-[10px] md:text-sm font-bold text-slate-700 dark:text-slate-300 text-center uppercase tracking-wide">Sejarah</span>
+                </button>
+                <button onclick="switchTab('tujuan-visi-misi')"
+                    class="flex flex-col items-center bg-white dark:bg-[#15202d] border border-slate-100 dark:border-[#253447] rounded-[1.5rem] p-4 md:p-6 shadow-sm hover:shadow-md transition group">
+                    <div
+                        class="w-12 h-12 md:w-16 md:h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 rounded-full flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-4 group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <span
+                        class="text-[10px] md:text-sm font-bold text-slate-700 dark:text-slate-300 text-center uppercase tracking-wide">Visi
+                        Misi</span>
+                </button>
+                <button onclick="switchTab('struktur-kepengurusan')"
+                    class="flex flex-col items-center bg-white dark:bg-[#15202d] border border-slate-100 dark:border-[#253447] rounded-[1.5rem] p-4 md:p-6 shadow-sm hover:shadow-md transition group">
+                    <div
+                        class="w-12 h-12 md:w-16 md:h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 rounded-full flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-4 group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <span
+                        class="text-[10px] md:text-sm font-bold text-slate-700 dark:text-slate-300 text-center uppercase tracking-wide">Struktur</span>
+                </button>
+            </section>
+        </div>
+
+        <!-- ==================== TABS BARU: SUB-MENU PROFIL ==================== -->
+        <div id="page-sejarah-berdirinya" class="tab-content hidden space-y-8 px-4 md:px-8 py-4 md:py-6">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('profil')"
+                        class="w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-xl flex items-center justify-center transition active:scale-95 shrink-0"
+                        title="Kembali ke Profil">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                    <div>
+                        <span
+                            class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-[0.18em] block">
+                            Profil PPTQ Asnawiyyah
+                        </span>
+                        <h2 class="text-base md:text-xl font-bold text-slate-800 dark:text-slate-100">Sejarah Berdirinya
+                        </h2>
+                    </div>
+                </div>
+                <button onclick="switchTab('beranda')"
+                    class="w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-xl flex items-center justify-center transition active:scale-95 shrink-0"
+                    title="Kembali ke Beranda">
+                    <i class="fa-solid fa-house text-xs"></i>
+                </button>
+            </div>
+            <section class="space-y-4">
+                <div class="grid md:grid-cols-[180px_1fr] gap-5 md:gap-8">
+                    <div
+                        class="rounded-3xl bg-brand-50 dark:bg-emerald-950/30 border border-brand-100 dark:border-emerald-900/50 p-5 md:p-6 h-fit">
+                        <span
+                            class="block text-[10px] font-extrabold uppercase tracking-widest text-brand-700 dark:text-emerald-400">Didirikan</span>
+                        <strong
+                            class="block mt-1 text-4xl md:text-5xl font-black tracking-tight text-brand-900 dark:text-emerald-300">1981</strong>
+                        <p class="mt-2 text-xs leading-relaxed text-brand-700 dark:text-emerald-400/80">5 Desember 1981
+                        </p>
+                    </div>
+                    <div id="public-sejarah-container"
+                        class="rounded-3xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] p-5 md:p-7 space-y-4 text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <!-- Akan dirender oleh JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-tujuan-visi-misi" class="tab-content hidden space-y-8 px-4 md:px-8 py-4 md:py-6">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('profil')"
+                        class="w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-xl flex items-center justify-center transition active:scale-95 shrink-0"
+                        title="Kembali ke Profil">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                    <div>
+                        <span
+                            class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-[0.18em] block">
+                            Profil PPTQ Asnawiyyah
+                        </span>
+                        <h2 class="text-base md:text-xl font-bold text-slate-800 dark:text-slate-100">Visi & Misi</h2>
+                    </div>
+                </div>
+                <button onclick="switchTab('beranda')"
+                    class="w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-xl flex items-center justify-center transition active:scale-95 shrink-0"
+                    title="Kembali ke Beranda">
+                    <i class="fa-solid fa-house text-xs"></i>
+                </button>
+            </div>
+            <section class="space-y-4">
+                <div id="public-visimisi-container"
+                    class="rounded-3xl border border-slate-100 dark:border-[#253447] bg-slate-50 dark:bg-[#1c2836] p-6 md:p-8 space-y-4 text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <!-- Akan dirender oleh JS -->
+                </div>
+            </section>
+        </div>
+
+        <div id="page-struktur-kepengurusan" class="tab-content hidden space-y-8 px-4 md:px-8 py-4 md:py-6">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('profil')"
+                        class="w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-xl flex items-center justify-center transition active:scale-95 shrink-0"
+                        title="Kembali ke Profil">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                    <div>
+                        <span
+                            class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-[0.18em] block">
+                            Profil PPTQ Asnawiyyah
+                        </span>
+                        <h2 class="text-base md:text-xl font-bold text-slate-800 dark:text-slate-100">Struktur
+                            Kepengurusan</h2>
+                    </div>
+                </div>
+                <button onclick="switchTab('beranda')"
+                    class="w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-xl flex items-center justify-center transition active:scale-95 shrink-0"
+                    title="Kembali ke Beranda">
+                    <i class="fa-solid fa-house text-xs"></i>
+                </button>
+            </div>
+            <section class="space-y-4">
+                <div id="public-pengurus-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Akan dirender oleh JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== TABS BARU: KALENDER INDONESIA & JAWA (ALA NU ONLINE) ==================== -->
         <div id="page-kalender" class="tab-content hidden max-w-xl mx-auto px-3 sm:px-4 pt-2 pb-6 space-y-2">
 
             <!-- 1. HEADER UTAMA HIJAU EMERALD ALA NU ONLINE -->
@@ -2479,6 +2909,883 @@
         </div>
 
         <!-- ==================== TABS BARU: PROGRAM PILIHAN ==================== -->
+        <div id="page-program-pilihan" class="tab-content hidden space-y-6">
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-6">
+
+                <!-- Header Halaman -->
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="switchTab('beranda')"
+                            class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                            title="Kembali">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <div>
+                            <span
+                                class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Program
+                                Pilihan</span>
+                            <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Pilihan
+                                jenjang & program
+                                pendidikan Al-Qur'an</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid 3 Kolom Card (Ukuran Ratio Carousel Banner aspect-[21/9]) -->
+                <div id="program-pilihan-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5">
+                    <!-- Rendered dynamically from PROGRAM_DATA -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== TABS DETAIL: PROGRAM (RENDERED VIA PROGRAM_DATA) ==================== -->
+        <div id="page-sd-islam" class="tab-content hidden space-y-6"></div>
+        <div id="page-tahfidz-anak" class="tab-content hidden space-y-6"></div>
+        <div id="page-dewasa-putra" class="tab-content hidden space-y-6"></div>
+        <div id="page-dewasa-putri" class="tab-content hidden space-y-6"></div>
+
+        <!-- ==================== TABS BARU: JADWAL KEGIATAN ==================== -->
+        <div id="page-jadwal-kegiatan" class="tab-content hidden space-y-6">
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-6">
+
+                <!-- Header Halaman -->
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="switchTab('beranda')"
+                            class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                            title="Kembali">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <div>
+                            <span
+                                class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Informasi
+                                Santri</span>
+                            <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Jadwal
+                                Kegiatan Pesantren</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi 4 Sub-Tab (Harian, Mingguan, Bulanan, Tahunan) -->
+                <div class="flex p-1 bg-slate-100 dark:bg-[#1c2836] rounded-2xl max-w-lg mx-auto gap-1">
+                    <button onclick="toggleJadwalSubPage('harian')" id="jadwal-sub-harian"
+                        class="jadwal-sub-btn flex-1 text-center py-2 text-[11px] md:text-xs font-bold rounded-xl bg-white text-brand-900 shadow-sm transition">
+                        Harian
+                    </button>
+                    <button onclick="toggleJadwalSubPage('mingguan')" id="jadwal-sub-mingguan"
+                        class="jadwal-sub-btn flex-1 text-center py-2 text-[11px] md:text-xs font-bold rounded-xl text-slate-500 hover:text-brand-900 transition">
+                        Mingguan
+                    </button>
+                    <button onclick="toggleJadwalSubPage('bulanan')" id="jadwal-sub-bulanan"
+                        class="jadwal-sub-btn flex-1 text-center py-2 text-[11px] md:text-xs font-bold rounded-xl text-slate-500 hover:text-brand-900 transition">
+                        Bulanan
+                    </button>
+                    <button onclick="toggleJadwalSubPage('tahunan')" id="jadwal-sub-tahunan"
+                        class="jadwal-sub-btn flex-1 text-center py-2 text-[11px] md:text-xs font-bold rounded-xl text-slate-500 hover:text-brand-900 transition">
+                        Tahunan
+                    </button>
+                </div>
+
+                <!-- SUB-PAGE 1: HARIAN -->
+                <div id="jadwal-container-harian" class="jadwal-sub-container space-y-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3
+                            class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center">
+                            <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Rutinitas Santri Harian
+                        </h3>
+                        <span id="jadwal-harian-count"
+                            class="text-[10px] text-brand-700 dark:text-emerald-400 bg-brand-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full font-bold">24
+                            Jam</span>
+                    </div>
+
+                    <div id="public-jadwal-harian-list"
+                        class="space-y-2.5 border-l-2 border-brand-100 dark:border-emerald-800 pl-4 ml-2">
+                        <!-- Dimuat secara dinamis oleh renderPublicJadwalKegiatan() -->
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 2: MINGGUAN -->
+                <div id="jadwal-container-mingguan" class="jadwal-sub-container hidden space-y-3">
+                    <h3
+                        class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center mb-2">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Agenda Mingguan Pesantren
+                    </h3>
+
+                    <div id="public-jadwal-mingguan-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Dimuat secara dinamis oleh renderPublicJadwalKegiatan() -->
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 3: BULANAN -->
+                <div id="jadwal-container-bulanan" class="jadwal-sub-container hidden space-y-3">
+                    <h3
+                        class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center mb-2">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Agenda Bulanan Santri
+                    </h3>
+
+                    <div id="public-jadwal-bulanan-list" class="space-y-3">
+                        <!-- Dimuat secara dinamis oleh renderPublicJadwalKegiatan() -->
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 4: TAHUNAN -->
+                <div id="jadwal-container-tahunan" class="jadwal-sub-container hidden space-y-3">
+                    <h3
+                        class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center mb-2">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Calendar Event Tahunan Pesantren
+                    </h3>
+
+                    <div id="public-jadwal-tahunan-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Dimuat secara dinamis oleh renderPublicJadwalKegiatan() -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== TABS BARU: UNIT KEGIATAN ==================== -->
+        <div id="page-unit-kegiatan" class="tab-content hidden space-y-6">
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-6">
+
+                <!-- Header Halaman -->
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="switchTab('beranda')"
+                            class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                            title="Kembali">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <div>
+                            <span
+                                class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Pengembangan
+                                Bakat & Minat</span>
+                            <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Unit Kegiatan
+                                Pesantren</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Ringkas -->
+                <section
+                    class="bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-800 text-white p-5 rounded-3xl shadow-md space-y-1">
+                    <h3 class="text-sm md:text-base font-bold text-amber-300">Wadah Kreativitas & Potensi Santri</h3>
+                    <p class="text-xs text-emerald-100 leading-relaxed">
+                        Unit kegiatan santri PPTQ Asnawiyyah untuk mengasah kemampuan diri, seni, literasi, dan media
+                        keislaman.
+                    </p>
+                </section>
+
+                <!-- List 5 Unit Kegiatan Asli -->
+                <div id="public-unit-kegiatan-container" class="space-y-4">
+
+                    <!-- 1. Teater SEMUT -->
+                    <div
+                        class="bg-slate-50 dark:bg-[#1c2836] p-4 md:p-5 rounded-3xl border border-slate-100 dark:border-[#253447] flex flex-col md:flex-row gap-4 items-center">
+                        <div
+                            class="w-full md:w-48 h-36 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-[#253447]">
+                            <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop"
+                                alt="Teater SEMUT" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5 w-full">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="bg-amber-100 text-amber-800 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Divisi
+                                    Teater HASANAH</span>
+                                <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold"><i
+                                        class="fa-solid fa-calendar-check mr-1"></i>2x Semesta / Tahun</span>
+                            </div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100">Teater "SEMUT"
+                            </h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Unit kegiatan santri PPTQ Asnawiyyah yang berfokus pada pementasan drama atau teater di
+                                bawah naungan lembaga semi otonom HASANAH. Ditujukan sebagai wadah kreativitas untuk
+                                melatih mental dan rasa percaya diri santri saat berada di tengah masyarakat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Mading EL-Fata -->
+                    <div
+                        class="bg-slate-50 dark:bg-[#1c2836] p-4 md:p-5 rounded-3xl border border-slate-100 dark:border-[#253447] flex flex-col md:flex-row-reverse gap-4 items-center">
+                        <div
+                            class="w-full md:w-48 h-36 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-[#253447]">
+                            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=800&auto=format&fit=crop"
+                                alt="Mading EL-Fata" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5 w-full">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="bg-emerald-100 text-emerald-800 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Karya
+                                    Literasi</span>
+                                <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold"><i
+                                        class="fa-solid fa-calendar-days mr-1"></i>Awal Bulan Hijriyah</span>
+                            </div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100">Mading
+                                "EL-Fata"</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Unit kegiatan yang berfokus pada kreasi majalah dinding sebagai salah satu media untuk
+                                menampilkan karya seni, tulisan, dan kreativitas santri PPTQ Asnawiyyah yang terbit
+                                secara berkala setiap awal bulan Hijriyah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Perpustakaan Bait Al-Hikmah -->
+                    <div
+                        class="bg-slate-50 dark:bg-[#1c2836] p-4 md:p-5 rounded-3xl border border-slate-100 dark:border-[#253447] flex flex-col md:flex-row gap-4 items-center">
+                        <div
+                            class="w-full md:w-48 h-36 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-[#253447]">
+                            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=800&auto=format&fit=crop"
+                                alt="Perpustakaan Bait Al-Hikmah" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5 w-full">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="bg-blue-100 text-blue-800 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Pusat
+                                    Baca Santri</span>
+                                <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold"><i
+                                        class="fa-solid fa-book-open mr-1"></i>HASANAH</span>
+                            </div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100">Perpustakaan
+                                "Bait Al-Hikmah"</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Perpustakaan milik PPTQ Asnawiyyah yang berada di bawah naungan HASANAH. Dibangun guna
+                                melestarikan budaya membaca di kalangan santri serta menjadi jembatan penghubung antara
+                                santri dengan wawasan dunia luar lewat koleksi buku yang tersedia.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Rebana Az-Zahra -->
+                    <div
+                        class="bg-slate-50 dark:bg-[#1c2836] p-4 md:p-5 rounded-3xl border border-slate-100 dark:border-[#253447] flex flex-col md:flex-row-reverse gap-4 items-center">
+                        <div
+                            class="w-full md:w-48 h-36 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-[#253447]">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop"
+                                alt="Rebana Az-Zahra" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5 w-full">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="bg-purple-100 text-purple-800 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Seni
+                                    Musik Islami</span>
+                                <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold"><i
+                                        class="fa-solid fa-star mr-1"></i>Malam Jumat & Event</span>
+                            </div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100">Rebana
+                                "Az-Zahra"</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Unit kegiatan seni musik dengan aliran Hadroh Banjari Kontemporer (terbang, tam,
+                                darbuka, jidor). Ditampilkan rutin pada malam Jumat saat acara diba'an dan sebagai
+                                pembuka acara-acara penting di PPTQ Asnawiyyah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5. Divisi PERS -->
+                    <div
+                        class="bg-slate-50 dark:bg-[#1c2836] p-4 md:p-5 rounded-3xl border border-slate-100 dark:border-[#253447] flex flex-col md:flex-row gap-4 items-center">
+                        <div
+                            class="w-full md:w-48 h-36 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-[#253447]">
+                            <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop"
+                                alt="Divisi PERS" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5 w-full">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="bg-rose-100 text-rose-800 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Media
+                                    & Publikasi</span>
+                                <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold"><i
+                                        class="fa-solid fa-photo-film mr-1"></i>Dokumentasi</span>
+                            </div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100">Divisi PERS
+                                Asnawiyyah</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Divisi khusus yang berkonsentrasi pada media sosial resmi pesantren (Facebook,
+                                Instagram, YouTube, Twitter/X). Berperan mengabadikan dan mempublikasikan seluruh
+                                kegiatan serta event pesantren untuk mengenalkan PPTQ Asnawiyyah ke dunia luar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 6. Poskestren (Layanan Kesehatan) -->
+                    <div onclick="switchTab('poskestren')"
+                        class="bg-slate-50 dark:bg-[#1c2836] hover:bg-red-50 dark:hover:bg-red-950/20 p-4 md:p-5 rounded-3xl border border-slate-100 dark:border-[#253447] flex flex-col md:flex-row-reverse gap-4 items-center cursor-pointer transition group">
+                        <div
+                            class="w-full md:w-48 h-36 rounded-2xl overflow-hidden shrink-0 border border-slate-200 dark:border-[#253447]">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop"
+                                alt="Poskestren" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5 w-full">
+                            <div class="flex items-center justify-between">
+                                <span
+                                    class="bg-red-100 text-red-800 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase group-hover:bg-red-600 group-hover:text-white transition">Layanan
+                                    Kesehatan</span>
+                                <span class="text-[10px] text-red-400 font-bold group-hover:text-red-600 transition"><i
+                                        class="fa-solid fa-arrow-right mr-1"></i>Buka Halaman</span>
+                            </div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100">Pos Kesehatan
+                                Pesantren
+                                (Poskestren)</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Fasilitas layanan kesehatan 24 jam untuk seluruh santri yang berlokasi di dalam area
+                                pesantren, berfokus pada pertolongan pertama dan pencegahan penyakit menular.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== TABS BARU: POSKESTREN ==================== -->
+        <div id="page-poskestren" class="tab-content hidden space-y-6">
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-6">
+
+                <!-- Header Halaman -->
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="switchTab('beranda')"
+                            class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                            title="Kembali">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <div>
+                            <span
+                                class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Layanan
+                                Kesehatan Santri</span>
+                            <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Pos Kesehatan
+                                Pesantren
+                                (Poskestren)</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Header -->
+                <section
+                    class="relative bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-800 text-white p-6 rounded-3xl overflow-hidden shadow-md space-y-2">
+                    <div class="absolute -right-6 -bottom-6 text-white/5 text-8xl pointer-events-none">
+                        <i class="fa-solid fa-notes-medical"></i>
+                    </div>
+                    <div class="relative z-10 space-y-1">
+                        <span
+                            class="bg-amber-500 text-brand-dark text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase inline-block shadow">Siaga
+                            24 Jam Nonstop</span>
+                        <h1 class="text-lg md:text-2xl font-bold">Layanan & Pertolongan Kesehatan Santri</h1>
+                        <p class="text-xs text-emerald-100 leading-relaxed italic">
+                            "Mewujudkan Santri Sehat, Bersih, dan Istiqamah dalam Menuntut Ilmu"
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Deskripsi Singkat -->
+                <section
+                    class="bg-slate-50 dark:bg-[#1c2836] p-4 rounded-2xl border border-slate-100 dark:border-[#253447] text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Poskestren PPTQ Asnawiyyah merupakan pusat pertolongan pertama, pelayanan kesehatan dasar, serta
+                    pembinaan Pola Hidup Bersih dan Sehat (PHBS) untuk memastikan seluruh santri berada dalam kondisi
+                    fisik yang prima selama menuntut ilmu di pesantren.
+                </section>
+
+                <!-- Layanan Utama Poskestren (Grid Cards) -->
+                <section class="space-y-3">
+                    <h3
+                        class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Fasilitas & Layanan Utama
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <div
+                            class="p-4 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] flex items-start space-x-3">
+                            <div
+                                class="w-10 h-10 bg-rose-100 text-rose-700 rounded-2xl flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-kit-medical"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100">Pertolongan
+                                    Pertama (P3K) & Obat
+                                    Dasar</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Penanganan cepat untuk cedera atau sakit
+                                    ringan serta penyediaan obat-obatan standar secara gratis.</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-4 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] flex items-start space-x-3">
+                            <div
+                                class="w-10 h-10 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100">Pemeriksaan
+                                    Kesehatan Berkala
+                                </h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Pengecekan fisik dasar, penimbangan
+                                    berat/tinggi badan, dan monitoring tumbuh kembang santri.</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-4 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] flex items-start space-x-3">
+                            <div
+                                class="w-10 h-10 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-bed-pulse"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100">Ruang Isoman
+                                    & Rawat Sementara
+                                </h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Ruang karantina terpisah agar santri yang
+                                    sakit dapat beristirahat tenang tanpa menularkan rekan asrama.</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-4 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] flex items-start space-x-3">
+                            <div
+                                class="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-truck-medical"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100">Rujukan
+                                    Medis Darurat</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Kemitraan langsung dengan Klinik Asy-Syifa
+                                    / Puskesmas terdekat beserta armada kendaraan siaga.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Program PHBS -->
+                <section class="space-y-3">
+                    <h3
+                        class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Program Edukasi PHBS
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div
+                            class="p-3.5 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] space-y-1">
+                            <i class="fa-solid fa-pump-soap text-brand-700 text-lg mb-1 block"></i>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Sanitasi & Kebersihan Diri
+                            </h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Penyuluhan kebersihan kamar,
+                                pakaian, dan fasilitas
+                                bersama di asrama.</p>
+                        </div>
+                        <div
+                            class="p-3.5 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] space-y-1">
+                            <i class="fa-solid fa-utensils text-brand-700 text-lg mb-1 block"></i>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Pengawasan Gizi Makanan
+                            </h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Pemeriksaan standar kebersihan
+                                dapur dan ketercukupan
+                                gizi konsumsi santri.</p>
+                        </div>
+                        <div
+                            class="p-3.5 bg-slate-50 dark:bg-[#1c2836] rounded-2xl border border-slate-100 dark:border-[#253447] space-y-1">
+                            <i class="fa-solid fa-broom text-brand-700 text-lg mb-1 block"></i>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Ro'an Masif Pekanan</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Kerja bakti pembersihan lingkungan
+                                kompleks pesantren
+                                setiap hari Jumat.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Alur Penanganan Santri Sakit -->
+                <section
+                    class="bg-slate-50 dark:bg-[#1c2836] p-5 rounded-3xl border border-slate-100 dark:border-[#253447] space-y-3">
+                    <h3 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100 text-center">Alur
+                        Penanganan Santri Sakit
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+                        <div
+                            class="bg-white dark:bg-[#15202d] p-3 rounded-2xl border border-slate-100 dark:border-[#253447] text-center space-y-1">
+                            <span
+                                class="w-6 h-6 bg-brand-100 text-brand-700 font-bold rounded-full inline-flex items-center justify-center text-xs">1</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Laporan Sakit</h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Santri melapor ke pengurus asrama
+                                / piket Poskestren.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-[#15202d] p-3 rounded-2xl border border-slate-100 dark:border-[#253447] text-center space-y-1">
+                            <span
+                                class="w-6 h-6 bg-brand-100 text-brand-700 font-bold rounded-full inline-flex items-center justify-center text-xs">2</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Pemeriksaan Awal</h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Pemeriksaan suhu/gejala &
+                                pemberian obat dasar.</p>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-[#15202d] p-3 rounded-2xl border border-slate-100 dark:border-[#253447] text-center space-y-1">
+                            <span
+                                class="w-6 h-6 bg-brand-100 text-brand-700 font-bold rounded-full inline-flex items-center justify-center text-xs">3</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Ruang Isoman</h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Istirahat di ruang khusus
+                                Poskestren jika perlu
+                                bedrest.</p>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-[#15202d] p-3 rounded-2xl border border-slate-100 dark:border-[#253447] text-center space-y-1">
+                            <span
+                                class="w-6 h-6 bg-brand-100 text-brand-700 font-bold rounded-full inline-flex items-center justify-center text-xs">4</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Rujukan & Kabar Wali</h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Dirujuk ke Klinik/RS & tim
+                                mengabari wali santri.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Call To Action (Kontak Medik) -->
+                <section
+                    class="bg-gradient-to-r from-brand-900 to-brand-700 text-white p-6 rounded-3xl shadow-md text-center space-y-3">
+                    <h3 class="text-base font-bold">Tim Kesehatan Siaga PPTQ Asnawiyyah</h3>
+                    <p class="text-xs text-emerald-100 max-w-md mx-auto">
+                        Untuk konsultasi atau informasi kondisi kesehatan santri, Anda dapat menghubungi tim Poskestren
+                        kami.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-1">
+                        <a href="tel:081277776666"
+                            class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-brand-dark font-extrabold px-5 py-2.5 rounded-2xl text-xs shadow transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call Center Klinik Asy-Syifa</span>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- ==================== TABS BARU: LAYANAN HUB ==================== -->
+        <div id="page-layanan-hub" class="tab-content hidden space-y-6">
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-6">
+
+                <!-- Header Halaman -->
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="switchTab('beranda')"
+                            class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                            title="Kembali">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <div>
+                            <span
+                                class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Layanan</span>
+                            <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Pusat Layanan
+                                & Dokumentasi</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid 3 Kolom Card -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5">
+
+                    <!-- Galeri -->
+                    <div onclick="switchTab('galeri')"
+                        class="bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] rounded-2xl p-5 flex flex-col justify-between group cursor-pointer hover:bg-sky-50 dark:hover:bg-sky-950/20 hover:border-sky-100 transition h-full">
+                        <div class="mb-4">
+                            <div
+                                class="w-12 h-12 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-photo-film"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-sky-700 transition">Galeri
+                                Dokumentasi</h3>
+                            <p class="text-[10px] md:text-xs text-slate-500 mt-1 line-clamp-2">Kumpulan foto dan
+                                dokumentasi kegiatan santri dan pesantren.</p>
+                        </div>
+                        <div class="flex items-center text-sky-600 text-[10px] font-semibold mt-auto">
+                            <span>Lihat Galeri</span>
+                            <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Kalender -->
+                    <div onclick="switchTab('kalender')"
+                        class="bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] rounded-2xl p-5 flex flex-col justify-between group cursor-pointer hover:bg-amber-50 dark:hover:bg-amber-950/20 hover:border-amber-100 transition h-full">
+                        <div class="mb-4">
+                            <div
+                                class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-amber-700 transition">Kalender
+                                Masehi & Jawa</h3>
+                            <p class="text-[10px] md:text-xs text-slate-500 mt-1 line-clamp-2">Kalender akademik,
+                                penanggalan masehi, hijriah, dan jawa.</p>
+                        </div>
+                        <div class="flex items-center text-amber-600 text-[10px] font-semibold mt-auto">
+                            <span>Lihat Kalender</span>
+                            <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Portal Ibadah -->
+                    <div onclick="switchTab('ibadah')"
+                        class="bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] rounded-2xl p-5 flex flex-col justify-between group cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-950/20 hover:border-brand-200 transition h-full">
+                        <div class="mb-4">
+                            <div
+                                class="w-12 h-12 bg-emerald-100 text-brand-600 rounded-xl flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-book-quran"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-brand-700 transition">Portal
+                                Ibadah</h3>
+                            <p class="text-[10px] md:text-xs text-slate-500 mt-1 line-clamp-2">Kumpulan wirid, dzikir,
+                                jadwal sholat, dan amalan yaumiyyah.</p>
+                        </div>
+                        <div class="flex items-center text-brand-600 text-[10px] font-semibold mt-auto">
+                            <span>Lihat Portal</span>
+                            <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TABS BARU: GALERI ==================== -->
+        <div id="page-galeri" class="tab-content hidden space-y-6">
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-6">
+
+                <!-- Header Halaman -->
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="switchTab('beranda')"
+                            class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                            title="Kembali">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <div>
+                            <span
+                                class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Dokumentasi
+                                Pesantren</span>
+                            <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Galeri Foto &
+                                Video PPTQ
+                                Asnawiyyah</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Kategori Button Group (Dinamis dari JS) -->
+                <div class="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-none"
+                    id="galeri-filter-container">
+                    <!-- Filter akan dimuat di sini -->
+                </div>
+
+                <!-- Grid Foto Dokumentasi (Dinamis dari JS) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="galeri-grid">
+                    <div class="col-span-full py-8 text-center text-slate-400 text-xs">
+                        <i class="fa-solid fa-spinner fa-spin text-brand-500 text-2xl mb-2 block"></i>
+                        Memuat foto galeri...
+                    </div>
+                </div>
+
+                <!-- Section Video Highlight -->
+                <section class="space-y-3 pt-2 border-t border-slate-100 dark:border-[#253447]">
+                    <div class="flex items-center justify-between">
+                        <h3
+                            class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center">
+                            <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Video Highlight Kegiatan
+                        </h3>
+                        <a id="highlight-video-external-link" href="https://youtu.be/ZQZqPcAlrk0" target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                            <span>Buka di YouTube</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                    <div
+                        class="relative aspect-video rounded-3xl overflow-hidden shadow-md border border-slate-200 dark:border-[#253447] bg-black">
+                        <iframe id="highlight-video-iframe" class="w-full h-full"
+                            src="https://www.youtube.com/embed/ZQZqPcAlrk0?rel=0"
+                            title="Video Dokumentasi PPTQ Asnawiyyah" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>
+                </section>
+
+                <!-- Social Media Links Footer Galeri -->
+                <section id="galeri-social-links"
+                    class="bg-slate-50 dark:bg-[#1c2836] p-5 rounded-3xl border border-slate-100 dark:border-[#253447] text-center space-y-3">
+                    <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200">Ikuti Media Sosial Resmi PPTQ
+                        Asnawiyyah</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Dapatkan update dokumentasi foto & video
+                        harian santri
+                        langsung dari official account kami:</p>
+                    <div class="flex justify-center items-center gap-2 pt-1 flex-wrap">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold transition flex items-center space-x-1.5">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition flex items-center space-x-1.5">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                            <span>YouTube</span>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center space-x-1.5">
+                            <i class="fa-brands fa-facebook text-sm"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- ==================== TABS BARU: ALUMNI ==================== -->
+        <div id="page-alumni" class="tab-content hidden space-y-6">
+            <div
+                class="bg-white dark:bg-[#15202d] p-4 md:p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-6">
+
+                <!-- Header Halaman -->
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#253447] pb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="switchTab('beranda')"
+                            class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#1c2836] dark:hover:bg-[#253447] dark:text-slate-300 rounded-lg flex items-center justify-center transition active:scale-95 shrink-0"
+                            title="Kembali">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <div>
+                            <span
+                                class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Himpunan
+                                Alumni Pesantren</span>
+                            <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Jaringan &
+                                Kiprah Alumni
+                                (HASANAH)</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Wadah Alumni (HASANAH) -->
+                <section
+                    class="relative bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-800 text-white p-6 rounded-3xl overflow-hidden shadow-md space-y-2">
+                    <div class="absolute -right-6 -bottom-6 text-white/5 text-8xl pointer-events-none">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="relative z-10 space-y-1">
+                        <span
+                            class="bg-amber-500 text-brand-dark text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase inline-block shadow">HASANAH</span>
+                        <h1 class="text-lg md:text-2xl font-bold">Himpunan Alumni PPTQ Asnawiyyah</h1>
+                        <p class="text-xs text-amber-300 font-semibold italic">
+                            "Sambung Sanad, Rekat Silaturahmi, dan Berkhidmat untuk Ummat"
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Kiprah & Highlight Alumni (Cards Grid) -->
+                <section class="space-y-3">
+                    <h3
+                        class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Kiprah & Testimoni Alumni
+                    </h3>
+
+                    <div id="alumni-testimonials-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-3 py-10 flex flex-col items-center justify-center text-slate-400">
+                            <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                            <p class="text-xs">Memuat testimoni alumni...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sebaran Perguruan Tinggi & Lembaga Lanjutan -->
+                <section class="space-y-3">
+                    <h3
+                        class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Sebaran Studi Lanjutan Alumni
+                    </h3>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1.5 bg-slate-100 dark:bg-[#1c2836] text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-building-columns text-brand-700"></i>
+                            <span>Universitas Al-Azhar (Mesir)</span>
+                        </span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-100 dark:bg-[#1c2836] text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-school text-brand-700"></i>
+                            <span>UIN Walisongo Semarang</span>
+                        </span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-100 dark:bg-[#1c2836] text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-school text-brand-700"></i>
+                            <span>UIN Sunan Kalijaga Yogyakarta</span>
+                        </span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-100 dark:bg-[#1c2836] text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-university text-brand-700"></i>
+                            <span>Universitas Diponegoro (UNDIP)</span>
+                        </span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-100 dark:bg-[#1c2836] text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-mosque text-brand-700"></i>
+                            <span>Pesantren Salafiyyah / Tahfidz Lanjutan</span>
+                        </span>
+                    </div>
+                </section>
+
+                <!-- Agenda Kegiatan Alumni -->
+                <section
+                    class="bg-slate-50 dark:bg-[#1c2836] p-5 rounded-3xl border border-slate-100 dark:border-[#253447] space-y-3">
+                    <h3 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100 text-center">Agenda &
+                        Kegiatan Forum HASANAH
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div
+                            class="bg-white dark:bg-[#15202d] p-3.5 rounded-2xl border border-slate-100 dark:border-[#253447] space-y-1">
+                            <i class="fa-solid fa-handshake text-brand-700 text-base mb-1 block"></i>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Silaturahmi Akbar & Reuni
+                            </h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Agenda temu alumni antar-angkatan
+                                yang diselenggarakan
+                                setiap tahun.</p>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-[#15202d] p-3.5 rounded-2xl border border-slate-100 dark:border-[#253447] space-y-1">
+                            <i class="fa-solid fa-book-quran text-brand-700 text-base mb-1 block"></i>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Kajian Sanad & Halaqah</h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Forum pendalaman kitab dan
+                                muraja'ah hafalan berkala
+                                bagi seluruh alumni.</p>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-[#15202d] p-3.5 rounded-2xl border border-slate-100 dark:border-[#253447] space-y-1">
+                            <i class="fa-solid fa-heart-circle-check text-brand-700 text-base mb-1 block"></i>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Khidmat & Beasiswa Santri
+                            </h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400">Program kepedulian sosial alumni
+                                dan bantuan
+                                pendidikan bagi santri berprestasi.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formulir Pendataan & Kontak Alumni (CTA) -->
+                <section
+                    class="bg-gradient-to-r from-brand-900 to-brand-700 text-white p-6 rounded-3xl shadow-md text-center space-y-3">
+                    <h3 class="text-base font-bold">Apakah Anda Alumni PPTQ Asnawiyyah?</h3>
+                    <p class="text-xs text-emerald-100 max-w-md mx-auto">
+                        Mari perbarui data alumni Anda dan tetap terhubung dengan jaringan silaturahmi HASANAH.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-1">
+                        <button onclick="switchTab('form-alumni')"
+                            class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-brand-dark font-extrabold px-5 py-2.5 rounded-2xl text-xs shadow transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span>Update Data Alumni (Form)</span>
+                        </button>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- ==================== TABS: PORTAL IBADAH ==================== -->
         <div id="page-ibadah" class="tab-content hidden space-y-4 px-4 md:px-8 py-4 md:py-6 max-w-7xl mx-auto">
 
             <!-- BARIS KEMBALI & HEADER UTAMA -->
@@ -5901,6 +7208,343 @@
         </div>
 
         <!-- ==================== TABS KHUSUS: DASHBOARD ADMIN ==================== -->
+        <div id="page-form-alumni" class="tab-content hidden space-y-6">
+            <div class="max-w-4xl mx-auto px-5 lg:px-8">
+
+                <!-- Header Back & Judul -->
+                <div class="flex items-center justify-between mb-8">
+                    <button onclick="switchTab('alumni')"
+                        class="w-10 h-10 rounded-2xl bg-white dark:bg-[#15202d] border border-slate-200 dark:border-[#253447] text-slate-500 dark:text-slate-400 hover:text-emerald-600 hover:border-emerald-200 shadow-sm flex items-center justify-center transition hover:-translate-x-1">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div class="text-right">
+                        <span
+                            class="inline-block px-3 py-1 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-black rounded-lg mb-1 tracking-widest uppercase">HASANAH</span>
+                        <h1 class="text-xl md:text-2xl font-black text-slate-800 dark:text-slate-100">Update Data Alumni
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Form Container -->
+                <div
+                    class="bg-white dark:bg-[#15202d] rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-[#253447] relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-slate-100 dark:bg-[#253447]">
+                        <div id="alumni-progress-bar" class="h-full bg-emerald-500 transition-all duration-300 w-1/3">
+                        </div>
+                    </div>
+
+                    <!-- FORM STATE: SUCCESS -->
+                    <div id="alumni-form-success" class="hidden py-10 text-center space-y-6">
+                        <div
+                            class="w-20 h-20 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto text-4xl shadow-inner border-4 border-emerald-50">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-800 dark:text-slate-100 mb-2">Terima Kasih!</h2>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm max-w-md mx-auto">Data Anda telah
+                                berhasil diperbarui ke dalam database alumni HASANAH PPTQ Asnawiyyah.</p>
+                        </div>
+                        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <a href="https://chat.whatsapp.com/EXAMPLE_LINK" target="_blank" rel="noopener noreferrer"
+                                class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl text-sm shadow transition flex items-center justify-center space-x-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Gabung Grup WA HASANAH</span>
+                            </a>
+                            <button onclick="switchTab('alumni')"
+                                class="w-full sm:w-auto bg-slate-100 dark:bg-[#1c2836] hover:bg-slate-200 dark:hover:bg-[#253447] text-slate-600 dark:text-slate-300 font-bold px-6 py-3 rounded-2xl text-sm transition">
+                                Kembali ke Profil
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORM BODY -->
+                    <form id="alumni-form" onsubmit="submitAlumniForm(event)">
+
+                        <!-- STEP 1: IDENTITAS -->
+                        <div id="alumni-step-1" class="space-y-6 block">
+                            <div>
+                                <h3
+                                    class="font-bold text-slate-800 dark:text-slate-100 text-lg flex items-center gap-2">
+                                    <span
+                                        class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">1</span>
+                                    Identitas & Kontak
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 pl-8">Masukkan data diri Anda
+                                    saat ini.</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama
+                                        Lengkap <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="al-nama"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+                                        placeholder="Sesuai ijazah">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Jenis
+                                        Kelamin <span class="text-rose-500">*</span></label>
+                                    <select id="al-jk"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition">
+                                        <option value="" disabled selected>Pilih...</option>
+                                        <option value="Laki-laki">Laki-laki</option>
+                                        <option value="Perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nomor
+                                        WhatsApp Aktif <span class="text-rose-500">*</span></label>
+                                    <input type="tel" id="al-wa"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+                                        placeholder="Contoh: 081234567890">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Link
+                                        Media Sosial (Opsional)</label>
+                                    <input type="url" id="al-medsos"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+                                        placeholder="Link FB / IG / TikTok">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Upload
+                                        Foto Terbaru (Opsional)</label>
+                                    <input type="file" id="al-foto" accept="image/*"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition">
+                                </div>
+                            </div>
+                            <div class="pt-4 flex justify-end">
+                                <button type="button" onclick="nextAlumniStep(1)"
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                                    Lanjut <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: RIWAYAT MONDOK -->
+                        <div id="alumni-step-2" class="space-y-6 hidden">
+                            <div>
+                                <h3
+                                    class="font-bold text-slate-800 dark:text-slate-100 text-lg flex items-center gap-2">
+                                    <span
+                                        class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">2</span>
+                                    Riwayat & Aktivitas
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 pl-8">Riwayat saat di
+                                    pesantren dan aktivitas saat ini.</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tahun
+                                            Masuk <span class="text-rose-500">*</span></label>
+                                        <input type="number" id="al-masuk" min="1980" max="2050"
+                                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+                                            placeholder="YYYY">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tahun
+                                            Lulus <span class="text-rose-500">*</span></label>
+                                        <input type="number" id="al-lulus" min="1980" max="2050"
+                                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+                                            placeholder="YYYY">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Program
+                                        Terakhir <span class="text-rose-500">*</span></label>
+                                    <select id="al-program"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition">
+                                        <option value="" disabled selected>Pilih...</option>
+                                        <option value="SD Islam Unggulan">SD Islam Unggulan</option>
+                                        <option value="Tahfidz Anak Putra/Putri">Tahfidz Anak Putra/Putri</option>
+                                        <option value="Tahfidz Dewasa Putra">Tahfidz Dewasa Putra</option>
+                                        <option value="Tahfidz Dewasa Putri">Tahfidz Dewasa Putri</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Kesibukan
+                                        Saat Ini <span class="text-rose-500">*</span></label>
+                                    <select id="al-kesibukan"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition">
+                                        <option value="" disabled selected>Pilih...</option>
+                                        <option value="Kuliah">Kuliah</option>
+                                        <option value="Bekerja">Bekerja</option>
+                                        <option value="Wirausaha">Wirausaha</option>
+                                        <option value="Mengabdi">Mengabdi di Pesantren Lain</option>
+                                        <option value="Ibu Rumah Tangga">Ibu Rumah Tangga</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Instansi/Perusahaan
+                                        (Opsional)</label>
+                                    <input type="text" id="al-instansi"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+                                        placeholder="Tempat kuliah/kerja">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Kesan
+                                        & Pesan / Testimoni (Opsional)</label>
+                                    <textarea id="al-kesan" rows="3"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition resize-none"
+                                        placeholder="Tuliskan memori indah Anda..."></textarea>
+                                </div>
+                            </div>
+                            <div class="pt-4 flex justify-between">
+                                <button type="button" onclick="prevAlumniStep(2)"
+                                    class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                                </button>
+                                <button type="button" onclick="nextAlumniStep(2)"
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                                    Lanjut <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: LOKASI & ALAMAT -->
+                        <div id="alumni-step-3" class="space-y-6 hidden">
+                            <div>
+                                <h3
+                                    class="font-bold text-slate-800 dark:text-slate-100 text-lg flex items-center gap-2">
+                                    <span
+                                        class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">3</span>
+                                    Domisili & Peta
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 pl-8">Bantu kami memetakan
+                                    pesebaran alumni.</p>
+                            </div>
+
+                            <!-- Map Container -->
+                            <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm relative">
+                                <div id="alumni-map" class="w-full h-64 bg-slate-100 relative z-0"></div>
+
+                                <!-- GPS Target UI Overlay -->
+                                <div
+                                    class="absolute inset-0 pointer-events-none flex items-center justify-center z-[1000]">
+                                    <div
+                                        class="w-6 h-6 border-2 border-emerald-600 rounded-full flex items-center justify-center relative bg-emerald-500/20 shadow-lg shadow-emerald-500/50 backdrop-blur-[2px]">
+                                        <div class="w-1.5 h-1.5 bg-emerald-600 rounded-full"></div>
+                                        <div class="absolute w-8 h-[2px] bg-emerald-600/50"></div>
+                                        <div class="absolute h-8 w-[2px] bg-emerald-600/50"></div>
+                                    </div>
+                                </div>
+
+                                <div class="absolute bottom-4 right-4 z-[1000] pointer-events-auto">
+                                    <button type="button" onclick="getGPSLocation()"
+                                        class="bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-600 font-bold w-10 h-10 rounded-full shadow-md transition flex items-center justify-center text-sm border border-slate-100"
+                                        title="Gunakan Lokasi Saat Ini">
+                                        <i class="fa-solid fa-location-crosshairs"></i>
+                                    </button>
+                                </div>
+                                <div class="absolute top-4 left-4 right-4 pointer-events-none z-[1000]">
+                                    <div
+                                        class="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/50 shadow-sm text-xs text-slate-600 text-center font-medium">
+                                        Geser peta untuk menandai titik lokasi domisili Anda.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hidden Coordinates -->
+                            <input type="hidden" id="al-lat">
+                            <input type="hidden" id="al-lng">
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Provinsi
+                                        <span class="text-rose-500">*</span></label>
+                                    <select id="al-provinsi"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition cursor-pointer">
+                                        <option value="" disabled selected>Memuat Provinsi...</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Kabupaten
+                                        / Kota <span class="text-rose-500">*</span></label>
+                                    <select id="al-kabupaten"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition cursor-pointer"
+                                        disabled>
+                                        <option value="" disabled selected>Pilih Kabupaten/Kota</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Kecamatan
+                                        <span class="text-rose-500">*</span></label>
+                                    <select id="al-kecamatan"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition cursor-pointer"
+                                        disabled>
+                                        <option value="" disabled selected>Pilih Kecamatan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Desa /
+                                        Kelurahan <span class="text-rose-500">*</span></label>
+                                    <select id="al-desa"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition cursor-pointer"
+                                        disabled>
+                                        <option value="" disabled selected>Pilih Desa/Kelurahan</option>
+                                    </select>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label
+                                        class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Alamat
+                                        Lengkap <span class="text-rose-500">*</span></label>
+                                    <textarea id="al-alamat" rows="2"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition resize-none"
+                                        placeholder="Jalan, RT/RW, Desa, Kecamatan"></textarea>
+                                </div>
+                            </div>
+
+                            <div id="alumni-error"
+                                class="hidden p-3 bg-rose-50 text-rose-600 text-xs font-bold rounded-xl border border-rose-100 text-center">
+                            </div>
+                            <div class="pt-2">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="al-izin"
+                                        class="mt-1 w-4 h-4 text-emerald-600 bg-slate-50 border-slate-300 rounded focus:ring-emerald-500">
+                                    <span class="text-xs text-slate-600">Saya mengizinkan data ini (kecuali nomor
+                                        kontak) ditampilkan dalam direktori alumni HASANAH. <span
+                                            class="text-rose-500">*</span></span>
+                                </label>
+                            </div>
+
+                            <div class="pt-4 flex justify-between">
+                                <button type="button" onclick="prevAlumniStep(3)"
+                                    class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                                </button>
+                                <button type="submit" id="al-submit-btn"
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-2.5 rounded-xl text-sm shadow-md transition flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Simpan Data</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION (MOBILE) ==================== -->
 </main>
     <div id="mobile-bottom-nav"
         class="md:hidden fixed bottom-0 left-0 right-0 bg-brand-900 dark:bg-[#070d14]/95 dark:border-emerald-500/20 backdrop-blur-md border-t border-brand-800 shadow-[0_-4px_16px_rgba(0,0,0,0.25)] px-2 py-2 flex justify-around items-center z-50">
@@ -9184,6 +10828,8 @@
     <script src="js/db-adapter.js?v=60"></script>
     <script src="js/data-programs.js"></script>
     <script src="js/programs.js"></script>
+    <script src="js/ppdb.js"></script>
+    <script src="js/alumni.js?v=66"></script>
     <script src="js/ibadah.js?v=73"></script>
     <script src="js/manaqib.js?v=1"></script>
     <script src="js/jadwal-sholat.js"></script>
