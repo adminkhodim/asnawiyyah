@@ -1710,12 +1710,13 @@
         }
 
         // ==================== SLIDER BANNER BERANDA (OPTIMIZED SWR) ====================
-        function optimizeImageUrl(url, width = 1000) {
+        function optimizeImageUrl(url, width = 800) {
             if (!url || typeof url !== 'string') return '';
+            const targetW = (typeof window !== 'undefined' && window.innerWidth < 640 && width > 640) ? 640 : width;
             // Google Drive direct user content
             if (url.includes('googleusercontent.com')) {
                 const cleanUrl = url.split('=')[0];
-                return `${cleanUrl}=w${width}-rw`;
+                return `${cleanUrl}=w${targetW}-rw`;
             }
             // Unsplash images
             if (url.includes('images.unsplash.com')) {
@@ -1724,7 +1725,7 @@
                     u.searchParams.set('auto', 'format');
                     u.searchParams.set('fit', 'crop');
                     u.searchParams.set('q', '80');
-                    u.searchParams.set('w', String(width));
+                    u.searchParams.set('w', String(targetW));
                     return u.toString();
                 } catch (e) {
                     return url;

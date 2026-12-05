@@ -439,7 +439,7 @@
                                     <span>Unit Kegiatan Santri (UKS)</span>
                                 </button>
 
-                                <button onclick="switchTab('alumni')"
+                                <button aria-label="Kembali ke Halaman Alumni" onclick="switchTab('alumni')"
                                     class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-orange-50 dark:hover:bg-[#1c2836] hover:text-orange-700 dark:hover:text-orange-400 transition flex items-center space-x-2.5">
                                     <i class="fa-solid fa-graduation-cap text-orange-600 dark:text-orange-400 w-4"></i>
                                     <span>Himpunan Alumni (HASANAH)</span>
@@ -532,7 +532,7 @@
                         <p class="text-[10px] text-emerald-300">Website Resmi Lembaga</p>
                     </div>
                 </div>
-                <button type="button" onclick="togglePublicMobileDrawer(false)" class="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                <button type="button" aria-label="Tutup Menu Navigasi" onclick="togglePublicMobileDrawer(false)" class="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -728,8 +728,8 @@
                                 <img src="assets/img/abi-cholil.jpg" alt="Pengasuh Pesantren KH. Ibrahim Cholilullah"
                                     class="w-16 h-16 rounded-full object-cover border-2 border-emerald-600">
                                 <div>
-                                    <h4 class="font-bold text-slate-900 dark:text-slate-100 leading-tight">KH. Ibrahim
-                                        Cholilullah</h4>
+                                    <h2 class="font-bold text-slate-900 dark:text-slate-100 leading-tight">KH. Ibrahim
+                                        Cholilullah</h2>
                                     <p class="text-xs text-emerald-700 dark:text-emerald-400 font-medium">Pengasuh &
                                         Pimpinan Pesantren</p>
                                 </div>
@@ -1053,7 +1053,7 @@
                     <input type="text" id="news-search-input" oninput="handleNewsSearch(this.value)"
                         placeholder="Cari berita..."
                         class="w-full pl-8 pr-7 py-1.5 text-xs rounded-full border border-slate-200 dark:border-[#253447] bg-slate-50 dark:bg-[#1c2836] text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white dark:focus:bg-[#15202d] transition shadow-2xs">
-                    <button id="news-search-clear-btn" type="button" onclick="clearNewsSearch()"
+                    <button id="news-search-clear-btn" type="button" aria-label="Hapus Pencarian Berita" onclick="clearNewsSearch()"
                         class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
@@ -3027,7 +3027,7 @@
                     <span id="infoModalIcon" class="text-xl">📚</span>
                     <h3 id="infoModalTitle" class="font-bold text-sm uppercase tracking-wider">Detail Informasi</h3>
                 </div>
-                <button onclick="closeQuickInfo()"
+                <button aria-label="Tutup Info Cepat" onclick="closeQuickInfo()"
                     class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
@@ -3153,7 +3153,7 @@
                     <span id="notif-detail-date" class="text-[11px] font-semibold text-slate-400">11 September
                         2026</span>
                 </div>
-                <button type="button" onclick="closeNotifikasiDetail()"
+                <button type="button" aria-label="Tutup Detail Notifikasi" onclick="closeNotifikasiDetail()"
                     class="w-8 h-8 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl flex items-center justify-center transition active:scale-95">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
@@ -3205,9 +3205,9 @@
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 leading-snug">
+                        <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 leading-snug">
                             Versi Terbaru Tersedia
-                        </h4>
+                        </h3>
                         <span id="pwa-update-version-tag"
                             class="text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-md font-mono">v2.4.2</span>
                     </div>
@@ -3511,7 +3511,7 @@
                         <p class="text-[10.5px] text-emerald-200">Penyesuaian Hisab / Rukyatul Hilal</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeModalKoreksiHijriyah()"
+                <button type="button" aria-label="Tutup Koreksi Hijriyah" onclick="closeModalKoreksiHijriyah()"
                     class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white/80 flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
