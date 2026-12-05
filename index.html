@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" class="overflow-x-hidden">
 
 <head>
@@ -477,16 +477,6 @@
                                     <i class="fa-solid fa-photo-film text-sky-600 dark:text-sky-400 w-4"></i>
                                     <span>Galeri Dokumentasi</span>
                                 </button>
-                                <button onclick="switchTab('kalender')"
-                                    class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-amber-50 dark:hover:bg-[#1c2836] hover:text-amber-700 dark:hover:text-amber-400 transition flex items-center space-x-2.5">
-                                    <i class="fa-solid fa-calendar-days text-amber-600 dark:text-amber-400 w-4"></i>
-                                    <span>Kalender Masehi & Jawa</span>
-                                </button>
-                                <button onclick="switchTab('ibadah')"
-                                    class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-[#1c2836] hover:text-brand-700 dark:hover:text-emerald-400 transition flex items-center space-x-2.5">
-                                    <i class="fa-solid fa-book-quran text-emerald-600 dark:text-emerald-400 w-4"></i>
-                                    <span>Portal Ibadah & Yaumiyyah</span>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -580,9 +570,6 @@
                 </button>
                 <button onclick="switchTab('galeri'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
                     <i class="fa-solid fa-photo-film text-sky-600 w-4 text-center"></i><span>Galeri Dokumentasi</span>
-                </button>
-                <button onclick="switchTab('kalender'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5">
-                    <i class="fa-solid fa-calendar-days text-amber-600 w-4 text-center"></i><span>Kalender Pesantren</span>
                 </button>
                 <button onclick="switchTab('ppdb'); togglePublicMobileDrawer(false)" class="w-full text-left px-3 py-2.5 mt-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center gap-2.5 shadow-sm">
                     <i class="fa-solid fa-user-plus w-4 text-center"></i><span>Daftar PPDB Online</span>
@@ -1581,142 +1568,6 @@
                 </div>
             </section>
         </div>
-
-        <!-- ==================== TABS BARU: KALENDER INDONESIA & JAWA (ALA NU ONLINE) ==================== -->
-        <div id="page-kalender" class="tab-content hidden max-w-xl mx-auto px-3 sm:px-4 pt-2 pb-6 space-y-2">
-
-            <!-- 1. HEADER UTAMA HIJAU EMERALD ALA NU ONLINE -->
-            <div id="cal-top-banner"
-                class="text-white p-3 sm:p-3.5 rounded-2xl shadow-xs border border-emerald-500/30 flex items-center justify-between transition-all"
-                style="background: linear-gradient(135deg, #058864 0%, #0d9488 50%, #047857 100%) !important; background-color: #058864 !important; color: #ffffff !important;">
-                <div class="min-w-0 flex-1 pr-2">
-                    <div id="cal-header-masehi"
-                        class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate text-white" style="color: #ffffff !important;">
-                        Ahad Kliwon, 29 November 2026
-                    </div>
-                    <div id="cal-header-hijri"
-                        class="text-xs sm:text-sm font-semibold text-emerald-100/95 leading-tight mt-0.5 truncate" style="color: #d1fae5 !important;">
-                        19 Jumadal Akhirah 1448
-                    </div>
-                </div>
-                <div class="flex items-center space-x-1.5 shrink-0">
-                    <button type="button" onclick="openModalInfoKalender()"
-                        class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition active:scale-95 border border-white/20 shadow-2xs"
-                        title="Informasi Kalender 3-in-1">
-                        <i class="fa-solid fa-circle-info text-xs sm:text-sm"></i>
-                    </button>
-                    <button type="button" onclick="openModalKoreksiHijriyah()"
-                        class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition active:scale-95 border border-white/20 shadow-2xs"
-                        title="Pengaturan Koreksi Hijriyah (LF PBNU)">
-                        <i class="fa-solid fa-gear text-xs sm:text-sm"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 2. KOTAK KALENDER UTAMA -->
-            <div
-                class="bg-white dark:bg-[#15202d] p-3 sm:p-5 md:p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-3 sm:space-y-4">
-
-                <!-- Navigasi Bulan & Tahun Kalender -->
-                <div
-                    class="flex items-center justify-between bg-slate-50 dark:bg-[#1c2836] p-1.5 rounded-2xl border border-slate-200/60 dark:border-[#253447]">
-                    <button onclick="changeCalMonth(-1)"
-                        class="w-8 h-8 bg-white dark:bg-[#253447] hover:bg-slate-200 dark:hover:bg-[#2d4058] text-slate-700 dark:text-slate-300 rounded-xl flex items-center justify-center shadow-xs transition active:scale-90"
-                        title="Bulan Sebelumnya">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <div class="text-center px-2">
-                        <span id="cal-month-year-text"
-                            class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-emerald-300 block leading-tight">
-                            November 2026
-                        </span>
-                        <span id="cal-hijri-month-text"
-                            class="text-[10px] sm:text-xs font-semibold text-emerald-600 dark:text-emerald-400 block leading-tight mt-0.5">
-                            Jumadal Ula - Jumadal Akhirah 1448
-                        </span>
-                    </div>
-                    <button onclick="changeCalMonth(1)"
-                        class="w-8 h-8 bg-white dark:bg-[#253447] hover:bg-slate-200 dark:hover:bg-[#2d4058] text-slate-700 dark:text-slate-300 rounded-xl flex items-center justify-center shadow-xs transition active:scale-90"
-                        title="Bulan Berikutnya">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Grid Nama Hari (Ahad sd Sabtu) -->
-                <div
-                    class="grid grid-cols-7 gap-1 text-center font-bold text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 py-1.5 border-y border-slate-100 dark:border-[#253447]">
-                    <div class="text-red-500 dark:text-red-400">Ahad</div>
-                    <div>Senin</div>
-                    <div>Selasa</div>
-                    <div>Rabu</div>
-                    <div>Kamis</div>
-                    <div class="text-teal-600 dark:text-emerald-400">Jumat</div>
-                    <div>Sabtu</div>
-                </div>
-
-                <!-- Grid Angka Tanggal, Hijriyah Arab & Pasaran Jawa -->
-                <div id="calendar-days-grid" class="grid grid-cols-7 gap-1">
-                    <!-- Tanggal akan di-render otomatis oleh Javascript -->
-                </div>
-
-                <!-- 3. TIGA TAB ALA NU ONLINE (Agenda Saya, Hari Besar, Puasa) -->
-                <div class="pt-3 border-t border-slate-100 dark:border-[#253447] space-y-3">
-                    <!-- Tab Headers -->
-                    <div class="flex border-b border-slate-200 dark:border-[#253447] text-xs font-bold">
-                        <button type="button" id="tab-btn-cal-agenda" onclick="switchCalTab('agenda')"
-                            class="flex-1 py-2.5 text-center text-teal-700 dark:text-emerald-400 border-b-2 border-teal-600 dark:border-emerald-400 transition">
-                            Agenda Saya
-                        </button>
-                        <button type="button" id="tab-btn-cal-haribesar" onclick="switchCalTab('haribesar')"
-                            class="flex-1 py-2.5 text-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 border-b-2 border-transparent transition">
-                            Hari Besar
-                        </button>
-                        <button type="button" id="tab-btn-cal-puasa" onclick="switchCalTab('puasa')"
-                            class="flex-1 py-2.5 text-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 border-b-2 border-transparent transition">
-                            Puasa
-                        </button>
-                    </div>
-
-                    <!-- TAB 1: AGENDA SAYA -->
-                    <div id="cal-tab-content-agenda" class="space-y-3">
-                        <div id="cal-agenda-empty"
-                            class="text-center py-6 px-4 bg-slate-50/70 dark:bg-[#1c2836]/40 rounded-2xl border border-dashed border-slate-200 dark:border-[#253447]">
-                            <i
-                                class="fa-regular fa-calendar-check text-2xl text-slate-300 dark:text-slate-600 mb-2 block"></i>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3.5" id="cal-agenda-empty-text">Belum
-                                ada agenda pada tanggal ini</p>
-                            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-sm mx-auto">
-                                <button type="button" onclick="openModalPengingatSelectedDate()"
-                                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 active:scale-95 border border-emerald-600 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs">
-                                    <i class="fa-solid fa-plus text-xs"></i>
-                                    <span id="cal-btn-add-agenda-label">Tambah Agenda 29 November</span>
-                                </button>
-                                <button type="button" onclick="syncFromGoogleCalendar()"
-                                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-2 active:scale-95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-[#1c2836] hover:bg-amber-50/50 dark:hover:bg-[#253447] shadow-xs"
-                                    title="Tarik pengingat & acara dari Google Calendar Anda">
-                                    <i class="fa-brands fa-google text-amber-500 text-xs"></i>
-                                    <span>Sync Google Calendar</span>
-                                </button>
-                            </div>
-                        </div>
-                        <div id="cal-agenda-list" class="space-y-2 hidden"></div>
-                    </div>
-
-                    <!-- TAB 2: HARI BESAR (ISLAM & NASIONAL) -->
-                    <div id="cal-tab-content-haribesar" class="space-y-2 hidden">
-                        <div id="cal-haribesar-list" class="space-y-2"></div>
-                    </div>
-
-                    <!-- TAB 3: JADWAL PUASA BULAN INI -->
-                    <div id="cal-tab-content-puasa" class="space-y-2 hidden">
-                        <div id="cal-puasa-list" class="space-y-2"></div>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
         <!-- ==================== TABS BARU: PENGATURAN ==================== -->
         <!-- ==================== TABS BARU: PENGATURAN / ACCOUNT & IDENTITY CENTER ==================== -->
 
@@ -2388,44 +2239,6 @@
                         </div>
                     </div>
 
-                    <!-- Kalender -->
-                    <div onclick="switchTab('kalender')"
-                        class="bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] rounded-2xl p-5 flex flex-col justify-between group cursor-pointer hover:bg-amber-50 dark:hover:bg-amber-950/20 hover:border-amber-100 transition h-full">
-                        <div class="mb-4">
-                            <div
-                                class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-calendar-days"></i>
-                            </div>
-                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-amber-700 transition">Kalender
-                                Masehi & Jawa</h3>
-                            <p class="text-[10px] md:text-xs text-slate-500 mt-1 line-clamp-2">Kalender akademik,
-                                penanggalan masehi, hijriah, dan jawa.</p>
-                        </div>
-                        <div class="flex items-center text-amber-600 text-[10px] font-semibold mt-auto">
-                            <span>Lihat Kalender</span>
-                            <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
-                        </div>
-                    </div>
-
-                    <!-- Portal Ibadah -->
-                    <div onclick="switchTab('ibadah')"
-                        class="bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] rounded-2xl p-5 flex flex-col justify-between group cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-950/20 hover:border-brand-200 transition h-full">
-                        <div class="mb-4">
-                            <div
-                                class="w-12 h-12 bg-emerald-100 text-brand-600 rounded-xl flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-book-quran"></i>
-                            </div>
-                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-brand-700 transition">Portal
-                                Ibadah</h3>
-                            <p class="text-[10px] md:text-xs text-slate-500 mt-1 line-clamp-2">Kumpulan wirid, dzikir,
-                                jadwal sholat, dan amalan yaumiyyah.</p>
-                        </div>
-                        <div class="flex items-center text-brand-600 text-[10px] font-semibold mt-auto">
-                            <span>Lihat Portal</span>
-                            <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
@@ -2486,7 +2299,7 @@
                         class="relative aspect-video rounded-3xl overflow-hidden shadow-md border border-slate-200 dark:border-[#253447] bg-black">
                         <iframe id="highlight-video-iframe" class="w-full h-full"
                             src="https://www.youtube.com/embed/ZQZqPcAlrk0?rel=0"
-                            title="Video Dokumentasi PPTQ Asnawiyyah" frameborder="0"
+                            title="Video Dokumentasi PPTQ Asnawiyyah" frameborder="0" loading="lazy"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowfullscreen></iframe>
                     </div>
@@ -3745,105 +3558,6 @@
             </div>
         </div>
     </div>
-
-    <!-- ==================== MODAL INFORMASI KALENDER 3-IN-1 ==================== -->
-    <div id="modal-info-kalender"
-        class="fixed inset-0 bg-black/80 backdrop-blur-xs z-[999] flex items-center justify-center p-3 sm:p-4 hidden">
-        <div id="modal-info-kalender-content"
-            class="bg-white dark:bg-[#111c28] rounded-3xl max-w-md w-full flex flex-col overflow-hidden shadow-2xl border border-slate-200 dark:border-teal-500/20 transform transition-all duration-200 relative scale-95 opacity-0">
-            <!-- Header -->
-            <div class="p-4 bg-gradient-to-r from-emerald-800 to-teal-800 text-white flex items-center justify-between">
-                <div class="flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-sm">
-                        <i class="fa-solid fa-circle-info"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-extrabold text-sm text-white">Tentang Kalender Pesantren</h3>
-                        <p class="text-[10.5px] text-emerald-200">Sistem Integrasi Masehi, Hijriyah & Jawa</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeModalInfoKalender()"
-                    class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white/80 flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-xs"></i>
-                </button>
-            </div>
-            <!-- Body -->
-            <div class="p-4 space-y-3 text-slate-700 dark:text-slate-200 text-xs">
-                <div
-                    class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
-                    <h4 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        Penanggalan Hijriyah (Standar LF PBNU)
-                    </h4>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Dihitung berdasarkan kriteria visibilitas hilal Imkanur Rukyah MABIMS yang menjadi acuan resmi
-                        Lembaga Falakiyah Pengurus Besar Nahdlatul Ulama (LF PBNU) dan Kementerian Agama RI. Angka Arab
-                        di pojok kiri atas menunjukkan tanggal Hijriyah.
-                    </p>
-                </div>
-                <div
-                    class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
-                    <h4 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        Siklus Pasaran Jawa (Pancawara)
-                    </h4>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Mengikuti siklus 5 hari tradisi Jawa: <b>Legi, Pahing, Pon, Wage, Kliwon</b>. Menjadi rujukan
-                        utama tradisi pesantren nusantara untuk jadwal sambangan, sorogan, dan roan santri.
-                    </p>
-                </div>
-                <div
-                    class="p-3 rounded-2xl bg-slate-50 dark:bg-[#1c2836] border border-slate-100 dark:border-[#253447] space-y-1.5">
-                    <h4 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-                        Indikator Ibadah Puasa & Hari Besar
-                    </h4>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1"></span> Dot Kuning: Puasa
-                        Sunnah (Ayyamul Bidh / Senin-Kamis).<br>
-                        <span class="inline-block w-2 h-2 rounded-full bg-sky-500 mr-1"></span> Dot Biru: Hari Besar
-                        Islam & Agenda Khusus Pesantren.
-                    </p>
-                </div>
-                <!-- Langganan Kalender Pesantren Resmi -->
-                <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-800/40 space-y-2">
-                    <h4 class="font-bold text-emerald-900 dark:text-emerald-200 flex items-center justify-between">
-                        <span class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-calendar-plus text-emerald-600 dark:text-emerald-400"></i>
-                            Langganan Jadwal Pesantren
-                        </span>
-                        <span class="text-[10px] font-normal text-emerald-600 dark:text-emerald-400">Otomatis Terupdate</span>
-                    </h4>
-                    <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Sinkronkan agenda resmi, libur santri, dan hari besar Islam langsung ke kalender di HP Anda:
-                    </p>
-                    <div class="grid grid-cols-3 gap-1.5 pt-1">
-                        <button type="button" onclick="subscribeToGoogleCalendar()"
-                            class="py-2 px-2 rounded-xl bg-white dark:bg-[#1c2836] hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95">
-                            <i class="fa-brands fa-google text-amber-500"></i>
-                            <span>Google</span>
-                        </button>
-                        <button type="button" onclick="subscribeToAppleCalendar()"
-                            class="py-2 px-2 rounded-xl bg-white dark:bg-[#1c2836] hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95">
-                            <i class="fa-brands fa-apple text-slate-800 dark:text-slate-100"></i>
-                            <span>Apple</span>
-                        </button>
-                        <button type="button" onclick="downloadIcalFile()"
-                            class="py-2 px-2 rounded-xl bg-white dark:bg-[#1c2836] hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95">
-                            <i class="fa-solid fa-download text-emerald-600"></i>
-                            <span>File .ICS</span>
-                        </button>
-                    </div>
-                </div>
-                <button type="button" onclick="closeModalInfoKalender()"
-                    class="w-full py-2.5 bg-slate-100 dark:bg-[#1c2836] hover:bg-slate-200 dark:hover:bg-[#253447] text-slate-800 dark:text-slate-100 rounded-xl text-xs font-bold transition">
-                    Mengerti & Tutup
-                </button>
-            </div>
-        </div>
-    </div>
-
-
     <!-- PWA Smart Install & In-App Update Controller -->
     <script src="js/pwa.js"></script>
     <script>
@@ -3874,14 +3588,14 @@
     </script>
 
     <!-- Public Core Scripts -->
-    <script src="js/api.js?v=115"></script>
-    <script src="js/db-adapter.js?v=60"></script>
-    <script src="js/data-programs.js"></script>
-    <script src="js/programs.js"></script>
-    <script src="js/ppdb.js"></script>
-    <script src="js/alumni.js?v=66"></script>
-    <script src="js/public-cms.js?v=1"></script>
-    <script src="js/panduan.js?v=2"></script>
-    <script src="js/main.js?v=123"></script>
+    <script src="js/api.js?v=115" defer></script>
+    <script src="js/db-adapter.js?v=60" defer></script>
+    <script src="js/data-programs.js" defer></script>
+    <script src="js/programs.js" defer></script>
+    <script src="js/ppdb.js" defer></script>
+    <script src="js/alumni.js?v=66" defer></script>
+    <script src="js/public-cms.js?v=1" defer></script>
+    <script src="js/panduan.js?v=2" defer></script>
+    <script src="js/main.js?v=123" defer></script>
 </body>
 </html>

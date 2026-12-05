@@ -1,24 +1,14 @@
-const CACHE_NAME = 'asnawiyyah-cache-v126';
+const CACHE_NAME = 'asnawiyyah-cache-v127';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
-  '/app',
-  '/app/index.html',
-  '/admin',
-  '/admin/index.html',
   '/manifest.json',
   '/css/styles.min.css',
   '/assets/img/brand-header.png',
   '/assets/img/logo-asnawiyyah.jpg',
-  '/assets/img/og-image.jpg',
-  '/assets/img/og-banner.jpg',
   '/assets/img/kartu-santri.png',
   '/assets/img/abi-cholil.jpg',
-  '/data-maulid-dibai.js',
-  '/data-qasidah-burdah.js',
-  '/data-tahlil-yasin.js',
-  '/data-manaqib.js',
   '/js/pwa.js',
   '/js/panduan.js',
   '/js/api.js',
@@ -26,20 +16,8 @@ const PRECACHE_URLS = [
   '/js/data-programs.js',
   '/js/programs.js',
   '/js/ppdb.js',
-  '/js/ibadah.js',
-  '/js/jadwal-sholat.js',
-  '/js/kiblat.js',
-  '/js/roles.js',
-  '/js/admin.js',
   '/js/alumni.js',
-  '/js/auth.js',
-  '/js/pegawai.js',
-  '/js/tahfidz.js',
-  '/js/tahfidz-evaluasi.js',
-  '/js/keaktifan-asatidz.js',
-  '/js/izin-asatidz.js',
-  '/js/perpulangan.js',
-  '/js/kedisiplinan.js',
+  '/js/public-cms.js',
   '/js/main.js'
 ];
 
