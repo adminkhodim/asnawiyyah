@@ -60,13 +60,12 @@
     <!-- Google Fonts: Plus Jakarta Sans & Amiri untuk aksen Islami -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://tkjhfhyabacbyknwrysh.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri+Quran&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Google Sign-In SDK -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Compiled & Minified Tailwind CSS -->
     <link rel="stylesheet" href="/css/styles.min.css?v=121">
@@ -311,7 +310,7 @@
         <div class="relative flex flex-col items-center transform scale-110 opacity-0 transition-all duration-1000 ease-out"
             id="mobile-splash-logo-container">
             <!-- GANTI URL_IMGUR_ANDA_DI_SINI dengan link gambar dari Imgur -->
-            <img src="assets/img/logo-asnawiyyah.jpg" alt="Asnawiyyah Logo"
+            <img src="assets/img/logo-asnawiyyah.jpg" alt="Asnawiyyah Logo" fetchpriority="high"
                 class="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-sm">
             <div class="mt-4 overflow-hidden">
                 <p class="text-xs font-bold text-slate-400 dark:text-slate-500 tracking-[0.3em] uppercase opacity-80">
@@ -2297,11 +2296,18 @@
                     </div>
                     <div
                         class="relative aspect-video rounded-3xl overflow-hidden shadow-md border border-slate-200 dark:border-[#253447] bg-black">
-                        <iframe id="highlight-video-iframe" class="w-full h-full"
-                            src="https://www.youtube.com/embed/ZQZqPcAlrk0?rel=0"
-                            title="Video Dokumentasi PPTQ Asnawiyyah" frameborder="0" loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen></iframe>
+                        <div id="highlight-video-facade"
+                            class="relative w-full h-full cursor-pointer group"
+                            onclick="this.outerHTML='<iframe id=\'highlight-video-iframe\' class=\'w-full h-full\' src=\'https://www.youtube.com/embed/ZQZqPcAlrk0?rel=0&autoplay=1\' title=\'Video Dokumentasi PPTQ Asnawiyyah\' frameborder=\'0\' allow=\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\' allowfullscreen></iframe>'">
+                            <img src="https://i.ytimg.com/vi/ZQZqPcAlrk0/hqdefault.jpg"
+                                alt="Video Dokumentasi PPTQ Asnawiyyah" loading="lazy"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition">
+                            <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition">
+                                <span class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play text-xl ml-1"></i>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </section>
 

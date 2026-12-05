@@ -365,7 +365,19 @@
                                 <span class="w-1.5 h-4 bg-brand-600 rounded-full mr-2"></span> Video Profil Kegiatan
                             </h3>
                             <div class="relative aspect-video rounded-3xl overflow-hidden shadow-md border border-slate-200 dark:border-[#253447] bg-black">
-                                <iframe class="w-full h-full" src="${(typeof formatYoutubeEmbedUrl === 'function') ? formatYoutubeEmbedUrl(videoUrl) : (videoUrl || 'https://www.youtube.com/embed/ZQZqPcAlrk0?rel=0')}" title="${escapeHtml(videoTitle)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                <div class="relative w-full h-full cursor-pointer group"
+                                    data-embed="${(typeof formatYoutubeEmbedUrl === 'function') ? formatYoutubeEmbedUrl(videoUrl) : (videoUrl || 'https://www.youtube.com/embed/ZQZqPcAlrk0?rel=0')}"
+                                    data-title="${escapeHtml(videoTitle)}"
+                                    onclick="var s=this.dataset.embed;this.outerHTML='<iframe class=\'w-full h-full\' src=\''+s+(s.includes('?')?'&':'?')+'autoplay=1\' title=\''+this.dataset.title+'\' frameborder=\'0\' allow=\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\' allowfullscreen></iframe>'">
+                                    <img src="https://i.ytimg.com/vi/${((videoUrl || 'ZQZqPcAlrk0').match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/) || [])[1] || 'ZQZqPcAlrk0'}/hqdefault.jpg"
+                                        alt="${escapeHtml(videoTitle)}" loading="lazy"
+                                        class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition">
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition">
+                                        <span class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-play text-xl ml-1"></i>
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </section>
 
