@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asnawiyyah-cache-v127';
+﻿const CACHE_NAME = 'asnawiyyah-cache-v127';
 
 const PRECACHE_URLS = [
   '/',
@@ -7,7 +7,7 @@ const PRECACHE_URLS = [
   '/css/styles.min.css',
   '/assets/img/brand-header.png',
   '/assets/img/logo-asnawiyyah.jpg',
-  '/assets/img/kartu-santri.png',
+  '/assets/img/kartu-santri.webp',
   '/assets/img/abi-cholil.jpg',
   '/js/pwa.js',
   '/js/panduan.js',

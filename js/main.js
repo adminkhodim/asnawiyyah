@@ -101,15 +101,20 @@
             initializeProgramRuntime();
             // Eksekusi paralel tanpa blocking waterfall (banner & notifikasi sudah diinisialisasi secepat kilat pada DOMContentLoaded)
             loadNews();
-            if (typeof loadGaleri === 'function') loadGaleri();
-            if (typeof loadPengaturan === 'function') loadPengaturan();
-            if (typeof loadPublicProfilLembaga === 'function') {
-                loadPublicProfilLembaga();
+            // Defer non-Beranda tab data fetches until idle or tab switch
+            const loadDeferredPublicTabs = () => {
+                if (window._deferredPublicTabsLoaded) return;
+                window._deferredPublicTabsLoaded = true;
+                if (typeof loadGaleri === 'function') loadGaleri();
+                if (typeof loadUnitKegiatan === 'function') loadUnitKegiatan();
+                if (typeof loadJadwalKegiatan === 'function') loadJadwalKegiatan();
+            };
+            if (typeof requestIdleCallback === 'function') {
+                requestIdleCallback(() => setTimeout(loadDeferredPublicTabs, 3500));
+            } else {
+                setTimeout(loadDeferredPublicTabs, 4000);
             }
-            if (typeof loadUnitKegiatan === 'function') loadUnitKegiatan();
-            if (typeof loadJadwalKegiatan === 'function') {
-                loadJadwalKegiatan();
-            }
+            window._loadDeferredPublicTabs = loadDeferredPublicTabs;
             if (typeof renderCalendar === 'function') {
                 try {
                     renderCalendar();
@@ -1855,6 +1860,8 @@
                     slider.appendChild(slideDiv);
 
                     const dotBtn = document.createElement('button');
+                    dotBtn.type = 'button';
+                    dotBtn.setAttribute('aria-label', `Slide ${idx + 1}`);
                     dotBtn.className = `hero-dot rounded-full transition-all duration-300 ${idx === 0 ? 'w-2.5 h-2.5 bg-brand-700 dark:bg-emerald-400' : 'w-2 h-2 bg-slate-300 dark:bg-slate-600'}`;
                     dotBtn.onclick = () => setHeroSlide(idx);
                     dots.appendChild(dotBtn);
