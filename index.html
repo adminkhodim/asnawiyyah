@@ -312,7 +312,7 @@
 
                 <!-- Logo Pesantren (Rata Kiri Presisi dengan Judul Beranda) -->
                 <div class="flex items-center cursor-pointer group" onclick="switchTab('beranda')">
-                    <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah"
+                    <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah" width="180" height="36"
                         class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
                 </div>
 
@@ -483,7 +483,7 @@
     <header id="main-mobile-header"
         class="md:hidden bg-brand-900 dark:bg-[#070d14] dark:border-b dark:border-emerald-500/20 text-white px-4 py-3 sticky top-0 z-50 flex justify-between items-center shadow-md">
         <div class="flex items-center cursor-pointer" onclick="switchTab('beranda')">
-            <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah" class="h-9 w-auto object-contain">
+            <img src="assets/img/brand-header.png" alt="PPTQ Asnawiyyah" width="180" height="36" class="h-9 w-auto object-contain">
         </div>
 
         <div class="flex items-center space-x-2">
@@ -638,7 +638,7 @@
 
                         <!-- Hero Image (Kanan - 5 Kolom) -->
                         <div class="flex col-span-1 md:col-span-5 relative justify-center md:justify-end items-end h-auto md:h-[400px] mt-3 md:mt-0 overflow-hidden md:overflow-visible">
-                            <img src="assets/img/kartu-santri.webp" alt="Santri Asnawiyyah" fetchpriority="high"
+                            <img src="assets/img/kartu-santri.webp" alt="Santri Asnawiyyah" fetchpriority="high" width="762" height="397"
                                 class="block w-full max-w-xs sm:max-w-sm h-auto md:w-[135%] md:h-auto md:max-w-none object-contain object-bottom md:absolute md:-bottom-[7rem] md:-right-[2rem] animate-slide-up-dynamic z-10 pointer-events-none">
                         </div>
 
@@ -708,7 +708,7 @@
                         <!-- Kutipan Pengasuh -->
                         <div class="col-span-1 lg:col-span-5 lg:border-r border-slate-100 dark:border-[#253447] lg:pr-10 space-y-4 md:space-y-5">
                             <div class="flex items-center gap-4">
-                                <img src="assets/img/abi-cholil.jpg" alt="Pengasuh Pesantren KH. Ibrahim Cholilullah"
+                                <img src="assets/img/abi-cholil.jpg" alt="Pengasuh Pesantren KH. Ibrahim Cholilullah" width="64" height="64"
                                     class="w-16 h-16 rounded-full object-cover border-2 border-emerald-600">
                                 <div>
                                     <h2 class="font-bold text-slate-900 dark:text-slate-100 leading-tight">KH. Ibrahim
@@ -3548,7 +3548,7 @@
         </div>
     </div>
     <!-- PWA Smart Install & In-App Update Controller -->
-    <script src="js/pwa.js" defer></script>
+    <script src="js/pwa.min.js" defer></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -3577,14 +3577,14 @@
     </script>
 
     <!-- Public Core Scripts -->
-    <script src="js/api.js?v=115" defer></script>
+    <script src="js/api.min.js?v=115" defer></script>
     <script src="js/db-adapter.js?v=60" defer></script>
-    <script src="js/data-programs.js" defer></script>
+    <script src="js/data-programs.min.js" defer></script>
     <script src="js/programs.js" defer></script>
     <script src="js/ppdb.js" defer></script>
     <script src="js/alumni.js?v=66" defer></script>
     <script src="js/public-cms.js?v=1" defer></script>
     <script src="js/panduan.js?v=2" defer></script>
-    <script src="js/main.js?v=123" defer></script>
+    <script src="js/main.min.js?v=123" defer></script>
 </body>
 </html>
