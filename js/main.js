@@ -1,4 +1,4 @@
-        // ==================== GLOBAL APP STATE & CACHE KEYS ====================
+﻿        // ==================== GLOBAL APP STATE & CACHE KEYS ====================
         const BANNER_CACHE_KEY = 'asnawiyyah_banner_cache';
         let _isBannerFetching = false;
         let notifikasiList = [];
