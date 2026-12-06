@@ -1862,7 +1862,8 @@
                     const dotBtn = document.createElement('button');
                     dotBtn.type = 'button';
                     dotBtn.setAttribute('aria-label', `Slide ${idx + 1}`);
-                    dotBtn.className = `hero-dot rounded-full transition-all duration-300 ${idx === 0 ? 'w-2.5 h-2.5 bg-brand-700 dark:bg-emerald-400' : 'w-2 h-2 bg-slate-300 dark:bg-slate-600'}`;
+                    dotBtn.className = 'hero-dot w-6 h-6 flex items-center justify-center rounded-full';
+                    dotBtn.innerHTML = `<span class="rounded-full transition-all duration-300 ${idx === 0 ? 'w-2.5 h-2.5 bg-brand-700 dark:bg-emerald-400' : 'w-2 h-2 bg-slate-300 dark:bg-slate-600'}"></span>`;
                     dotBtn.onclick = () => setHeroSlide(idx);
                     dots.appendChild(dotBtn);
                 });
@@ -1908,9 +1909,9 @@
 
                 dots.forEach((dot, i) => {
                     if (i === index) {
-                        dot.className = "hero-dot w-2.5 h-2.5 rounded-full bg-brand-700 dark:bg-emerald-400 transition-all duration-300";
+                        if (dot.firstElementChild) dot.firstElementChild.className = "w-2.5 h-2.5 rounded-full bg-brand-700 dark:bg-emerald-400 transition-all duration-300";
                     } else {
-                        dot.className = "hero-dot w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-500 transition-all duration-300";
+                        if (dot.firstElementChild) dot.firstElementChild.className = "w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-500 transition-all duration-300";
                     }
                 });
             });
