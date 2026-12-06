@@ -224,7 +224,7 @@
                 <div onclick="switchTab('${prog.id}')"
                     class="group bg-white dark:bg-[#15202d] rounded-2xl border border-slate-200/80 dark:border-[#253447] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
                     <div class="relative h-48 overflow-hidden">
-                        <img src="${prog.image}" alt="${prog.name}"
+                        <img src="${(typeof optimizeImageUrl === 'function') ? optimizeImageUrl(prog.image, 640) : prog.image}" alt="${prog.name}" loading="lazy"
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <span
                             class="absolute top-4 left-4 ${theme.berandaBadgeStyle} text-xs font-semibold px-3 py-1 rounded-full backdrop-blur">
@@ -258,7 +258,7 @@
                 return `
                 <div onclick="switchTab('${prog.id}')"
                     class="relative aspect-[21/9] md:aspect-[16/10] rounded-2xl md:rounded-3xl overflow-hidden shadow-sm group border border-slate-100 dark:border-[#253447] transition hover:shadow-lg flex flex-col justify-end p-3 md:p-5 cursor-pointer">
-                    <img src="${prog.image}" alt="${prog.name}"
+                    <img src="${(typeof optimizeImageUrl === 'function') ? optimizeImageUrl(prog.image, 640) : prog.image}" alt="${prog.name}" loading="lazy"
                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
                     <div class="relative z-10 space-y-1">
