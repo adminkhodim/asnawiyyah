@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "name": "PPTQ Asnawiyyah",
+  "description": "Portal resmi Pondok Pesantren Tahfidzul Qur'an (PPTQ) Asnawiyyah.",
+  "url": "https://www.asnawiyyah.or.id",
+  "resources": [
+    {
+      "name": "Beranda",
+      "url": "https://www.asnawiyyah.or.id/",
+      "type": "webpage"
+    },
+    {
+      "name": "PPDB Online",
+      "url": "https://www.asnawiyyah.or.id/#ppdb",
+      "type": "webpage"
+    },
+    {
+      "name": "Kabar Pesantren",
+      "url": "https://www.asnawiyyah.or.id/#kabar",
+      "type": "webpage"
+    },
+    {
+      "name": "Aplikasi PWA",
+      "url": "https://www.asnawiyyah.or.id/app",
+      "type": "webapp"
+    }
+  ]
+}

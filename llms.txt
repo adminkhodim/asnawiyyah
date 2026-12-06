@@ -1,0 +1,11 @@
+# PPTQ Asnawiyyah
+
+> Pondok Pesantren Tahfidzul Qur'an (PPTQ) Asnawiyyah — Mencetak Generasi Qur'ani, Berakhlak Mulia & Berdaya Saing Global.
+
+## Halaman Utama
+- [Beranda](https://www.asnawiyyah.or.id/): Halaman utama portal informasi resmi PPTQ Asnawiyyah.
+- [Kabar Pesantren](https://www.asnawiyyah.or.id/#kabar): Berita dan pengumuman terbaru pesantren.
+- [Pendaftaran Santri Baru (PPDB)](https://www.asnawiyyah.or.id/#ppdb): Informasi dan pendaftaran santri baru secara online.
+- [Profil Pesantren](https://www.asnawiyyah.or.id/#profil): Sejarah, visi, misi, dan struktur kepengurusan.
+- [Program Pendidikan](https://www.asnawiyyah.or.id/#program-pilihan): SD Islam Unggulan, Pesantren Tahfidz Anak, Dewasa Putra & Putri.
+- [Aplikasi PWA Santri & Wali](https://www.asnawiyyah.or.id/app): Portal aplikasi santri, wali, dan jadwal ibadah.
