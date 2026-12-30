@@ -1834,6 +1834,18 @@ function doPost(e) {
       );
     }
 
+    if (action === "updateStatusPPDB") {
+      const token = payload.token || (payload.data && payload.data.token) || null;
+      try {
+        verifySessionToken(token);
+      } catch (authErr) {
+        return createJsonResponse({ status: "error", message: authErr.message });
+      }
+      return createJsonResponse(
+        updateStatusPendaftar(payload.data || payload)
+      );
+    }
+
     if (action === "saveBerita") {
       const token = payload.token || (payload.data && payload.data.token) || null;
       var actor = null;
@@ -7107,8 +7119,9 @@ function handleAuthApiAction(action, payload, e) {
  * ============================================================================
  * Tanggung Jawab Domain:
  *  - Pengecekan Status Pendaftaran Santri Baru (checkStatusPendaftar via NISN)
- *  - Form Submission Pendaftaran Baru (submitPendaftaran)
+ *  - Form Submission Pendaftaran Baru (submitPendaftaran + replikasi Supabase)
  *  - Ambil Data Seluruh Pendaftar untuk Dashboard Admin (getPendaftarData)
+ *  - Update Status Seleksi Pendaftar (updateStatusPendaftar + replikasi Supabase)
  * ============================================================================
  */
 
@@ -7224,6 +7237,10 @@ function submitPendaftaran(payload) {
     }
   }
 
+  const newId = "PPDB_" + timestamp.getTime();
+  const nowIso = timestamp.toISOString();
+  const formattedDate = typeof formatDate === "function" ? formatDate(timestamp) : nowIso.split("T")[0];
+
   pendaftarSheet.appendRow([
     timestamp,
     nama,
@@ -7234,10 +7251,93 @@ function submitPendaftaran(payload) {
     status
   ]);
 
+  // Replikasi Server-Side Pendaftaran PPDB ke Supabase (via service_role)
+  try {
+    if (typeof replicateToSupabase === "function") {
+      replicateToSupabase("/rest/v1/pendaftar_ppdb?on_conflict=id", "POST", {
+        id: newId,
+        tanggal_daftar: formattedDate,
+        nama: String(nama).trim(),
+        nisn: String(nisn).trim(),
+        wali: String(wali || "").trim(),
+        whatsapp: String(whatsapp).trim(),
+        no_wa: String(whatsapp).trim(),
+        program: String(program).trim(),
+        status: status,
+        created_at: nowIso,
+        timestamp: nowIso
+      });
+    }
+  } catch (sbErr) {
+    Logger.log("[REPLICATE PPDB ERROR] " + sbErr.message);
+  }
+
   return {
     status: "success",
+    id: newId,
     message: "Pendaftaran berhasil disimpan"
   };
+}
+
+
+// ============================================================
+// ADMIN API: UPDATE STATUS PENDAFTAR PPDB
+// ============================================================
+
+function updateStatusPendaftar(payload) {
+  try {
+    const nisn = String((payload && payload.nisn) || "").trim();
+    const newStatus = String((payload && payload.status) || "").trim();
+
+    if (!nisn || !newStatus) {
+      return { status: "error", message: "NISN dan status wajib diisi" };
+    }
+
+    const pendaftarSheet =
+      SpreadsheetApp
+        .getActiveSpreadsheet()
+        .getSheetByName("Pendaftar");
+
+    if (!pendaftarSheet) {
+      return { status: "error", message: "Sheet Pendaftar tidak ditemukan" };
+    }
+
+    const data = pendaftarSheet.getDataRange().getValues();
+    let updated = false;
+
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][2]).trim() === nisn) {
+        pendaftarSheet.getRange(i + 1, 7).setValue(newStatus);
+        updated = true;
+        break;
+      }
+    }
+
+    if (!updated) {
+      return { status: "not_found", message: "NISN tidak ditemukan di sheet Pendaftar" };
+    }
+
+    // Replikasi Server-Side Update Status PPDB ke Supabase
+    try {
+      if (typeof replicateToSupabase === "function") {
+        replicateToSupabase(
+          "/rest/v1/pendaftar_ppdb?nisn=eq." + encodeURIComponent(nisn),
+          "PATCH",
+          { status: newStatus }
+        );
+      }
+    } catch (sbErr) {
+      Logger.log("[REPLICATE UPDATE PPDB ERROR] " + sbErr.message);
+    }
+
+    return {
+      status: "success",
+      success: true,
+      message: "Status pendaftar berhasil diubah ke: " + newStatus
+    };
+  } catch (err) {
+    return { status: "error", message: err.toString() };
+  }
 }
 
 
@@ -7285,7 +7385,6 @@ function getPendaftarData() {
     };
   }
 }
-
 
 // >>>>>>>>>>>>>>>>>> END FILE: 03_PPDB.gs <<<<<<<<<<<<<<<<<<
 

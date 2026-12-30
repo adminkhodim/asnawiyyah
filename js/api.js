@@ -1520,51 +1520,13 @@ async function fetchFromSupabase(action, params = {}) {
             };
         }
 
-        // 14. Data Pendaftar PPDB (Admin List & Status Check Cepat <100ms)
-        if (action === "getPPDB") {
-            const res = await fetch(`${sbUrl}/rest/v1/pendaftar?order=created_at.desc`, { headers });
-            if (!res.ok) return null;
-            const rows = await res.json();
-            return {
-                status: "success",
-                success: true,
-                data: rows.map(p => ({
-                    id: p.id,
-                    tanggalDaftar: p.tanggal_daftar || p.timestamp || (p.created_at ? p.created_at.split('T')[0] : '-'),
-                    nama: p.nama || '',
-                    nisn: p.nisn || '',
-                    wali: p.wali || '',
-                    whatsapp: p.no_wa || p.whatsapp || '',
-                    program: p.program || '',
-                    status: p.status || 'Pending'
-                }))
-            };
-        }
-
-        if (action === "checkStatus") {
-            const nisn = String(params.nisn || params.nisnInput || params.id || "").trim();
-            if (!nisn) return null;
-            const res = await fetch(`${sbUrl}/rest/v1/pendaftar?nisn=eq.${encodeURIComponent(nisn)}&limit=1`, { headers });
-            if (!res.ok) return null;
-            const rows = await res.json();
-            if (!rows || rows.length === 0) {
-                return {
-                    status: "not_found",
-                    message: "NISN tidak terdaftar"
-                };
-            }
-            const p = rows[0];
-            return {
-                status: "success",
-                data: {
-                    nama: p.nama || '',
-                    nisn: p.nisn || '',
-                    wali: p.wali || '',
-                    program: p.program || '',
-                    status: p.status || 'Pending',
-                    tanggalDaftar: p.tanggal_daftar || p.timestamp || (p.created_at ? p.created_at.split('T')[0] : '-')
-                }
-            };
+        // 14. Data Pendaftar PPDB (Security P0):
+        // Akses langsung dari browser dengan public anon key ke tabel pendaftar/pendaftar_ppdb dinonaktifkan
+        // agar PII (nama, wali, no_wa) terlindungi setelah RLS ditutup.
+        // - Admin (getPPDB) diteruskan ke GAS doPost berotentikasi token admin.
+        // - Cek status publik (checkStatus) diteruskan ke GAS checkStatus (atau /api/ppdb/status).
+        if (action === "getPPDB" || action === "checkStatus") {
+            return null;
         }
 
         // 15. Izin Santri & Perpulangan (Modul 20 Fast-Read Supabase <50ms)
@@ -1979,7 +1941,6 @@ async function apiPost(action, payload = {}) {
         'getTahfidzSesiList', 'getTahfidzSesi', 'tahfidz.sesiList',
         'getKeaktifanAsatidz', 'keaktifan.getAsatidz', 'auth.keaktifan.asatidz',
         'program.list',
-        'getPPDB', 'checkStatus',
         'getIzinPerpulanganList', 'perpulangan.list', 'auth.perpulangan.list',
         'getIzinPerpulanganById', 'perpulangan.getById'
     ];

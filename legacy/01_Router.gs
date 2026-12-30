@@ -69,6 +69,18 @@ function doPost(e) {
       );
     }
 
+    if (action === "updateStatusPPDB") {
+      const token = payload.token || (payload.data && payload.data.token) || null;
+      try {
+        verifySessionToken(token);
+      } catch (authErr) {
+        return createJsonResponse({ status: "error", message: authErr.message });
+      }
+      return createJsonResponse(
+        updateStatusPendaftar(payload.data || payload)
+      );
+    }
+
     if (action === "saveBerita") {
       const token = payload.token || (payload.data && payload.data.token) || null;
       var actor = null;

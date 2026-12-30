@@ -178,12 +178,12 @@ async function handleCheckPPDBStatus(req, res) {
   try {
     const nisn = validateNISN(req.query.nisn);
 
-    // Try Supabase (table: pendaftar_ppdb)
+    // Try Supabase (table: pendaftar_ppdb) — hanya kolom non-sensitif (tanpa nomor WA)
     const { data, error } = await supabase
       .from('pendaftar_ppdb')
-      .select('id, nisn, nama, status, tanggal_daftar, no_urut, hasil')
+      .select('id, nisn, nama, wali, program, status, tanggal_daftar')
       .eq('nisn', nisn)
-      .single();
+      .maybeSingle();
 
     if (error) {
       console.warn('Supabase PPDB failed, GAS fallback:', error.message);
@@ -191,16 +191,42 @@ async function handleCheckPPDBStatus(req, res) {
       if (gas?.status === 'success') {
         return res.status(200).json({ ...gas, source: 'gas' });
       }
-      return res.status(404).json({
+      if (gas?.status === 'not_found') {
+        return res.status(404).json({
+          status: 'not_found',
+          message: 'NISN tidak terdaftar'
+        });
+      }
+      return res.status(500).json({
         status: 'error',
-        message: 'Data NISN tidak ditemukan'
+        message: 'Gagal mengecek status PPDB'
+      });
+    }
+
+    if (!data) {
+      // Fallback ke GAS jika data belum sempat tereplikasi
+      const gas = await fallbackToGAS('checkStatus', { nisn });
+      if (gas?.status === 'success') {
+        return res.status(200).json({ ...gas, source: 'gas' });
+      }
+      return res.status(404).json({
+        status: 'not_found',
+        message: 'NISN tidak terdaftar'
       });
     }
 
     return res.status(200).json({
       status: 'success',
       source: 'supabase',
-      data
+      data: {
+        id: data.id,
+        nisn: data.nisn,
+        nama: data.nama,
+        wali: data.wali,
+        program: data.program,
+        status: data.status || 'Pending',
+        tanggalDaftar: data.tanggal_daftar || '-'
+      }
     });
   } catch (err) {
     if (err.message.includes('NISN')) {
