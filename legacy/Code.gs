@@ -12025,6 +12025,9 @@ function simpanBanner(formData) {
 
     const data = bannerSheet.getDataRange().getValues();
     let isEdit = false;
+    let targetId = formData.id || "";
+    const statusVal = formData.status || "Aktif";
+    const urutanVal = Number(formData.urutan) || 1;
 
     // Jika Mode Edit (ID sudah ada)
     if (formData.id) {
@@ -12034,9 +12037,10 @@ function simpanBanner(formData) {
           if (fileUrl) bannerSheet.getRange(i + 1, 3).setValue(fileUrl);
           bannerSheet.getRange(i + 1, 4).setValue(formData.tipeAksi);
           bannerSheet.getRange(i + 1, 5).setValue(formData.targetAksi);
-          bannerSheet.getRange(i + 1, 6).setValue(formData.urutan);
-          bannerSheet.getRange(i + 1, 7).setValue(formData.status);
+          bannerSheet.getRange(i + 1, 6).setValue(urutanVal);
+          bannerSheet.getRange(i + 1, 7).setValue(statusVal);
           isEdit = true;
+          targetId = String(data[i][0]);
           break;
         }
       }
@@ -12044,19 +12048,43 @@ function simpanBanner(formData) {
 
     // Jika Mode Tambah Baru
     if (!isEdit) {
-      const newId = "BAN_" + new Date().getTime();
+      targetId = "BAN_" + new Date().getTime();
       bannerSheet.appendRow([
-        newId,
+        targetId,
         formData.nama,
         fileUrl,
         formData.tipeAksi,
         formData.targetAksi,
-        formData.urutan,
-        formData.status || "Aktif"
+        urutanVal,
+        statusVal
       ]);
     }
 
-    return { success: true, message: isEdit ? "Banner berhasil diperbarui!" : "Banner baru berhasil ditambahkan!" };
+    // Replikasi Server-Side Banner ke Supabase (via service_role)
+    try {
+      if (typeof replicateToSupabase === "function") {
+        const bannerPayload = {
+          id_banner: targetId,
+          nama_banner: formData.nama || "",
+          tipe_aksi: formData.tipeAksi || "none",
+          target_aksi: formData.targetAksi || "",
+          urutan: urutanVal,
+          status: statusVal
+        };
+        if (fileUrl) bannerPayload.gambar_url = fileUrl;
+        replicateToSupabase("/rest/v1/banner?on_conflict=id_banner", "POST", bannerPayload);
+      }
+    } catch (sbErr) {
+      Logger.log("[REPLICATE BANNER ERROR] " + sbErr.message);
+    }
+
+    return {
+      success: true,
+      message: isEdit ? "Banner berhasil diperbarui!" : "Banner baru berhasil ditambahkan!",
+      id: targetId,
+      id_banner: targetId,
+      url: fileUrl
+    };
   } catch (err) {
     return { success: false, message: err.toString() };
   }
@@ -12073,6 +12101,16 @@ function hapusBanner(bannerId) {
     for (let i = 1; i < data.length; i++) {
       if (String(data[i][0]) === String(bannerId)) {
         bannerSheet.deleteRow(i + 1);
+
+        // Replikasi Server-Side Hapus Banner ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/banner?id_banner=eq." + encodeURIComponent(String(bannerId)), "DELETE");
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE DELETE BANNER ERROR] " + sbErr.message);
+        }
+
         return { success: true, message: "Banner berhasil dihapus!" };
       }
     }
@@ -12091,6 +12129,18 @@ function toggleStatusBanner(bannerId, newStatus) {
     for (let i = 1; i < data.length; i++) {
       if (String(data[i][0]) === String(bannerId)) {
         bannerSheet.getRange(i + 1, 7).setValue(newStatus);
+
+        // Replikasi Server-Side Toggle Status Banner ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/banner?id_banner=eq." + encodeURIComponent(String(bannerId)), "PATCH", {
+              status: newStatus
+            });
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE TOGGLE BANNER ERROR] " + sbErr.message);
+        }
+
         return { success: true, message: "Status banner diubah ke: " + newStatus };
       }
     }
@@ -12180,6 +12230,9 @@ function simpanGaleri(formData) {
 
     const data = galeriSheet.getDataRange().getValues();
     let isEdit = false;
+    let targetId = formData.id || "";
+    const statusVal = formData.status || "Aktif";
+    const nowIso = new Date().toISOString();
 
     // Jika Mode Edit (ID sudah ada)
     if (formData.id) {
@@ -12189,8 +12242,9 @@ function simpanGaleri(formData) {
           galeriSheet.getRange(i + 1, 3).setValue(formData.kategori);
           galeriSheet.getRange(i + 1, 4).setValue(formData.keterangan);
           if (fileUrl) galeriSheet.getRange(i + 1, 5).setValue(fileUrl);
-          galeriSheet.getRange(i + 1, 6).setValue(formData.status);
+          galeriSheet.getRange(i + 1, 6).setValue(statusVal);
           isEdit = true;
+          targetId = String(data[i][0]);
           break;
         }
       }
@@ -12198,19 +12252,37 @@ function simpanGaleri(formData) {
 
     // Jika Mode Tambah Baru
     if (!isEdit) {
-      const newId = "GLR_" + new Date().getTime();
+      targetId = "GLR_" + new Date().getTime();
       galeriSheet.appendRow([
-        newId,
+        targetId,
         formData.judul,
         formData.kategori,
         formData.keterangan,
         fileUrl,
-        formData.status || "Aktif",
-        new Date().toISOString()
+        statusVal,
+        nowIso
       ]);
     }
 
-    return { success: true, message: "Galeri berhasil disimpan", url: fileUrl };
+    // Replikasi Server-Side Galeri ke Supabase (via service_role)
+    try {
+      if (typeof replicateToSupabase === "function") {
+        const galeriPayload = {
+          id_galeri: targetId,
+          judul: formData.judul || "",
+          kategori: formData.kategori || "",
+          keterangan: formData.keterangan || "",
+          status: statusVal,
+          timestamp: nowIso
+        };
+        if (fileUrl) galeriPayload.gambar_url = fileUrl;
+        replicateToSupabase("/rest/v1/galeri?on_conflict=id_galeri", "POST", galeriPayload);
+      }
+    } catch (sbErr) {
+      Logger.log("[REPLICATE GALERI ERROR] " + sbErr.message);
+    }
+
+    return { success: true, message: "Galeri berhasil disimpan", id: targetId, url: fileUrl };
   } catch (err) {
     return { success: false, message: "Gagal menyimpan galeri: " + err.message };
   }
@@ -12225,6 +12297,16 @@ function hapusGaleri(galeriId) {
     for (let i = 1; i < data.length; i++) {
       if (String(data[i][0]) === String(galeriId)) {
         galeriSheet.deleteRow(i + 1);
+
+        // Replikasi Server-Side Hapus Galeri ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/galeri?id_galeri=eq." + encodeURIComponent(String(galeriId)), "DELETE");
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE DELETE GALERI ERROR] " + sbErr.message);
+        }
+
         return { success: true, message: "Galeri berhasil dihapus" };
       }
     }
@@ -12243,6 +12325,18 @@ function toggleStatusGaleri(galeriId, newStatus) {
     for (let i = 1; i < data.length; i++) {
       if (String(data[i][0]) === String(galeriId)) {
         galeriSheet.getRange(i + 1, 6).setValue(newStatus);
+
+        // Replikasi Server-Side Toggle Status Galeri ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/galeri?id_galeri=eq." + encodeURIComponent(String(galeriId)), "PATCH", {
+              status: newStatus
+            });
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE TOGGLE GALERI ERROR] " + sbErr.message);
+        }
+
         return { success: true, message: "Status galeri diubah ke: " + newStatus };
       }
     }
@@ -12336,7 +12430,7 @@ function simpanPengaturan(payload) {
     const data = sheet.getDataRange().getValues();
     
     for (let k of keysToUpdate) {
-      if (k === "action") continue;
+      if (k === "action" || k === "token") continue;
       
       let foundRow = -1;
       for (let i = 1; i < data.length; i++) {
@@ -12345,12 +12439,26 @@ function simpanPengaturan(payload) {
           break;
         }
       }
+      const nowIso = new Date().toISOString();
       
       if (foundRow > 0) {
         sheet.getRange(foundRow, 2).setValue(payload[k]);
-        sheet.getRange(foundRow, 4).setValue(new Date().toISOString());
+        sheet.getRange(foundRow, 4).setValue(nowIso);
       } else {
-        sheet.appendRow([k, payload[k], "", new Date().toISOString()]);
+        sheet.appendRow([k, payload[k], "", nowIso]);
+      }
+
+      // Replikasi Server-Side Pengaturan ke Supabase (via service_role)
+      try {
+        if (typeof replicateToSupabase === "function") {
+          replicateToSupabase("/rest/v1/pengaturan?on_conflict=key", "POST", {
+            key: k,
+            value: String(payload[k] !== undefined && payload[k] !== null ? payload[k] : ""),
+            update_terakhir: nowIso
+          });
+        }
+      } catch (sbErr) {
+        Logger.log("[REPLICATE PENGATURAN ERROR] " + sbErr.message);
       }
     }
     
@@ -12495,19 +12603,25 @@ function simpanUnitKegiatan(formData) {
 
     const data = sheet.getDataRange().getValues();
     let isEdit = false;
+    let targetId = formData.id || "";
+    const statusVal = formData.status || "Aktif";
+    const urutanVal = Number(formData.urutan) || (data.length > 0 ? data.length : 1);
+    const nowIso = new Date().toISOString();
+    const namaVal = formData.nama || formData.judul || "";
 
     // Jika Mode Edit (ID sudah ada)
     if (formData.id) {
       for (var i = 1; i < data.length; i++) {
         if (String(data[i][0]) === String(formData.id)) {
-          sheet.getRange(i + 1, 2).setValue(formData.nama || formData.judul || "");
+          sheet.getRange(i + 1, 2).setValue(namaVal);
           sheet.getRange(i + 1, 3).setValue(formData.kategori || "");
           sheet.getRange(i + 1, 4).setValue(formData.jadwal || "");
           sheet.getRange(i + 1, 5).setValue(formData.deskripsi || "");
           if (fileUrl) sheet.getRange(i + 1, 6).setValue(fileUrl);
           sheet.getRange(i + 1, 7).setValue(Number(formData.urutan) || 1);
-          sheet.getRange(i + 1, 8).setValue(formData.status || "Aktif");
+          sheet.getRange(i + 1, 8).setValue(statusVal);
           isEdit = true;
+          targetId = String(data[i][0]);
           break;
         }
       }
@@ -12515,21 +12629,41 @@ function simpanUnitKegiatan(formData) {
 
     // Jika Tambah Baru
     if (!isEdit) {
-      const newId = "UKS_" + new Date().getTime();
+      targetId = "UKS_" + new Date().getTime();
       sheet.appendRow([
-        newId,
-        formData.nama || formData.judul || "",
+        targetId,
+        namaVal,
         formData.kategori || "",
         formData.jadwal || "",
         formData.deskripsi || "",
         fileUrl,
-        Number(formData.urutan) || data.length,
-        formData.status || "Aktif",
-        new Date().toISOString()
+        urutanVal,
+        statusVal,
+        nowIso
       ]);
     }
 
-    return { success: true, message: "Data Unit Kegiatan berhasil disimpan", url: fileUrl };
+    // Replikasi Server-Side Unit Kegiatan ke Supabase (via service_role)
+    try {
+      if (typeof replicateToSupabase === "function") {
+        const uksPayload = {
+          id_kegiatan: targetId,
+          nama: namaVal,
+          kategori: formData.kategori || "",
+          jadwal: formData.jadwal || "",
+          deskripsi: formData.deskripsi || "",
+          urutan: isEdit ? (Number(formData.urutan) || 1) : urutanVal,
+          status: statusVal,
+          timestamp: nowIso
+        };
+        if (fileUrl) uksPayload.gambar_url = fileUrl;
+        replicateToSupabase("/rest/v1/unit_kegiatan?on_conflict=id_kegiatan", "POST", uksPayload);
+      }
+    } catch (sbErr) {
+      Logger.log("[REPLICATE UKS ERROR] " + sbErr.message);
+    }
+
+    return { success: true, message: "Data Unit Kegiatan berhasil disimpan", id: targetId, url: fileUrl };
   } catch (err) {
     return { success: false, message: "Gagal menyimpan Unit Kegiatan: " + err.message };
   }
@@ -12546,6 +12680,16 @@ function hapusUnitKegiatan(kegiatanId) {
     for (var i = 1; i < data.length; i++) {
       if (String(data[i][0]) === String(kegiatanId)) {
         sheet.deleteRow(i + 1);
+
+        // Replikasi Server-Side Hapus Unit Kegiatan ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/unit_kegiatan?id_kegiatan=eq." + encodeURIComponent(String(kegiatanId)), "DELETE");
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE DELETE UKS ERROR] " + sbErr.message);
+        }
+
         return { success: true, message: "Unit Kegiatan berhasil dihapus" };
       }
     }
@@ -12566,6 +12710,18 @@ function toggleStatusUnitKegiatan(kegiatanId, newStatus) {
     for (var i = 1; i < data.length; i++) {
       if (String(data[i][0]) === String(kegiatanId)) {
         sheet.getRange(i + 1, 8).setValue(newStatus);
+
+        // Replikasi Server-Side Toggle Status Unit Kegiatan ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/unit_kegiatan?id_kegiatan=eq." + encodeURIComponent(String(kegiatanId)), "PATCH", {
+              status: newStatus
+            });
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE TOGGLE UKS ERROR] " + sbErr.message);
+        }
+
         return { success: true, message: "Status Unit Kegiatan diubah ke: " + newStatus };
       }
     }
@@ -12691,12 +12847,36 @@ function simpanJadwalKegiatan(formData) {
       sheet.getRange(rowIndex, 2, 1, 8).setValues([[
         tipe, waktu, kegiatan, deskripsi, badge, urutan, status, timestamp
       ]]);
+
+      // Replikasi Server-Side Update Jadwal Kegiatan ke Supabase
+      try {
+        if (typeof replicateToSupabase === "function") {
+          replicateToSupabase("/rest/v1/jadwal_kegiatan?on_conflict=id", "POST", {
+            id: String(targetId), tipe, waktu, kegiatan, deskripsi, badge, urutan, status, timestamp
+          });
+        }
+      } catch (sbErr) {
+        Logger.log("[REPLICATE JADWAL ERROR] " + sbErr.message);
+      }
+
       return { success: true, status: "success", message: "Jadwal kegiatan berhasil diperbarui", id: targetId };
     } else {
       var newId = targetId || ("JDW_" + (tipe.toUpperCase()) + "_" + new Date().getTime());
       sheet.appendRow([
         newId, tipe, waktu, kegiatan, deskripsi, badge, urutan, status, timestamp
       ]);
+
+      // Replikasi Server-Side Jadwal Kegiatan Baru ke Supabase
+      try {
+        if (typeof replicateToSupabase === "function") {
+          replicateToSupabase("/rest/v1/jadwal_kegiatan?on_conflict=id", "POST", {
+            id: String(newId), tipe, waktu, kegiatan, deskripsi, badge, urutan, status, timestamp
+          });
+        }
+      } catch (sbErr) {
+        Logger.log("[REPLICATE JADWAL ERROR] " + sbErr.message);
+      }
+
       return { success: true, status: "success", message: "Jadwal kegiatan baru berhasil ditambahkan", id: newId };
     }
   } catch (err) {
@@ -12717,6 +12897,16 @@ function hapusJadwalKegiatan(jadwalId) {
     for (var i = 1; i < data.length; i++) {
       if (String(data[i][0]).trim() === String(jadwalId).trim()) {
         sheet.deleteRow(i + 1);
+
+        // Replikasi Server-Side Hapus Jadwal Kegiatan ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/jadwal_kegiatan?id=eq." + encodeURIComponent(String(jadwalId).trim()), "DELETE");
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE DELETE JADWAL ERROR] " + sbErr.message);
+        }
+
         return { success: true, status: "success", message: "Jadwal kegiatan berhasil dihapus", id: jadwalId };
       }
     }
@@ -12738,8 +12928,22 @@ function toggleStatusJadwalKegiatan(jadwalId, newStatus) {
     const data = sheet.getDataRange().getValues();
     for (var i = 1; i < data.length; i++) {
       if (String(data[i][0]).trim() === String(jadwalId).trim()) {
+        const nowIso = new Date().toISOString();
         sheet.getRange(i + 1, 8).setValue(newStatus);
-        sheet.getRange(i + 1, 9).setValue(new Date().toISOString());
+        sheet.getRange(i + 1, 9).setValue(nowIso);
+
+        // Replikasi Server-Side Toggle Status Jadwal Kegiatan ke Supabase
+        try {
+          if (typeof replicateToSupabase === "function") {
+            replicateToSupabase("/rest/v1/jadwal_kegiatan?id=eq." + encodeURIComponent(String(jadwalId).trim()), "PATCH", {
+              status: newStatus,
+              timestamp: nowIso
+            });
+          }
+        } catch (sbErr) {
+          Logger.log("[REPLICATE TOGGLE JADWAL ERROR] " + sbErr.message);
+        }
+
         return { success: true, status: "success", message: "Status Jadwal Kegiatan diubah ke: " + newStatus, id: jadwalId, newStatus: newStatus };
       }
     }
@@ -16769,7 +16973,7 @@ function gateCheckIzin(payload = {}, token = null) {
         const planTime = String(currentRow[jamKembaliIdx] || "23:59").trim();
         if (planDate && !isLate) {
           try {
-            const deadlineStr = `${planDate}T${planTime.length === 5 ? planTime : (planTime + ':00')}+07:00`;
+            const deadlineStr = `${planDate}T${planTime.length === 5 ? (planTime + ':00') : planTime}+07:00`;
             const deadlineDate = new Date(deadlineStr);
             if (!isNaN(deadlineDate.getTime()) && now > deadlineDate) {
               isLate = true;

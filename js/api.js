@@ -46,8 +46,12 @@ async function fetchFromSupabase(action, params = {}) {
             return { status: "success", data: rows };
         }
 
+        const isAdminContext = Boolean(params.includeAll || params.all) ||
+            (typeof window !== "undefined" && window.location && /\/admin(\/|$)/i.test(window.location.pathname));
+
         if (action === "getBanner") {
-            const res = await fetch(`${sbUrl}/rest/v1/banner?status=eq.Aktif&order=urutan.asc`, { headers });
+            const filterQuery = isAdminContext ? "" : "status=eq.Aktif&";
+            const res = await fetch(`${sbUrl}/rest/v1/banner?${filterQuery}order=urutan.asc`, { headers });
             if (!res.ok) return null;
             const rows = await res.json();
             return {
@@ -117,7 +121,8 @@ async function fetchFromSupabase(action, params = {}) {
         }
 
         if (action === "getGaleri") {
-            const res = await fetch(`${sbUrl}/rest/v1/galeri?status=eq.Aktif&order=timestamp.desc`, { headers });
+            const filterQuery = isAdminContext ? "" : "status=eq.Aktif&";
+            const res = await fetch(`${sbUrl}/rest/v1/galeri?${filterQuery}order=timestamp.desc`, { headers });
             if (!res.ok) return null;
             const rows = await res.json();
             return {
@@ -135,7 +140,8 @@ async function fetchFromSupabase(action, params = {}) {
         }
 
         if (action === "getUnitKegiatan") {
-            const res = await fetch(`${sbUrl}/rest/v1/unit_kegiatan?status=eq.Aktif&order=urutan.asc`, { headers });
+            const filterQuery = isAdminContext ? "" : "status=eq.Aktif&";
+            const res = await fetch(`${sbUrl}/rest/v1/unit_kegiatan?${filterQuery}order=urutan.asc`, { headers });
             if (!res.ok) return null;
             const rows = await res.json();
             if (!Array.isArray(rows) || rows.length === 0) return null;
@@ -155,7 +161,8 @@ async function fetchFromSupabase(action, params = {}) {
         }
 
         if (action === "getJadwalKegiatan") {
-            const res = await fetch(`${sbUrl}/rest/v1/jadwal_kegiatan?status=eq.Aktif&order=urutan.asc`, { headers });
+            const filterQuery = isAdminContext ? "" : "status=eq.Aktif&";
+            const res = await fetch(`${sbUrl}/rest/v1/jadwal_kegiatan?${filterQuery}order=urutan.asc`, { headers });
             if (!res.ok) return null;
             const rows = await res.json();
             if (!Array.isArray(rows) || rows.length === 0) return null;
