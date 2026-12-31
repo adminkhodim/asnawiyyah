@@ -8,7 +8,7 @@
             const waveName = (currentActivePPDBWave && currentActivePPDBWave.nama) || '';
             const title = waveName ? `Pendaftaran Santri Baru PPTQ Asnawiyyah — ${waveName}` : 'Pendaftaran Santri Baru PPTQ Asnawiyyah';
             const text = [
-                `*Pendaftaran Santri Baru (PPDB)*`,
+                `*Pendaftaran Santri Baru (PSB)*`,
                 `PPTQ Asnawiyyah Pilangwetan — Kebonagung — Demak`,
                 waveName ? waveName : null,
                 ``,
@@ -33,7 +33,7 @@
         function copyPPDBFormLink() {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(PPDB_PUBLIC_URL)
-                    .then(() => showToast('✅ Link formulir PPDB berhasil disalin!'))
+                    .then(() => showToast('✅ Link formulir PSB berhasil disalin!'))
                     .catch(() => showToast(`Link: ${PPDB_PUBLIC_URL}`));
             } else {
                 showToast(`Link: ${PPDB_PUBLIC_URL}`);
@@ -46,7 +46,7 @@
             const digits = String(rawId || '').replace(/\D/g, '');
             const tail = digits.length >= 4 ? digits.slice(-4) : String(Math.floor(1000 + Math.random() * 9000));
             const cleanCode = String(waveCode || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
-            return cleanCode ? `PPDB-${year}-${cleanCode}-${tail}` : `PPDB-${year}-${tail}`;
+            return cleanCode ? `PSB-${year}-${cleanCode}-${tail}` : `PSB-${year}-${tail}`;
         }
 
         function formatRupiahSimple(num) {
@@ -112,7 +112,7 @@
                     if (form) form.classList.add('hidden');
                 }
             } catch (err) {
-                console.warn('Gagal memuat gelombang PPDB:', err);
+                console.warn('Gagal memuat gelombang PSB:', err);
             }
         }
         window.loadActivePPDBWave = loadActivePPDBWave;
@@ -405,7 +405,7 @@
             const waConfirm = document.getElementById('ppdb-card-wa-confirm');
             if (waConfirm) {
                 const msg = [
-                    "Assalamu'alaikum Panitia PPDB PPTQ Asnawiyyah,",
+                    "Assalamu'alaikum Panitia PSB PPTQ Asnawiyyah,",
                     "Saya telah menyelesaikan pendaftaran online dengan rincian:",
                     `• No. Pendaftaran: ${receipt.regNo}`,
                     `• Nama Santri: ${receipt.nama}`,
@@ -453,7 +453,7 @@
             // Header
             ctx.fillStyle = '#fcd34d';
             ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('KARTU BUKTI PENDAFTARAN PPDB', 64, 88);
+            ctx.fillText('KARTU BUKTI PENDAFTARAN PSB', 64, 88);
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 38px sans-serif';
@@ -464,7 +464,7 @@
             ctx.fillText('Pilangwetan • Kebonagung • Demak', 64, 166);
 
             // Badge Wave / TA
-            const badgeText = String(receipt.waveCode || 'PPDB').toUpperCase();
+            const badgeText = String(receipt.waveCode || 'PSB').toUpperCase();
             ctx.fillStyle = '#fbbf24';
             ctx.fillRect(740, 68, 196, 52);
             ctx.fillStyle = '#064e3b';
@@ -533,7 +533,7 @@
                 return;
             }
             const text = [
-                `*Bukti Pendaftaran PPDB PPTQ Asnawiyyah*`,
+                `*Bukti Pendaftaran PSB PPTQ Asnawiyyah*`,
                 `No. Pendaftaran: *${currentPPDBReceipt.regNo}*`,
                 `Nama: ${currentPPDBReceipt.nama}`,
                 `NISN: ${currentPPDBReceipt.nisn}`,
@@ -548,7 +548,7 @@
                 if (blob && navigator.canShare) {
                     const file = new File([blob], `${currentPPDBReceipt.regNo}.png`, { type: 'image/png' });
                     if (navigator.canShare({ files: [file] })) {
-                        await navigator.share({ title: 'Kartu Pendaftaran PPDB', text, files: [file] });
+                        await navigator.share({ title: 'Kartu Pendaftaran PSB', text, files: [file] });
                         return;
                     }
                 }
@@ -769,7 +769,7 @@
                             <div class="text-center space-y-2 p-3">
                                 <i class="fa-solid fa-user-slash text-rose-500 text-2xl"></i>
                                 <h4 class="font-bold text-slate-800 text-xs">NISN Tidak Ditemukan</h4>
-                                <p class="text-[11px] text-slate-500 leading-relaxed">Maaf, nomor NISN <strong>${escapeHtml(nisnInput)}</strong> belum terdaftar di sistem PPDB kami.</p>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">Maaf, nomor NISN <strong>${escapeHtml(nisnInput)}</strong> belum terdaftar di sistem PSB kami.</p>
                             </div>
                         `;
                 } else {

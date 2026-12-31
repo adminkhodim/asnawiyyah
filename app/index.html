@@ -234,7 +234,7 @@
                             <i class="fa-solid fa-user-graduate"></i>
                         </div>
                         <span
-                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">PPDB</span>
+                            class="text-[11px] mt-2 font-semibold text-slate-600 dark:text-slate-300 text-center leading-tight block w-full">PSB</span>
                     </button>
                 </div>
 
@@ -416,7 +416,7 @@
                 </button>
                 <button type="button" onclick="filterNewsByCategory('PPDB', this)"
                     class="filter-news-btn px-3 py-1 rounded-lg text-xs font-bold text-white/90 hover:bg-emerald-700/80 hover:text-white shrink-0 transition">
-                    PPDB
+                    PSB
                 </button>
             </div>
 
@@ -478,7 +478,7 @@
                             class="text-[10px] font-bold text-brand-700 dark:text-emerald-400 uppercase tracking-widest block">Layanan
                             Pendaftaran</span>
                         <h2 class="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100">Penerimaan Santri
-                            Baru (PPDB)</h2>
+                            Baru (PSB)</h2>
                     </div>
                 </div>
             </div>
@@ -601,10 +601,16 @@
                                 </div>
                             </div>
 
-                            <!-- D. PROGRAM & JALUR -->
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Program Pendidikan Pilihan <span class="text-rose-500">*</span></label><select id="ppdb-program" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white"><option value="" disabled selected>Pilih salah satu jenjang pendidikan</option><option value="SD Islam Unggulan">SD Islam Unggulan (Usia 6 - 12 Tahun)</option><option value="Pesantren Tahfidz Anak">Pesantren Tahfidz Anak (Usia 6 - 12 Tahun)</option><option value="Pesantren Dewasa Putra">Pesantren Dewasa Putra (Lulusan SMA/Umum)</option><option value="Pesantren Dewasa Putri">Pesantren Dewasa Putri (Lulusan SMA/Umum)</option></select></div>
-                                <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Jalur Pendaftaran <span class="text-rose-500">*</span></label><select id="ppdb-jalur" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white"><option value="Reguler">Reguler</option><option value="Tahfidz">Tahfidz</option><option value="Prestasi">Prestasi</option></select></div>
+                            <!-- D. PROGRAM PENDIDIKAN -->
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Program Pendidikan Pilihan <span class="text-rose-500">*</span></label>
+                                <select id="ppdb-program" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white">
+                                    <option value="" disabled selected>Pilih salah satu jenjang pendidikan</option>
+                                    <option value="SD Islam Unggulan">SD Islam Unggulan (Usia 6 - 12 Tahun)</option>
+                                    <option value="Pesantren Tahfidz Anak">Pesantren Tahfidz Anak (Usia 6 - 12 Tahun)</option>
+                                    <option value="Pesantren Dewasa Putra">Pesantren Dewasa Putra (Lulusan SMA/Umum)</option>
+                                    <option value="Pesantren Dewasa Putri">Pesantren Dewasa Putri (Lulusan SMA/Umum)</option>
+                                </select>
                             </div>
 
                             <!-- E. DATA TAMBAHAN EMIS (OPSIONAL COLLAPSIBLE) -->
@@ -714,17 +720,17 @@
                             <div class="p-4 bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#065f46] space-y-3">
                                 <div class="flex items-center justify-between border-b border-emerald-300/30 pb-3">
                                     <div>
-                                        <span class="block text-[9px] font-bold tracking-widest text-amber-300 uppercase">Kartu Pendaftaran PPDB</span>
+                                        <span class="block text-[9px] font-bold tracking-widest text-amber-300 uppercase">Kartu Pendaftaran PSB</span>
                                         <span class="block text-sm font-extrabold leading-tight">PPTQ ASNAWIYYAH</span>
                                         <span class="block text-[9px] text-emerald-100">Pilangwetan • Kebonagung • Demak</span>
                                     </div>
-                                    <div id="ppdb-card-wave-badge" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#064e3b] text-[10px] font-black uppercase tracking-wider">PPDB ONLINE</div>
+                                    <div id="ppdb-card-wave-badge" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#064e3b] text-[10px] font-black uppercase tracking-wider">PSB ONLINE</div>
                                 </div>
 
                                 <div class="bg-white/10 border border-white/20 rounded-xl p-3 flex items-center justify-between gap-2">
                                     <div>
                                         <span class="block text-[9px] uppercase tracking-wider text-emerald-100">Nomor Pendaftaran</span>
-                                        <span id="ppdb-card-regno" class="text-lg font-black tracking-wider text-amber-300 font-mono">PPDB-2026-0000</span>
+                                        <span id="ppdb-card-regno" class="text-lg font-black tracking-wider text-amber-300 font-mono">PSB-2026-0000</span>
                                     </div>
                                     <button type="button" onclick="copyPPDBRegNo()" class="px-2.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold transition flex items-center gap-1 shrink-0">
                                         <i class="fa-regular fa-copy"></i> Salin
@@ -791,11 +797,11 @@
                                 </div>
                                 <div class="min-w-0">
                                     <h4 class="text-xs md:text-sm font-bold text-slate-700 truncate">Brosur & Rincian
-                                        Biaya PPDB 2026.pdf</h4>
+                                        Biaya PSB 2026.pdf</h4>
                                     <p class="text-[10px] text-slate-400 mt-0.5">Ukuran: 4.2 MB • Diunduh: 1,200x</p>
                                 </div>
                             </div>
-                            <a href="#" onclick="simulateDownload('Brosur PPDB 2026.pdf')"
+                            <a href="#" onclick="simulateDownload('Brosur PSB 2026.pdf')"
                                 class="w-9 h-9 bg-white text-slate-500 hover:text-brand-700 hover:bg-emerald-50 rounded-xl flex items-center justify-center shadow-sm border border-slate-200 transition">
                                 <i class="fa-solid fa-download"></i>
                             </a>
@@ -898,7 +904,7 @@
 
                 <button onclick="switchTab('ppdb')"
                     class="hidden md:inline-flex px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow-sm transition items-center gap-2">
-                    <span>Daftar PPDB</span>
+                    <span>Daftar PSB</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
             </div>
@@ -1689,7 +1695,7 @@
                                     <i class="fa-solid fa-user-graduate"></i>
                                 </div>
                                 <span
-                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">PPDB</span>
+                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">PSB</span>
                             </button>
 
                             <!-- 9. Galeri Media -->
@@ -2216,7 +2222,7 @@
                                     <i class="fa-solid fa-user-graduate"></i>
                                 </div>
                                 <span
-                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">PPDB</span>
+                                    class="text-[11px] mt-1.5 font-semibold text-slate-600 dark:text-slate-300 truncate w-full text-center">PSB</span>
                             </button>
 
                             <!-- 8. Galeri Media -->
@@ -10653,7 +10659,7 @@
     <script src="js/db-adapter.js?v=60"></script>
     <script src="js/data-programs.js"></script>
     <script src="js/programs.js"></script>
-    <script src="js/ppdb.js?v=7"></script>
+    <script src="js/ppdb.js?v=9"></script>
     <script src="js/alumni.js?v=66"></script>
     <script src="js/ibadah.js?v=73"></script>
     <script src="js/manaqib.js?v=1"></script>

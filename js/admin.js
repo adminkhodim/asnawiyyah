@@ -1363,7 +1363,7 @@
                 renderAdminPPDBWaves();
                 populateAdminPPDBWaveFilter();
             } catch (err) {
-                console.warn('Gagal memuat gelombang PPDB admin:', err);
+                console.warn('Gagal memuat gelombang PSB admin:', err);
             }
         }
         window.loadAdminPPDBWaves = loadAdminPPDBWaves;
@@ -1518,8 +1518,8 @@
                 updateAdminPPDBSummaryStats();
                 filterAdminPPDBList();
             } catch (err) {
-                console.error("Gagal memuat data PPDB:", err);
-                showToast("❌ Gagal memuat data PPDB: " + err.message);
+                console.error("Gagal memuat data PSB:", err);
+                showToast("❌ Gagal memuat data PSB: " + err.message);
                 renderAdminPPDBList();
             }
         }
@@ -2514,7 +2514,7 @@
                     feedback.innerText = `❌ Terjadi kesalahan: ${err.message}`;
                     feedback.className = "text-[10px] text-rose-600 dark:text-rose-400 font-semibold";
                 }
-                showToast("❌ Gagal memperbarui status PPDB: " + err.message);
+                showToast("❌ Gagal memperbarui status PSB: " + err.message);
                 const prev = mockPPDBData.find(d => String(d.nisn || '').trim() === currentAdminPPDBDetailNisn);
                 updatePPDBVerifyButtonsState(prev ? prev.status : 'Pending', false);
             }
@@ -2618,7 +2618,7 @@
                 ];
             });
 
-            const filename = `Data_Santri_EMIS_PPDB_${todayStr}`;
+            const filename = `Data_Santri_EMIS_PSB_${todayStr}`;
             if (typeof XLSX !== 'undefined' && XLSX.utils) {
                 const ws = XLSX.utils.aoa_to_sheet([EMIS_HEADERS, ...rows]);
                 const wb = XLSX.utils.book_new();
@@ -6163,7 +6163,7 @@
                     prosedur: {
                         items: prosedurItems,
                         image: prosedurImg,
-                        imageAlt: "Prosedur PPDB"
+                        imageAlt: "Prosedur PSB"
                     },
                     persyaratan,
                     biaya: {
