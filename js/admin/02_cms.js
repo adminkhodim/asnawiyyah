@@ -830,9 +830,32 @@
             });
         }
 
+        let currentAdminPPDBDetailNisn = null;
+
+        function updatePPDBVerifyButtonsState(currentStatus, isLoading = false) {
+            const normalized = String(currentStatus || 'Pending').toLowerCase();
+            const btns = [
+                { id: 'modal-ppdb-btn-diterima', key: 'diterima' },
+                { id: 'modal-ppdb-btn-pending', key: 'pending' },
+                { id: 'modal-ppdb-btn-ditolak', key: 'ditolak' }
+            ];
+            btns.forEach(({ id, key }) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.disabled = isLoading || normalized === key;
+                if (normalized === key) {
+                    el.classList.add('ring-2', 'ring-offset-1', 'ring-slate-400', 'dark:ring-slate-500');
+                } else {
+                    el.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-400', 'dark:ring-slate-500');
+                }
+            });
+        }
+
         function viewAdminPPDBDetail(index) {
             const item = filteredPPDBData[index];
             if (!item) return;
+
+            currentAdminPPDBDetailNisn = String(item.nisn || '').trim();
 
             document.getElementById('modal-ppdb-nama').innerText = item.nama || '-';
             document.getElementById('modal-ppdb-nisn').innerText = item.nisn || '-';
@@ -851,6 +874,13 @@
                 badge.className = `inline-block mt-0.5 px-2.5 py-0.5 rounded-md text-xs font-bold ${statusClass}`;
             }
 
+            updatePPDBVerifyButtonsState(status, false);
+            const feedback = document.getElementById('modal-ppdb-verify-feedback');
+            if (feedback) {
+                feedback.innerText = "";
+                feedback.classList.add('hidden');
+            }
+
             const waLink = document.getElementById('modal-ppdb-wa-link');
             if (waLink) {
                 let cleanPhone = String(item.whatsapp || "").replace(/\D/g, "");
@@ -866,7 +896,77 @@
             document.getElementById('adminPPDBDetailModal').classList.remove('hidden');
         }
 
+        async function updateAdminPPDBStatus(newStatus) {
+            if (!currentAdminPPDBDetailNisn) {
+                showToast("❌ NISN pendaftar tidak ditemukan.");
+                return;
+            }
+            if (!isApiConfigured()) {
+                showToast("❌ API backend belum dikonfigurasi.");
+                return;
+            }
+
+            const feedback = document.getElementById('modal-ppdb-verify-feedback');
+            updatePPDBVerifyButtonsState(newStatus, true);
+            if (feedback) {
+                feedback.innerText = `Menyimpan status "${newStatus}" ke Google Sheets & Supabase...`;
+                feedback.className = "text-[10px] text-slate-500 dark:text-slate-400";
+                feedback.classList.remove('hidden');
+            }
+
+            try {
+                const response = await apiPost("updateStatusPPDB", {
+                    nisn: currentAdminPPDBDetailNisn,
+                    status: newStatus
+                });
+
+                if (response && (response.status === "success" || response.success)) {
+                    const target = mockPPDBData.find(d => String(d.nisn || '').trim() === currentAdminPPDBDetailNisn);
+                    if (target) target.status = newStatus;
+
+                    const badge = document.getElementById('modal-ppdb-status-badge');
+                    if (badge) {
+                        badge.innerText = newStatus;
+                        let statusClass = "bg-amber-100 text-amber-800";
+                        if (newStatus.toLowerCase() === "diterima") statusClass = "bg-emerald-100 text-emerald-800";
+                        if (newStatus.toLowerCase() === "ditolak") statusClass = "bg-rose-100 text-rose-800";
+                        badge.className = `inline-block mt-0.5 px-2.5 py-0.5 rounded-md text-xs font-bold ${statusClass}`;
+                    }
+
+                    updatePPDBVerifyButtonsState(newStatus, false);
+                    updateAdminPPDBSummaryStats();
+                    filterAdminPPDBList();
+
+                    if (feedback) {
+                        feedback.innerText = `✅ Status berhasil diubah menjadi "${newStatus}".`;
+                        feedback.className = "text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold";
+                    }
+                    showToast(`✅ Status pendaftar diubah ke: ${newStatus}`);
+                } else {
+                    const errMsg = (response && response.message) || "Gagal mengubah status pendaftar.";
+                    if (feedback) {
+                        feedback.innerText = `❌ ${errMsg}`;
+                        feedback.className = "text-[10px] text-rose-600 dark:text-rose-400 font-semibold";
+                    }
+                    showToast(`❌ ${errMsg}`);
+                    const prev = mockPPDBData.find(d => String(d.nisn || '').trim() === currentAdminPPDBDetailNisn);
+                    updatePPDBVerifyButtonsState(prev ? prev.status : 'Pending', false);
+                }
+            } catch (err) {
+                console.error("updateAdminPPDBStatus error:", err);
+                if (feedback) {
+                    feedback.innerText = `❌ Terjadi kesalahan: ${err.message}`;
+                    feedback.className = "text-[10px] text-rose-600 dark:text-rose-400 font-semibold";
+                }
+                showToast("❌ Gagal memperbarui status PPDB: " + err.message);
+                const prev = mockPPDBData.find(d => String(d.nisn || '').trim() === currentAdminPPDBDetailNisn);
+                updatePPDBVerifyButtonsState(prev ? prev.status : 'Pending', false);
+            }
+        }
+        window.updateAdminPPDBStatus = updateAdminPPDBStatus;
+
         function closeAdminPPDBDetailModal() {
+            currentAdminPPDBDetailNisn = null;
             document.getElementById('adminPPDBDetailModal').classList.add('hidden');
         }
 

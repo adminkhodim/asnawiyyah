@@ -13734,6 +13734,32 @@
                         <span>Hubungi WA</span>
                     </a>
                 </div>
+
+                <!-- Verifikasi Status Seleksi -->
+                <div
+                    class="p-3 bg-slate-50 dark:bg-[#1c2836] rounded-xl border border-slate-200/80 dark:border-[#253447] space-y-2">
+                    <span
+                        class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block tracking-wider">Verifikasi
+                        Status Seleksi</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="modal-ppdb-btn-diterima" onclick="updateAdminPPDBStatus('Diterima')"
+                            class="px-2.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Terima</span>
+                        </button>
+                        <button type="button" id="modal-ppdb-btn-pending" onclick="updateAdminPPDBStatus('Pending')"
+                            class="px-2.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Pending</span>
+                        </button>
+                        <button type="button" id="modal-ppdb-btn-ditolak" onclick="updateAdminPPDBStatus('Ditolak')"
+                            class="px-2.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            <span>Tolak</span>
+                        </button>
+                    </div>
+                    <p id="modal-ppdb-verify-feedback" class="text-[10px] text-slate-400 hidden"></p>
+                </div>
             </div>
 
             <!-- Modal Footer -->
@@ -14932,7 +14958,7 @@
     <script src="js/perpulangan.js?v=66"></script>
     <script src="js/kedisiplinan.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/admin.js?v=125"></script>
+    <script src="js/admin.js?v=126"></script>
     <script src="js/main.js?v=125"></script>
 
     <!-- Inisialisasi Otomatis Portal Admin Desktop -->
