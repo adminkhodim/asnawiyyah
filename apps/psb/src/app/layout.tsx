@@ -23,6 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(PSB_CONFIG.siteUrl),
     title: `PSB ${PSB_CONFIG.academicYear} — PPTQ Asnawiyyah Pilangwetan`,
     description: `Penerimaan Santri Baru Tahun Ajaran ${PSB_CONFIG.academicYear} PPTQ Asnawiyyah Pilangwetan. Pendaftaran dibuka mulai ${PSB_CONFIG.waveStartLabel} ${PSB_CONFIG.waveEndLabel.toLowerCase()}.`,
+    icons: {
+      icon: "/assets/img/logo-asnawiyyah.jpg",
+      shortcut: "/assets/img/logo-asnawiyyah.jpg",
+      apple: "/assets/img/logo-asnawiyyah.jpg",
+    },
     openGraph: {
       type: "website",
       url: PSB_CONFIG.siteUrl,
