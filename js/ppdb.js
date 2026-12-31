@@ -1,7 +1,45 @@
         // ==================== PPDB & PENDAFTARAN ====================
         const PPDB_PANITIA_WA = '628112787866';
+        const PPDB_PUBLIC_URL = 'https://asnawiyyah.or.id/ppdb/';
         let currentPPDBReceipt = null;
         let currentActivePPDBWave = null;
+
+        async function sharePPDBFormLink() {
+            const waveName = (currentActivePPDBWave && currentActivePPDBWave.nama) || 'TA 2026/2027';
+            const title = `Pendaftaran Santri Baru PPTQ Asnawiyyah (${waveName})`;
+            const text = [
+                `*Pendaftaran Santri Baru (PPDB)*`,
+                `PPTQ Asnawiyyah Pilangwetan — Kebonagung — Demak`,
+                `${waveName}`,
+                ``,
+                `Daftar online & unggah berkas di:`,
+                PPDB_PUBLIC_URL,
+                ``,
+                `Info Panitia (WA): 0811-2787-866`
+            ].join('\n');
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, text, url: PPDB_PUBLIC_URL });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        }
+        window.sharePPDBFormLink = sharePPDBFormLink;
+
+        function copyPPDBFormLink() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(PPDB_PUBLIC_URL)
+                    .then(() => showToast('✅ Link formulir PPDB berhasil disalin!'))
+                    .catch(() => showToast(`Link: ${PPDB_PUBLIC_URL}`));
+            } else {
+                showToast(`Link: ${PPDB_PUBLIC_URL}`);
+            }
+        }
+        window.copyPPDBFormLink = copyPPDBFormLink;
 
         function formatPPDBRegNo(rawId, waveCode = '') {
             const year = new Date().getFullYear() || 2026;

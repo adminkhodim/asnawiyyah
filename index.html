@@ -1166,6 +1166,16 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lengkapi berkas pendaftaran santri
                             secara online lewat
                             formulir interaktif di bawah ini.</p>
+                        <div class="mt-3 flex items-center justify-center gap-2 flex-wrap">
+                            <button type="button" onclick="sharePPDBFormLink()"
+                                class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition inline-flex items-center gap-1.5 shadow-sm active:scale-95">
+                                <i class="fa-solid fa-share-nodes"></i><span>Bagikan Formulir</span>
+                            </button>
+                            <button type="button" onclick="copyPPDBFormLink()"
+                                class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#1c2836] dark:hover:bg-[#253447] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#253447] text-[11px] font-bold transition inline-flex items-center gap-1.5 active:scale-95">
+                                <i class="fa-regular fa-copy"></i><span>Salin Link</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- INFO GELOMBANG & KUOTA (TAHAP 1) -->
@@ -3758,7 +3768,7 @@
     <script src="js/db-adapter.js?v=60" defer></script>
     <script src="js/data-programs.min.js" defer></script>
     <script src="js/programs.js" defer></script>
-    <script src="js/ppdb.js?v=5" defer></script>
+    <script src="js/ppdb.js?v=6" defer></script>
     <script src="js/alumni.js?v=66" defer></script>
     <script src="js/public-cms.js?v=1" defer></script>
     <script src="js/panduan.js?v=2" defer></script>
