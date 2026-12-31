@@ -48,10 +48,10 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
           className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8"
         >
           <div className="mb-8 text-center">
-            <p className="text-[11px] font-extrabold tracking-widest text-emerald-700 uppercase">
+            <p className="text-sm font-bold tracking-wider text-emerald-800 uppercase">
               Kenapa Memilih Kami
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Pendidikan Al-Qur&apos;an yang Terarah &amp; Terpercaya
             </h2>
           </div>
@@ -62,15 +62,15 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
               return (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:border-emerald-200 hover:shadow-sm"
+                  className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-emerald-300 hover:shadow-sm"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
+                    <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-4 text-sm font-extrabold text-slate-900">
+                  <h3 className="mt-4 font-serif text-lg font-bold text-slate-900">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">
                     {item.desc}
                   </p>
                 </div>
@@ -83,19 +83,19 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
         <ProgramSection programs={programs} />
 
         {/* Jadwal & Alur Pendaftaran */}
-        <section id="alur" className="border-y border-slate-200/70 bg-white">
+        <section id="alur" className="border-y border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[11px] font-extrabold tracking-widest text-emerald-700 uppercase">
+                <p className="text-sm font-bold tracking-wider text-emerald-800 uppercase">
                   Jadwal &amp; Tahapan
                 </p>
-                <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                <h2 className="mt-1 font-serif text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                   Alur Pendaftaran Santri Baru
                 </h2>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-800">
-                <CalendarDays className="h-4 w-4 text-amber-600" />
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-900">
+                <CalendarDays className="h-5 w-5 text-amber-700" />
                 <span>
                   {PSB_CONFIG.waveStartLabel} – {PSB_CONFIG.waveEndLabel}
                 </span>
@@ -106,15 +106,15 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
               {ALUR_PENDAFTARAN.map((item) => (
                 <div
                   key={item.step}
-                  className="relative rounded-3xl border border-slate-200/80 bg-slate-50/70 p-5"
+                  className="relative rounded-3xl border border-slate-200 bg-slate-50/80 p-6"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-xs font-extrabold text-white">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-sm font-bold text-white">
                     {item.step}
                   </span>
-                  <h3 className="mt-4 text-sm font-extrabold text-slate-900">
+                  <h3 className="mt-4 font-serif text-lg font-bold text-slate-900">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">
                     {item.desc}
                   </p>
                 </div>
@@ -130,21 +130,21 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
         >
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Ringkasan Biaya */}
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-7">
-              <p className="text-[11px] font-extrabold tracking-widest text-emerald-700 uppercase">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7 lg:col-span-7">
+              <p className="text-sm font-bold tracking-wider text-emerald-800 uppercase">
                 Informasi Administrasi
               </p>
-              <h2 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h2 className="mt-1 font-serif text-2xl font-bold text-slate-900 sm:text-3xl">
                 Ringkasan Biaya Pendidikan
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              <p className="mt-2 text-base leading-relaxed text-slate-700">
                 Rincian nominal resmi per jenjang dan program tercantum lengkap
                 dalam <strong>Brosur PDF PSB {PSB_CONFIG.academicYear}</strong>.
               </p>
 
-              <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200/80">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+                <table className="w-full text-left text-sm sm:text-base">
+                  <thead className="bg-slate-50 text-xs font-bold tracking-wider text-slate-600 uppercase">
                     <tr>
                       <th className="px-4 py-3">Komponen</th>
                       <th className="px-4 py-3 text-right">Keterangan</th>
@@ -153,14 +153,14 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
                   <tbody className="divide-y divide-slate-100">
                     {RINGKASAN_BIAYA.map((row) => (
                       <tr key={row.komponen}>
-                        <td className="px-4 py-3 font-bold text-slate-800">
+                        <td className="px-4 py-3.5 font-bold text-slate-900">
                           {row.komponen}
-                          <span className="mt-0.5 block text-[11px] font-normal text-slate-500">
+                          <span className="mt-0.5 block text-sm font-normal text-slate-600">
                             {row.keterangan}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-right">
-                          <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800">
+                        <td className="px-4 py-3.5 text-right">
+                          <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-900 sm:text-sm">
                             {row.nominal}
                           </span>
                         </td>
@@ -170,12 +170,12 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
                 </table>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={PSB_CONFIG.brosurPdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-800"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-900 sm:text-base"
                 >
                   <Download className="h-4 w-4" />
                   <span>Unduh Brosur &amp; Rincian Biaya</span>
@@ -184,37 +184,37 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
                   href={waBrosurUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:bg-emerald-50 hover:text-emerald-900 sm:text-base"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-600" />
+                  <MessageCircle className="h-4 w-4 text-emerald-700" />
                   <span>Minta Brosur via WA</span>
                 </a>
               </div>
             </div>
 
             {/* Ringkasan Syarat */}
-            <div className="rounded-3xl border border-emerald-900/10 bg-gradient-to-br from-emerald-900 to-emerald-800 p-6 text-white shadow-sm lg:col-span-5">
-              <p className="text-[11px] font-extrabold tracking-widest text-amber-300 uppercase">
+            <div className="rounded-3xl border border-emerald-900/10 bg-gradient-to-br from-emerald-900 to-emerald-800 p-6 text-white shadow-sm sm:p-7 lg:col-span-5">
+              <p className="text-sm font-bold tracking-wider text-amber-300 uppercase">
                 Kelengkapan Berkas
               </p>
-              <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">
+              <h2 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
                 Persyaratan Umum
               </h2>
-              <p className="mt-1 text-xs text-emerald-100/80">
+              <p className="mt-2 text-base text-emerald-50/90">
                 Siapkan dokumen berikut sebelum verifikasi berkas bersama
                 panitia:
               </p>
 
-              <ul className="mt-5 space-y-3 text-xs leading-relaxed text-emerald-50">
+              <ul className="mt-5 space-y-3.5 text-base leading-relaxed text-emerald-50">
                 {SYARAT_RINGKAS.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                    <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-amber-300" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 text-[11px] leading-relaxed text-emerald-50/90">
+              <div className="mt-6 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-relaxed text-emerald-50">
                 <strong className="text-amber-300">Catatan:</strong> Berkas
                 khusus tambahan untuk masing-masing program (Anak / Dewasa / SD
                 Islam Unggulan) dapat dilihat pada Brosur PDF resmi.
@@ -228,41 +228,41 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
           id="pendaftaran"
           className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8 no-print"
         >
-          <div className="rounded-3xl bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#059669] px-6 py-10 text-center text-white shadow-lg sm:px-10">
-            <p className="text-[11px] font-extrabold tracking-widest text-amber-300 uppercase">
+          <div className="rounded-3xl bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#059669] px-6 py-12 text-center text-white shadow-lg sm:px-10">
+            <p className="text-sm font-bold tracking-wider text-amber-300 uppercase">
               Pendaftaran Online • TA {PSB_CONFIG.academicYear}
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
               Siap Bergabung Menjadi Santri PPTQ Asnawiyyah?
             </h2>
-            <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-emerald-50/90 sm:text-sm">
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-emerald-50/95 sm:text-lg">
               Pendaftaran dibuka mulai{" "}
               <strong>{PSB_CONFIG.waveStartLabel}</strong> sampai kuota penuh.
               Formulir pendaftaran dan cek status seleksi tersedia langsung di
               portal resmi PPDB PPTQ Asnawiyyah.
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={PSB_CONFIG.ppdbUrl}
-                className="inline-flex items-center gap-2 rounded-2xl bg-amber-500 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-md transition hover:bg-amber-400"
+                className="inline-flex items-center gap-2 rounded-2xl bg-amber-500 px-6 py-3.5 text-base font-bold text-slate-950 shadow-md transition hover:bg-amber-400"
               >
                 <span>Daftar di Portal PPDB</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-5 w-5" />
               </a>
               <a
                 href={PSB_CONFIG.ppdbUrl}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/35 bg-white/10 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/20"
               >
-                <Search className="h-4 w-4" />
+                <Search className="h-5 w-5" />
                 <span>Cek Status Pendaftaran</span>
               </a>
               <a
                 href={waBrosurUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/35 bg-white/10 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/20"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-5 w-5" />
                 <span>WA {PSB_CONFIG.whatsappDisplay}</span>
               </a>
             </div>

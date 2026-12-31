@@ -78,8 +78,8 @@ export function ShareButton({
 
   const buttonClasses =
     variant === "glass"
-      ? "inline-flex items-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-xs font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
-      : "inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-xs font-bold text-emerald-50 transition hover:bg-white/15 hover:text-white";
+      ? "inline-flex items-center gap-1.5 rounded-2xl border border-white/30 bg-white/10 px-4 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+      : "inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/5 px-3 py-2 text-sm font-semibold text-emerald-50 transition hover:bg-white/15 hover:text-white";
 
   return (
     <div ref={containerRef} className="relative inline-block">

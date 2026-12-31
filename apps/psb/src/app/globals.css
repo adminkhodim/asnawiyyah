@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
   --font-arabic: var(--font-arabic);
 }
 
@@ -20,6 +21,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif), Georgia, serif;
 }
 
 @media print {

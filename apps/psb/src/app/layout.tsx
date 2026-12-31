@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
+import { Source_Sans_3, Lora, Amiri } from "next/font/google";
 import { PSB_CONFIG } from "@/lib/psb-config";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const sourceSans = Source_Sans_3({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+});
+
+const lora = Lora({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 const amiri = Amiri({
@@ -60,9 +66,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${plusJakarta.variable} ${amiri.variable} h-full antialiased`}
+      className={`${sourceSans.variable} ${lora.variable} ${amiri.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-slate-50 font-sans text-slate-900">
+      <body className="flex min-h-full flex-col bg-slate-50 font-sans text-base text-slate-900">
         {children}
       </body>
     </html>
