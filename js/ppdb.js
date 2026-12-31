@@ -1,4 +1,74 @@
         // ==================== PPDB & PENDAFTARAN ====================
+        const PPDB_PANITIA_WA = '628112787866';
+        let currentPPDBReceipt = null;
+
+        function formatPPDBRegNo(rawId) {
+            const year = new Date().getFullYear() || 2026;
+            const digits = String(rawId || '').replace(/\D/g, '');
+            const tail = digits.length >= 4 ? digits.slice(-4) : String(Math.floor(1000 + Math.random() * 9000));
+            return `PPDB-${year}-${tail}`;
+        }
+
+        function setPPDBStep(step) {
+            const s1 = document.getElementById('ppdb-step-1');
+            const s2 = document.getElementById('ppdb-step-2');
+            const s3 = document.getElementById('ppdb-step-3');
+            if (s1) s1.classList.toggle('hidden', step !== 1);
+            if (s2) s2.classList.toggle('hidden', step !== 2);
+            if (s3) s3.classList.toggle('hidden', step !== 3);
+
+            [1, 2, 3].forEach(i => {
+                const box = document.getElementById(`ppdb-stepper-${i}`);
+                const title = document.getElementById(`ppdb-stepper-${i}-title`);
+                const sub = document.getElementById(`ppdb-stepper-${i}-sub`);
+                if (!box || !title || !sub) return;
+
+                if (i < step) {
+                    box.className = 'p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 transition';
+                    title.className = 'block text-xs font-bold text-emerald-700';
+                    title.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Langkah ${i}`;
+                    sub.className = 'text-[10px] text-emerald-600';
+                } else if (i === step) {
+                    box.className = 'p-2.5 rounded-xl bg-brand-50 border border-brand-200 transition shadow-sm';
+                    title.className = 'block text-xs font-bold text-brand-800';
+                    title.innerText = `Langkah ${i}`;
+                    sub.className = 'text-[10px] text-brand-600 font-semibold';
+                } else {
+                    box.className = 'p-2.5 rounded-xl bg-slate-50 border border-transparent transition';
+                    title.className = 'block text-xs font-bold text-slate-400';
+                    title.innerText = `Langkah ${i}`;
+                    sub.className = 'text-[10px] text-slate-400';
+                }
+            });
+
+            const container = document.getElementById('ppdb-container-daftar');
+            if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        window.setPPDBStep = setPPDBStep;
+
+        function goToPPDBStep2() {
+            const nama = (document.getElementById('ppdb-nama')?.value || '').trim();
+            const nisn = (document.getElementById('ppdb-nisn')?.value || '').trim();
+            const wali = (document.getElementById('ppdb-wali')?.value || '').trim();
+            const wa = (document.getElementById('ppdb-whatsapp')?.value || '').trim();
+            const program = (document.getElementById('ppdb-program')?.value || '').trim();
+
+            if (!nama || !nisn || !wali || !wa || !program) {
+                showToast('⚠️ Mohon lengkapi semua data diri pada Langkah 1 terlebih dahulu.');
+                return;
+            }
+            if (nisn.length < 5) {
+                showToast('⚠️ Mohon masukkan nomor NISN yang valid.');
+                return;
+            }
+
+            const summary = document.getElementById('ppdb-step2-summary');
+            if (summary) summary.innerText = `${nama} • ${nisn} • ${program}`;
+
+            setPPDBStep(2);
+        }
+        window.goToPPDBStep2 = goToPPDBStep2;
+
         function togglePPDBSubPage(type) {
             const btnDaftar = document.getElementById('ppdb-sub-daftar');
             const btnCek = document.getElementById('ppdb-sub-cek');
@@ -21,6 +91,7 @@
         function openRegisterModal() {
             switchTab('ppdb');
             togglePPDBSubPage('daftar');
+            setPPDBStep(1);
             showToast("Silakan isi formulir registrasi yang tersedia.");
         }
 
@@ -125,14 +196,217 @@
             });
         }
 
+        function renderPPDBReceiptCard(receipt) {
+            currentPPDBReceipt = receipt;
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = val || '-';
+            };
+            setText('ppdb-card-regno', receipt.regNo);
+            setText('ppdb-card-nama', receipt.nama);
+            setText('ppdb-card-nisn', receipt.nisn);
+            setText('ppdb-card-wali', receipt.wali);
+            setText('ppdb-card-program', receipt.program);
+            setText('ppdb-card-tanggal', receipt.tanggal);
+
+            const docsEl = document.getElementById('ppdb-card-docs');
+            if (docsEl) {
+                const d = receipt.hasDokumen || {};
+                const pill = (label, ok) => ok
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-50 font-semibold"><i class="fa-solid fa-check mr-1"></i>${label}</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-white/10 text-emerald-200/70">${label} (-)</span>`;
+                docsEl.innerHTML = [
+                    pill('KK', d.kk),
+                    pill('Akta', d.akta),
+                    pill('Pas Foto', d.foto),
+                    pill('Ijazah/SKL', d.ijazah)
+                ].join('');
+            }
+
+            const waConfirm = document.getElementById('ppdb-card-wa-confirm');
+            if (waConfirm) {
+                const msg = [
+                    "Assalamu'alaikum Panitia PPDB PPTQ Asnawiyyah,",
+                    "Saya telah menyelesaikan pendaftaran online dengan rincian:",
+                    `• No. Pendaftaran: ${receipt.regNo}`,
+                    `• Nama Santri: ${receipt.nama}`,
+                    `• NISN: ${receipt.nisn}`,
+                    `• Wali: ${receipt.wali}`,
+                    `• Program: ${receipt.program}`,
+                    "Mohon informasi selanjutnya untuk verifikasi berkas & jadwal seleksi. Terima kasih."
+                ].join('\n');
+                waConfirm.href = `https://wa.me/${PPDB_PANITIA_WA}?text=${encodeURIComponent(msg)}`;
+            }
+
+            setPPDBStep(3);
+        }
+
+        function copyPPDBRegNo() {
+            const regNo = currentPPDBReceipt?.regNo || document.getElementById('ppdb-card-regno')?.innerText || '';
+            if (!regNo) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(regNo).then(() => showToast(`✅ Nomor ${regNo} disalin!`)).catch(() => showToast(`Nomor: ${regNo}`));
+            } else {
+                showToast(`Nomor: ${regNo}`);
+            }
+        }
+        window.copyPPDBRegNo = copyPPDBRegNo;
+
+        function generatePPDBCardCanvas(receipt) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1000;
+            canvas.height = 640;
+            const ctx = canvas.getContext('2d');
+
+            // Background emerald gradient
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#064e3b');
+            grad.addColorStop(0.55, '#047857');
+            grad.addColorStop(1, '#065f46');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Outer gold border
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+            // Header
+            ctx.fillStyle = '#fcd34d';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('KARTU BUKTI PENDAFTARAN PPDB', 64, 88);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 38px sans-serif';
+            ctx.fillText('PPTQ ASNAWIYYAH', 64, 134);
+
+            ctx.fillStyle = '#d1fae5';
+            ctx.font = '20px sans-serif';
+            ctx.fillText('Pilangwetan • Kebonagung • Demak', 64, 166);
+
+            // Badge TA
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(740, 68, 196, 52);
+            ctx.fillStyle = '#064e3b';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('TA 2026/2027', 762, 102);
+
+            // Divider
+            ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(64, 196);
+            ctx.lineTo(936, 196);
+            ctx.stroke();
+
+            // Registration number box
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.fillRect(64, 224, 872, 100);
+            ctx.fillStyle = '#d1fae5';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('NOMOR PENDAFTARAN', 92, 260);
+            ctx.fillStyle = '#fcd34d';
+            ctx.font = 'bold 46px monospace';
+            ctx.fillText(receipt.regNo, 92, 306);
+
+            // Details grid
+            const drawField = (label, value, x, y) => {
+                ctx.fillStyle = '#a7f3d0';
+                ctx.font = 'bold 16px sans-serif';
+                ctx.fillText(label.toUpperCase(), x, y);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 24px sans-serif';
+                ctx.fillText(String(value || '-').slice(0, 28), x, y + 32);
+            };
+            drawField('Nama Calon Santri', receipt.nama, 64, 376);
+            drawField('NISN', receipt.nisn, 540, 376);
+            drawField('Wali Santri', receipt.wali, 64, 456);
+            drawField('Program Pilihan', receipt.program, 540, 456);
+            drawField('Tanggal Daftar', receipt.tanggal, 64, 536);
+            drawField('Status Seleksi', 'Pending (Menunggu Verifikasi)', 540, 536);
+
+            // Footer
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.font = '16px sans-serif';
+            ctx.fillText('Cek status mandiri: https://asnawiyyah.or.id/ppdb/   •   Panitia: 0811-2787-866', 64, 598);
+
+            return canvas;
+        }
+
+        function downloadPPDBCard() {
+            if (!currentPPDBReceipt) {
+                showToast('Belum ada kartu pendaftaran untuk disimpan.');
+                return;
+            }
+            const canvas = generatePPDBCardCanvas(currentPPDBReceipt);
+            const link = document.createElement('a');
+            link.download = `${currentPPDBReceipt.regNo}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast(`✅ Kartu ${currentPPDBReceipt.regNo}.png disimpan!`);
+        }
+        window.downloadPPDBCard = downloadPPDBCard;
+
+        async function sharePPDBCardToWA() {
+            if (!currentPPDBReceipt) {
+                showToast('Belum ada kartu pendaftaran untuk dibagikan.');
+                return;
+            }
+            const text = [
+                `*Bukti Pendaftaran PPDB PPTQ Asnawiyyah*`,
+                `No. Pendaftaran: *${currentPPDBReceipt.regNo}*`,
+                `Nama: ${currentPPDBReceipt.nama}`,
+                `NISN: ${currentPPDBReceipt.nisn}`,
+                `Program: ${currentPPDBReceipt.program}`,
+                `Status: Pending`,
+                `Cek status: https://asnawiyyah.or.id/ppdb/`
+            ].join('\n');
+
+            try {
+                const canvas = generatePPDBCardCanvas(currentPPDBReceipt);
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                if (blob && navigator.canShare) {
+                    const file = new File([blob], `${currentPPDBReceipt.regNo}.png`, { type: 'image/png' });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({ title: 'Kartu Pendaftaran PPDB', text, files: [file] });
+                        return;
+                    }
+                }
+            } catch (e) {
+                if (e && e.name === 'AbortError') return;
+                console.warn('Share file fallback ke WhatsApp:', e);
+            }
+
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        }
+        window.sharePPDBCardToWA = sharePPDBCardToWA;
+
+        function goToPPDBCheckStatus() {
+            const nisn = currentPPDBReceipt?.nisn || '';
+            togglePPDBSubPage('cek');
+            const input = document.getElementById('search-nisn-input');
+            if (input && nisn) {
+                input.value = nisn;
+                handleStatusCheck();
+            }
+        }
+        window.goToPPDBCheckStatus = goToPPDBCheckStatus;
+
+        function resetPPDBWizardToHome() {
+            currentPPDBReceipt = null;
+            setPPDBStep(1);
+            switchTab('beranda');
+        }
+        window.resetPPDBWizardToHome = resetPPDBWizardToHome;
+
         async function handlePPDBSubmit(event) {
             event.preventDefault();
 
-            const nama = document.getElementById('ppdb-nama').value;
-            const nisn = document.getElementById('ppdb-nisn').value;
-            const wali = document.getElementById('ppdb-wali').value;
-            const whatsapp = document.getElementById('ppdb-whatsapp').value;
-            const program = document.getElementById('ppdb-program').value;
+            const nama = document.getElementById('ppdb-nama').value.trim();
+            const nisn = document.getElementById('ppdb-nisn').value.trim();
+            const wali = document.getElementById('ppdb-wali').value.trim();
+            const whatsapp = document.getElementById('ppdb-whatsapp').value.trim();
+            const program = document.getElementById('ppdb-program').value.trim();
 
             const fileKK = document.getElementById('ppdb-dok-kk')?.files?.[0] || null;
             const fileAkta = document.getElementById('ppdb-dok-akta')?.files?.[0] || null;
@@ -182,10 +456,31 @@
                 });
 
                 if (response && response.status === "success") {
-                    showToast("Alhamdulillah! Pendaftaran & berkas Anda berhasil disimpan.");
+                    const regNo = formatPPDBRegNo(response.id);
+                    const tanggal = new Date().toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                    const receipt = {
+                        rawId: response.id || '',
+                        regNo,
+                        nama,
+                        nisn,
+                        wali,
+                        program,
+                        tanggal,
+                        hasDokumen: response.hasDokumen || {
+                            kk: Boolean(fileKK),
+                            akta: Boolean(fileAkta),
+                            foto: Boolean(fileFoto),
+                            ijazah: Boolean(fileIjazah)
+                        }
+                    };
+                    showToast(`Alhamdulillah! Terdaftar dengan No. ${regNo}`);
                     document.getElementById('ppdbForm').reset();
                     resetPPDBFileLabels();
-                    setTimeout(() => { switchTab('beranda'); }, 2500);
+                    renderPPDBReceiptCard(receipt);
                 } else if (response && response.status === "duplicate") {
                     showToast("⚠️ " + response.message);
                 } else {
@@ -197,7 +492,7 @@
             } finally {
                 btn.disabled = false;
                 btnIcon.className = "fa-solid fa-circle-check";
-                btnText.innerText = "Kirim Formulir & Berkas Pendaftaran";
+                btnText.innerText = "Kirim Formulir & Berkas";
             }
         }
 
