@@ -5,18 +5,18 @@
         let currentActivePPDBWave = null;
 
         async function sharePPDBFormLink() {
-            const waveName = (currentActivePPDBWave && currentActivePPDBWave.nama) || 'TA 2026/2027';
-            const title = `Pendaftaran Santri Baru PPTQ Asnawiyyah (${waveName})`;
+            const waveName = (currentActivePPDBWave && currentActivePPDBWave.nama) || '';
+            const title = waveName ? `Pendaftaran Santri Baru PPTQ Asnawiyyah — ${waveName}` : 'Pendaftaran Santri Baru PPTQ Asnawiyyah';
             const text = [
                 `*Pendaftaran Santri Baru (PPDB)*`,
                 `PPTQ Asnawiyyah Pilangwetan — Kebonagung — Demak`,
-                `${waveName}`,
+                waveName ? waveName : null,
                 ``,
                 `Daftar online & unggah berkas di:`,
                 PPDB_PUBLIC_URL,
                 ``,
                 `Info Panitia (WA): 0811-2787-866`
-            ].join('\n');
+            ].filter(v => v !== null).join('\n');
 
             if (navigator.share) {
                 try {
@@ -381,6 +381,7 @@
                 if (el) el.innerText = val || '-';
             };
             setText('ppdb-card-regno', receipt.regNo);
+            setText('ppdb-card-wave-badge', receipt.waveCode || receipt.waveName || 'PPDB ONLINE');
             setText('ppdb-card-nama', receipt.nama);
             setText('ppdb-card-nisn', receipt.nisn);
             setText('ppdb-card-wali', receipt.wali);
@@ -462,12 +463,13 @@
             ctx.font = '20px sans-serif';
             ctx.fillText('Pilangwetan • Kebonagung • Demak', 64, 166);
 
-            // Badge TA
+            // Badge Wave / TA
+            const badgeText = String(receipt.waveCode || 'PPDB').toUpperCase();
             ctx.fillStyle = '#fbbf24';
             ctx.fillRect(740, 68, 196, 52);
             ctx.fillStyle = '#064e3b';
             ctx.font = 'bold 22px sans-serif';
-            ctx.fillText('TA 2026/2027', 762, 102);
+            ctx.fillText(badgeText, 762, 102);
 
             // Divider
             ctx.strokeStyle = 'rgba(255,255,255,0.28)';
@@ -650,6 +652,8 @@
                     const receipt = {
                         rawId: response.id || '',
                         regNo,
+                        waveCode: response.waveCode || (currentActivePPDBWave && currentActivePPDBWave.kode) || '',
+                        waveName: response.waveName || (currentActivePPDBWave && currentActivePPDBWave.nama) || '',
                         nama,
                         nisn: nisn || nik,
                         wali,
