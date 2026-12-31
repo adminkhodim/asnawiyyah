@@ -3488,6 +3488,10 @@
                                             class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#253447] text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 dark:bg-[#1c2836] dark:text-slate-100 focus:bg-white dark:focus:bg-[#15202d] transition">
                                     </div>
                                     <div class="flex items-center space-x-2">
+                                        <button type="button" onclick="exportAdminPPDBToEMIS()"
+                                            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm shrink-0">
+                                            <i class="fa-solid fa-file-excel"></i><span>Export EMIS</span>
+                                        </button>
                                         <select id="admin-ppdb-filter-wave" onchange="filterAdminPPDBList()"
                                             class="px-3 py-2 rounded-xl border border-slate-200 dark:border-[#253447] text-xs font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 dark:bg-[#1c2836] dark:text-slate-100 focus:bg-white dark:focus:bg-[#15202d] transition">
                                             <option value="ALL">Semua Gelombang</option>
@@ -13808,6 +13812,9 @@
                     </a>
                 </div>
 
+                <!-- Ringkasan Data EMIS -->
+                <div id="modal-ppdb-emis-summary" class="hidden p-3 bg-slate-50 dark:bg-[#1c2836] rounded-xl border border-slate-200/80 dark:border-[#253447] text-[11px] space-y-1.5"></div>
+
                 <!-- Berkas Pendaftaran (Langkah 2) -->
                 <div
                     class="p-3 bg-slate-50 dark:bg-[#1c2836] rounded-xl border border-slate-200/80 dark:border-[#253447] space-y-2">
@@ -15056,7 +15063,7 @@
     <script src="js/perpulangan.js?v=66"></script>
     <script src="js/kedisiplinan.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/admin.js?v=128"></script>
+    <script src="js/admin.js?v=129"></script>
     <script src="js/main.js?v=125"></script>
 
     <!-- Inisialisasi Otomatis Portal Admin Desktop -->

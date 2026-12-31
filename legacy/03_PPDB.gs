@@ -61,11 +61,11 @@ function savePPDBFileToDrive_(fileObj, label, nisn) {
 }
 
 /**
- * Pastikan header kolom H-N (Dok_KK..Jalur) tersedia di sheet Pendaftar.
+ * Pastikan header kolom H-O (Dok_KK..EMIS_JSON) tersedia di sheet Pendaftar.
  */
 function ensurePPDBDocHeaders_(sheet) {
   try {
-    var headers = ["Dok_KK", "Dok_Akta", "Dok_Foto", "Dok_Ijazah", "Wave_Code", "Wave_Name", "Jalur"];
+    var headers = ["Dok_KK", "Dok_Akta", "Dok_Foto", "Dok_Ijazah", "Wave_Code", "Wave_Name", "Jalur", "EMIS_JSON"];
     var existing = sheet.getRange(1, 8, 1, headers.length).getValues()[0];
     for (var i = 0; i < headers.length; i++) {
       if (!existing[i]) {
@@ -351,11 +351,18 @@ function checkStatusPendaftar(nisn) {
 
   let foundStudent = null;
 
+  var key = String(nisn || "").trim();
   for (let i = 1; i < data.length; i++) {
-    if (String(data[i][2]).trim() === String(nisn).trim()) {
+    var rowNisn = String(data[i][2] || "").trim();
+    var rowEmis = {};
+    if (data[i][14]) {
+      try { rowEmis = JSON.parse(String(data[i][14])); } catch (e) { rowEmis = {}; }
+    }
+    var rowNik = String(rowEmis.nik || "").trim();
+    if (key && (rowNisn === key || (rowNik && rowNik === key))) {
       foundStudent = {
         nama: data[i][1],
-        nisn: data[i][2],
+        nisn: data[i][2] || rowNik,
         wali: data[i][3],
         program: data[i][5],
         status: data[i][6] || "Pending",
@@ -406,22 +413,39 @@ function submitPendaftaran(payload) {
       };
     }
 
-    const nama = payload.nama;
-    const nisn = payload.nisn;
-    const wali = payload.wali;
-    const whatsapp = payload.whatsapp;
-    const program = payload.program;
+    const nama = String(payload.nama || "").trim();
+    const nisn = String(payload.nisn || "").trim();
+    const emisData = (payload.emis && typeof payload.emis === "object") ? payload.emis : {};
+    const nik = String(payload.nik || emisData.nik || "").trim();
+    const wali = String(payload.wali || emisData.nama_ayah || emisData.nama_wali || emisData.nama_ibu || "").trim();
+    const whatsapp = String(payload.whatsapp || emisData.no_hp_ortu || "").trim();
+    const program = String(payload.program || "").trim();
     const jalur = String(payload.jalur || (activeWave.tracks && activeWave.tracks[0]) || "Reguler").trim();
     const status = "Pending";
     const timestamp = new Date();
 
-    if (!nama || !nisn || !whatsapp || !program) {
-      return { status: "error", message: "Data pendaftaran tidak lengkap" };
+    if (!nama || !whatsapp || !program) {
+      return { status: "error", message: "Data pendaftaran wajib (nama, WhatsApp, program) belum lengkap." };
+    }
+    if (!nik && !nisn) {
+      return { status: "error", message: "NIK atau NISN wajib diisi." };
     }
 
     const rawData = pendaftarSheet.getDataRange().getValues();
     for (let i = 1; i < rawData.length; i++) {
-      if (String(rawData[i][2]).trim() === String(nisn).trim()) {
+      var existNisn = String(rawData[i][2] || "").trim();
+      var existEmis = {};
+      if (rawData[i][14]) {
+        try { existEmis = JSON.parse(String(rawData[i][14])); } catch (e) { existEmis = {}; }
+      }
+      var existNik = String(existEmis.nik || "").trim();
+      if (nik && existNik && existNik === nik) {
+        return {
+          status: "duplicate",
+          message: "NIK tersebut sudah terdaftar di sistem!"
+        };
+      }
+      if (nisn && existNisn && existNisn === nisn) {
         return {
           status: "duplicate",
           message: "NISN tersebut sudah terdaftar di sistem!"
@@ -429,12 +453,21 @@ function submitPendaftaran(payload) {
       }
     }
 
+    // Lengkapi default EMIS
+    emisData.nik = nik;
+    emisData.nisn = nisn;
+    emisData.nama_lengkap = nama;
+    emisData.agama = emisData.agama || "Islam";
+    emisData.kewarganegaraan = emisData.kewarganegaraan || "WNI";
+    emisData.no_hp_ortu = whatsapp;
+    const emisJsonStr = JSON.stringify(emisData);
+
     // Upload berkas ke Google Drive privat jika dikirim
     const files = payload.files || {};
-    const dokKK = files.kk ? savePPDBFileToDrive_(files.kk, "KK", nisn) : "";
-    const dokAkta = files.akta ? savePPDBFileToDrive_(files.akta, "AKTA", nisn) : "";
-    const dokFoto = files.foto ? savePPDBFileToDrive_(files.foto, "FOTO", nisn) : "";
-    const dokIjazah = files.ijazah ? savePPDBFileToDrive_(files.ijazah, "IJAZAH", nisn) : "";
+    const dokKK = files.kk ? savePPDBFileToDrive_(files.kk, "KK", nik || nisn) : "";
+    const dokAkta = files.akta ? savePPDBFileToDrive_(files.akta, "AKTA", nik || nisn) : "";
+    const dokFoto = files.foto ? savePPDBFileToDrive_(files.foto, "FOTO", nik || nisn) : "";
+    const dokIjazah = files.ijazah ? savePPDBFileToDrive_(files.ijazah, "IJAZAH", nik || nisn) : "";
 
     const newId = "PPDB_" + timestamp.getTime();
     const nowIso = timestamp.toISOString();
@@ -454,7 +487,8 @@ function submitPendaftaran(payload) {
       dokIjazah,
       activeWave.kode,
       activeWave.nama,
-      jalur
+      jalur,
+      emisJsonStr
     ]);
 
     // Replikasi Server-Side Pendaftaran PPDB ke Supabase (via service_role)
@@ -463,12 +497,12 @@ function submitPendaftaran(payload) {
         replicateToSupabase("/rest/v1/pendaftar_ppdb?on_conflict=id", "POST", {
           id: newId,
           tanggal_daftar: formattedDate,
-          nama: String(nama).trim(),
-          nisn: String(nisn).trim(),
-          wali: String(wali || "").trim(),
-          whatsapp: String(whatsapp).trim(),
-          no_wa: String(whatsapp).trim(),
-          program: String(program).trim(),
+          nama: nama,
+          nisn: nisn || nik,
+          wali: wali,
+          whatsapp: whatsapp,
+          no_wa: whatsapp,
+          program: program,
           status: status,
           dok_kk: dokKK,
           dok_akta: dokAkta,
@@ -477,6 +511,7 @@ function submitPendaftaran(payload) {
           wave_code: activeWave.kode,
           wave_name: activeWave.nama,
           jalur: jalur,
+          emis_data: emisData,
           created_at: nowIso,
           timestamp: nowIso
         });
@@ -590,6 +625,10 @@ function getPendaftarData() {
     for (let i = 1; i < data.length; i++) {
       if (!data[i][1]) continue;
 
+      var emisObj = {};
+      if (data[i][14]) {
+        try { emisObj = JSON.parse(String(data[i][14])); } catch (e) { emisObj = {}; }
+      }
       listPendaftar.push({
         tanggalDaftar: formatDate(data[i][0]),
         nama: String(data[i][1] || ""),
@@ -604,7 +643,8 @@ function getPendaftarData() {
         dok_ijazah: String(data[i][10] || ""),
         wave_code: String(data[i][11] || ""),
         wave_name: String(data[i][12] || ""),
-        jalur: String(data[i][13] || "Reguler")
+        jalur: String(data[i][13] || "Reguler"),
+        emis: emisObj
       });
     }
 

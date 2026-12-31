@@ -1213,67 +1213,82 @@
                     </div>
 
                     <form id="ppdbForm" onsubmit="handlePPDBSubmit(event)" class="space-y-4">
-                        <!-- PANEL LANGKAH 1: DATA DIRI -->
-                        <div id="ppdb-step-1" class="space-y-4">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nama Lengkap
-                                        Calon Santri <span class="text-rose-500">*</span></label>
-                                    <input type="text" id="ppdb-nama" required
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
-                                        placeholder="Masukkan nama sesuai ijazah">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nomor Induk Siswa
-                                        Nasional (NISN) <span class="text-rose-500">*</span></label>
-                                    <input type="number" id="ppdb-nisn" required
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
-                                        placeholder="Masukkan 10 digit NISN">
+                        <!-- PANEL LANGKAH 1: DATA DIRI (ACUAN EMIS KEMENAG) -->
+                        <div id="ppdb-step-1" class="space-y-5">
+                            <!-- A. IDENTITAS SANTRI -->
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-extrabold text-brand-800 uppercase tracking-wider border-b border-slate-100 pb-1.5">A. Identitas Calon Santri</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="md:col-span-2"><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Nama Lengkap (sesuai dokumen) <span class="text-rose-500">*</span></label><input type="text" id="ppdb-nama" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Masukkan nama lengkap sesuai Akta / KK"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">NIK Santri (16 digit) <span class="text-rose-500">*</span></label><input type="text" inputmode="numeric" maxlength="16" id="ppdb-nik" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="16 digit NIK"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Nomor KK (16 digit) <span class="text-rose-500">*</span></label><input type="text" inputmode="numeric" maxlength="16" id="ppdb-no-kk" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="16 digit Nomor KK"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Jenis Kelamin <span class="text-rose-500">*</span></label><select id="ppdb-jk" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white"><option value="" disabled selected>Pilih</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Tempat Lahir <span class="text-rose-500">*</span></label><input type="text" id="ppdb-tempat-lahir" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Kota/Kab. lahir"></div>
+                                    <div class="md:col-span-2"><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Tanggal Lahir <span class="text-rose-500">*</span></label><input type="date" id="ppdb-tanggal-lahir" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white"></div>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nama Ayah / Ibu
-                                        Kandung <span class="text-rose-500">*</span></label>
-                                    <input type="text" id="ppdb-wali" required
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
-                                        placeholder="Nama wali pendaftar">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Nomor WhatsApp
-                                        Aktif <span class="text-rose-500">*</span></label>
-                                    <input type="tel" id="ppdb-whatsapp" required
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition"
-                                        placeholder="Contoh: 08123456789">
+                            <!-- B. ALAMAT DOMISILI -->
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-extrabold text-brand-800 uppercase tracking-wider border-b border-slate-100 pb-1.5">B. Alamat Domisili</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="md:col-span-2"><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Alamat Jalan / Dusun <span class="text-rose-500">*</span></label><input type="text" id="ppdb-alamat" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Nama jalan / dukuh / dusun"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Desa / Kelurahan <span class="text-rose-500">*</span></label><input type="text" id="ppdb-desa" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Desa / Kelurahan"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Kecamatan <span class="text-rose-500">*</span></label><input type="text" id="ppdb-kecamatan" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Kecamatan"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Kabupaten / Kota <span class="text-rose-500">*</span></label><input type="text" id="ppdb-kabupaten" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Kabupaten / Kota"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Provinsi <span class="text-rose-500">*</span></label><input type="text" id="ppdb-provinsi" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Provinsi"></div>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Program Pendidikan
-                                        Pilihan <span class="text-rose-500">*</span></label>
-                                    <select id="ppdb-program" required
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white">
-                                        <option value="" disabled selected>Pilih salah satu jenjang pendidikan</option>
-                                        <option value="SD Islam Unggulan">SD Islam Unggulan (Usia 6 - 12 Tahun)</option>
-                                        <option value="Pesantren Tahfidz Anak">Pesantren Tahfidz Anak (Usia 6 - 12 Tahun)</option>
-                                        <option value="Pesantren Dewasa Putra">Pesantren Dewasa Putra (Lulusan SMA/Umum)</option>
-                                        <option value="Pesantren Dewasa Putri">Pesantren Dewasa Putri (Lulusan SMA/Umum)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase">Jalur Pendaftaran <span class="text-rose-500">*</span></label>
-                                    <select id="ppdb-jalur" required
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white">
-                                        <option value="Reguler">Reguler</option>
-                                        <option value="Tahfidz">Tahfidz</option>
-                                        <option value="Prestasi">Prestasi</option>
-                                    </select>
+                            <!-- C. ORANG TUA & KONTAK -->
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-extrabold text-brand-800 uppercase tracking-wider border-b border-slate-100 pb-1.5">C. Orang Tua / Wali &amp; Pendidikan</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Nama Ayah Kandung <span class="text-rose-500">*</span></label><input type="text" id="ppdb-nama-ayah" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Nama ayah sesuai KK"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Nama Ibu Kandung <span class="text-rose-500">*</span></label><input type="text" id="ppdb-nama-ibu" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Nama ibu sesuai KK"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">No. HP / WhatsApp Aktif <span class="text-rose-500">*</span></label><input type="tel" id="ppdb-whatsapp" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Contoh: 08123456789"></div>
+                                    <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Pendidikan Terakhir <span class="text-rose-500">*</span></label><select id="ppdb-pendidikan-terakhir" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white"><option value="" disabled selected>Pilih</option><option value="Belum Sekolah">Belum Sekolah</option><option value="TK/RA">TK / RA</option><option value="SD/MI">SD / MI</option><option value="SMP/MTs">SMP / MTs</option><option value="SMA/MA/SMK">SMA / MA / SMK</option><option value="D3/S1/S2">D3 / S1 / S2</option></select></div>
+                                    <div class="md:col-span-2"><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Asal Sekolah / Sekolah Formal <span class="text-rose-500">*</span></label><input type="text" id="ppdb-sekolah-formal" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white" placeholder="Contoh: SD Negeri 1 Pilangwetan (atau isi '-' jika belum sekolah)"></div>
                                 </div>
                             </div>
 
-                            <div class="pt-3">
+                            <!-- D. PROGRAM & JALUR -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Program Pendidikan Pilihan <span class="text-rose-500">*</span></label><select id="ppdb-program" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white"><option value="" disabled selected>Pilih salah satu jenjang pendidikan</option><option value="SD Islam Unggulan">SD Islam Unggulan (Usia 6 - 12 Tahun)</option><option value="Pesantren Tahfidz Anak">Pesantren Tahfidz Anak (Usia 6 - 12 Tahun)</option><option value="Pesantren Dewasa Putra">Pesantren Dewasa Putra (Lulusan SMA/Umum)</option><option value="Pesantren Dewasa Putri">Pesantren Dewasa Putri (Lulusan SMA/Umum)</option></select></div>
+                                <div><label class="block text-[11px] font-bold text-slate-600 mb-1 uppercase">Jalur Pendaftaran <span class="text-rose-500">*</span></label><select id="ppdb-jalur" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 transition bg-white"><option value="Reguler">Reguler</option><option value="Tahfidz">Tahfidz</option><option value="Prestasi">Prestasi</option></select></div>
+                            </div>
+
+                            <!-- E. DATA TAMBAHAN EMIS (OPSIONAL COLLAPSIBLE) -->
+                            <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 group">
+                                <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-bold text-slate-700">
+                                    <span><i class="fa-solid fa-layer-group text-brand-700 mr-1.5"></i> Data Tambahan EMIS <span class="text-slate-400 font-normal">(Opsional — boleh dilengkapi nanti)</span></span>
+                                    <i class="fa-solid fa-chevron-down text-slate-400 text-[10px] transition group-open:rotate-180"></i>
+                                </summary>
+                                <div class="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">NISN (Opsional)</label><input type="text" inputmode="numeric" id="ppdb-nisn" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="10 digit NISN"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Anak Ke-</label><input type="number" min="1" id="ppdb-anak-ke" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="1"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jumlah Saudara</label><input type="number" min="0" id="ppdb-jml-saudara" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="0"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">RT</label><input type="text" id="ppdb-rt" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="001"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">RW</label><input type="text" id="ppdb-rw" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="002"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kode Pos</label><input type="text" id="ppdb-kode-pos" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="59583"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">NIK Ayah (Opsional)</label><input type="text" inputmode="numeric" maxlength="16" id="ppdb-nik-ayah" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="16 digit"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Pendidikan Ayah</label><input type="text" id="ppdb-pend-ayah" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="SMA / S1 / dll"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Pekerjaan Ayah</label><input type="text" id="ppdb-pek-ayah" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="Wiraswasta / dll"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">NIK Ibu (Opsional)</label><input type="text" inputmode="numeric" maxlength="16" id="ppdb-nik-ibu" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="16 digit"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Pendidikan Ibu</label><input type="text" id="ppdb-pend-ibu" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="SMA / S1 / dll"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Pekerjaan Ibu</label><input type="text" id="ppdb-pek-ibu" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="IRT / Guru / dll"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama Wali (jika beda)</label><input type="text" id="ppdb-wali" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="Opsional"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Hubungan Wali</label><input type="text" id="ppdb-hub-wali" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="Paman / Kakek / dll"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Alamat Sekolah Formal</label><input type="text" id="ppdb-alamat-sekolah" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="Opsional"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Hafalan Al-Qur'an (Juz)</label><input type="number" min="0" max="30" step="0.5" id="ppdb-hafalan" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="0"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Metode Mengaji</label><input type="text" id="ppdb-metode-mengaji" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="Yanbu'a / Iqro / dll"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">No. KIP / KKS / PKH</label><input type="text" id="ppdb-kip" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="Jika ada"></div>
+                                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Penerima Bantuan</label><select id="ppdb-penerima-bantuan" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white"><option value="Tidak">Tidak</option><option value="Ya">Ya</option></select></div>
+                                    <div class="md:col-span-2"><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kebutuhan Khusus / Disabilitas</label><input type="text" id="ppdb-kebutuhan-khusus" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-700 bg-white" placeholder="Kosongkan jika tidak ada"></div>
+                                </div>
+                            </details>
+
+                            <div class="pt-2">
                                 <button type="button" onclick="goToPPDBStep2()"
                                     class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2">
                                     <span>Lanjut ke Upload Berkas</span>
@@ -3743,7 +3758,7 @@
     <script src="js/db-adapter.js?v=60" defer></script>
     <script src="js/data-programs.min.js" defer></script>
     <script src="js/programs.js" defer></script>
-    <script src="js/ppdb.js?v=4" defer></script>
+    <script src="js/ppdb.js?v=5" defer></script>
     <script src="js/alumni.js?v=66" defer></script>
     <script src="js/public-cms.js?v=1" defer></script>
     <script src="js/panduan.js?v=2" defer></script>

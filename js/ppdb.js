@@ -122,24 +122,88 @@
         }
         window.setPPDBStep = setPPDBStep;
 
-        function goToPPDBStep2() {
-            const nama = (document.getElementById('ppdb-nama')?.value || '').trim();
-            const nisn = (document.getElementById('ppdb-nisn')?.value || '').trim();
-            const wali = (document.getElementById('ppdb-wali')?.value || '').trim();
-            const wa = (document.getElementById('ppdb-whatsapp')?.value || '').trim();
-            const program = (document.getElementById('ppdb-program')?.value || '').trim();
+        function collectPPDBEmisPayload() {
+            const val = id => (document.getElementById(id)?.value || '').trim();
+            return {
+                nik: val('ppdb-nik'),
+                no_kk: val('ppdb-no-kk'),
+                nisn: val('ppdb-nisn'),
+                nama_lengkap: val('ppdb-nama'),
+                jenis_kelamin: val('ppdb-jk'),
+                tempat_lahir: val('ppdb-tempat-lahir'),
+                tanggal_lahir: val('ppdb-tanggal-lahir'),
+                agama: 'Islam',
+                kewarganegaraan: 'WNI',
+                anak_ke: val('ppdb-anak-ke'),
+                jumlah_saudara: val('ppdb-jml-saudara'),
+                alamat_jalan: val('ppdb-alamat'),
+                rt: val('ppdb-rt'),
+                rw: val('ppdb-rw'),
+                desa: val('ppdb-desa'),
+                kecamatan: val('ppdb-kecamatan'),
+                kabupaten: val('ppdb-kabupaten'),
+                provinsi: val('ppdb-provinsi'),
+                kode_pos: val('ppdb-kode-pos'),
+                nama_ayah: val('ppdb-nama-ayah'),
+                nik_ayah: val('ppdb-nik-ayah'),
+                pendidikan_ayah: val('ppdb-pend-ayah'),
+                pekerjaan_ayah: val('ppdb-pek-ayah'),
+                nama_ibu: val('ppdb-nama-ibu'),
+                nik_ibu: val('ppdb-nik-ibu'),
+                pendidikan_ibu: val('ppdb-pend-ibu'),
+                pekerjaan_ibu: val('ppdb-pek-ibu'),
+                nama_wali: val('ppdb-wali'),
+                hubungan_wali: val('ppdb-hub-wali'),
+                no_hp_ortu: val('ppdb-whatsapp'),
+                sekolah_formal: val('ppdb-sekolah-formal'),
+                alamat_sekolah_formal: val('ppdb-alamat-sekolah'),
+                pendidikan_terakhir: val('ppdb-pendidikan-terakhir'),
+                hafalan_juz: val('ppdb-hafalan'),
+                metode_mengaji: val('ppdb-metode-mengaji'),
+                no_kip: val('ppdb-kip'),
+                penerima_bantuan: val('ppdb-penerima-bantuan') || 'Tidak',
+                kebutuhan_khusus: val('ppdb-kebutuhan-khusus')
+            };
+        }
 
-            if (!nama || !nisn || !wali || !wa || !program) {
-                showToast('⚠️ Mohon lengkapi semua data diri pada Langkah 1 terlebih dahulu.');
+        function goToPPDBStep2() {
+            const emis = collectPPDBEmisPayload();
+            const program = (document.getElementById('ppdb-program')?.value || '').trim();
+            const required = [
+                ['Nama Lengkap', emis.nama_lengkap],
+                ['NIK', emis.nik],
+                ['Nomor KK', emis.no_kk],
+                ['Jenis Kelamin', emis.jenis_kelamin],
+                ['Tempat Lahir', emis.tempat_lahir],
+                ['Tanggal Lahir', emis.tanggal_lahir],
+                ['Alamat Jalan/Dusun', emis.alamat_jalan],
+                ['Desa/Kelurahan', emis.desa],
+                ['Kecamatan', emis.kecamatan],
+                ['Kabupaten/Kota', emis.kabupaten],
+                ['Provinsi', emis.provinsi],
+                ['Nama Ayah', emis.nama_ayah],
+                ['Nama Ibu', emis.nama_ibu],
+                ['No. WhatsApp', emis.no_hp_ortu],
+                ['Pendidikan Terakhir', emis.pendidikan_terakhir],
+                ['Asal Sekolah', emis.sekolah_formal],
+                ['Program Pendidikan', program]
+            ];
+            const missing = required.find(([, v]) => !v);
+            if (missing) {
+                showToast(`⚠️ Kolom wajib "${missing[0]}" belum diisi.`);
                 return;
             }
-            if (nisn.length < 5) {
-                showToast('⚠️ Mohon masukkan nomor NISN yang valid.');
+            if (!/^\d{16}$/.test(emis.nik)) {
+                showToast('⚠️ NIK Santri harus 16 digit angka.');
+                return;
+            }
+            if (!/^\d{16}$/.test(emis.no_kk)) {
+                showToast('⚠️ Nomor KK harus 16 digit angka.');
                 return;
             }
 
             const summary = document.getElementById('ppdb-step2-summary');
-            if (summary) summary.innerText = `${nama} • ${nisn} • ${program}`;
+            if (summary) summary.innerText = `${emis.nama_lengkap} • NIK ${emis.nik} • ${program}`;
 
             setPPDBStep(2);
         }
@@ -478,10 +542,12 @@
         async function handlePPDBSubmit(event) {
             event.preventDefault();
 
-            const nama = document.getElementById('ppdb-nama').value.trim();
-            const nisn = document.getElementById('ppdb-nisn').value.trim();
-            const wali = document.getElementById('ppdb-wali').value.trim();
-            const whatsapp = document.getElementById('ppdb-whatsapp').value.trim();
+            const emis = collectPPDBEmisPayload();
+            const nama = emis.nama_lengkap;
+            const nisn = emis.nisn;
+            const nik = emis.nik;
+            const wali = emis.nama_wali || emis.nama_ayah || emis.nama_ibu;
+            const whatsapp = emis.no_hp_ortu;
             const program = document.getElementById('ppdb-program').value.trim();
             const jalur = (document.getElementById('ppdb-jalur')?.value || 'Reguler').trim();
 
@@ -521,10 +587,12 @@
                 const response = await apiPost("submitPPDB", {
                     nama,
                     nisn,
+                    nik,
                     wali,
                     whatsapp,
                     program,
                     jalur,
+                    emis,
                     files: {
                         kk: kkData,
                         akta: aktaData,
@@ -545,7 +613,7 @@
                         rawId: response.id || '',
                         regNo,
                         nama,
-                        nisn,
+                        nisn: nisn || nik,
                         wali,
                         program,
                         tanggal,

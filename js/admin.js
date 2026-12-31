@@ -2394,6 +2394,34 @@
             document.getElementById('modal-ppdb-wali').innerText = item.wali || '-';
             const programExtra = [item.program || '-', item.jalur ? `(${item.jalur})` : '', item.wave_code ? `[${item.wave_code}]` : ''].filter(Boolean).join(' ');
             document.getElementById('modal-ppdb-program').innerText = programExtra;
+
+            const emisBox = document.getElementById('modal-ppdb-emis-summary');
+            if (emisBox) {
+                const e = item.emis || {};
+                if (e && Object.keys(e).length > 0 && (e.nik || e.no_kk || e.alamat_jalan)) {
+                    const addr = [e.alamat_jalan, e.rt ? `RT ${e.rt}` : '', e.rw ? `RW ${e.rw}` : '', e.desa, e.kecamatan, e.kabupaten, e.provinsi, e.kode_pos].filter(Boolean).join(', ');
+                    emisBox.innerHTML = `
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block tracking-wider">Ringkasan Data EMIS</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-slate-700 dark:text-slate-200">
+                            <div><span class="text-slate-400">NIK:</span> <strong class="font-mono">${escapeHtml(e.nik || '-')}</strong></div>
+                            <div><span class="text-slate-400">No. KK:</span> <strong class="font-mono">${escapeHtml(e.no_kk || '-')}</strong></div>
+                            <div><span class="text-slate-400">JK:</span> <strong>${escapeHtml(e.jenis_kelamin || '-')}</strong></div>
+                            <div><span class="text-slate-400">TTL:</span> <strong>${escapeHtml([e.tempat_lahir, e.tanggal_lahir].filter(Boolean).join(', ') || '-')}</strong></div>
+                            <div><span class="text-slate-400">Ayah:</span> <strong>${escapeHtml(e.nama_ayah || '-')}</strong></div>
+                            <div><span class="text-slate-400">Ibu:</span> <strong>${escapeHtml(e.nama_ibu || '-')}</strong></div>
+                            <div><span class="text-slate-400">Pend. Terakhir:</span> <strong>${escapeHtml(e.pendidikan_terakhir || '-')}</strong></div>
+                            <div><span class="text-slate-400">Asal Sekolah:</span> <strong>${escapeHtml(e.sekolah_formal || '-')}</strong></div>
+                            <div class="sm:col-span-2"><span class="text-slate-400">Alamat:</span> <strong>${escapeHtml(addr || '-')}</strong></div>
+                            ${e.hafalan_juz ? `<div><span class="text-slate-400">Hafalan:</span> <strong>${escapeHtml(e.hafalan_juz)} Juz</strong></div>` : ''}
+                            ${e.metode_mengaji ? `<div><span class="text-slate-400">Metode:</span> <strong>${escapeHtml(e.metode_mengaji)}</strong></div>` : ''}
+                        </div>
+                    `;
+                    emisBox.classList.remove('hidden');
+                } else {
+                    emisBox.innerHTML = '';
+                    emisBox.classList.add('hidden');
+                }
+            }
             document.getElementById('modal-ppdb-whatsapp').innerText = item.whatsapp || '-';
             document.getElementById('modal-ppdb-tanggal').innerText = item.tanggalDaftar || '-';
 
@@ -2497,6 +2525,120 @@
             currentAdminPPDBDetailNisn = null;
             document.getElementById('adminPPDBDetailModal').classList.add('hidden');
         }
+
+        function exportAdminPPDBToEMIS() {
+            const sourceList = (Array.isArray(filteredPPDBData) && filteredPPDBData.length > 0) ? filteredPPDBData : mockPPDBData;
+            if (!Array.isArray(sourceList) || sourceList.length === 0) {
+                showToast('⚠️ Belum ada data pendaftar untuk diekspor.');
+                return;
+            }
+
+            // Exact 53 headers (A-BA) matching FORMULIR PENDATAAN DATA SANTRI – EMIS KEMENAG
+            const EMIS_HEADERS = [
+                "No", "Status Data", "NIK", "Nomor KK", "NISN", "NIS Lokal",
+                "Nama Lengkap (sesuai dokumen)", "Jenis Kelamin", "Tempat Lahir", "Tanggal Lahir",
+                "Agama", "Kewarganegaraan", "Anak Ke-", "Jumlah Saudara",
+                "Alamat Jalan/Dusun", "RT", "RW", "Desa/Kelurahan", "Kecamatan", "Kabupaten/Kota", "Provinsi", "Kode Pos",
+                "Nama Ayah", "NIK Ayah", "Pendidikan Ayah", "Pekerjaan Ayah",
+                "Nama Ibu", "NIK Ibu", "Pendidikan Ibu", "Pekerjaan Ibu",
+                "Nama Wali", "Hubungan dengan Wali", "No. HP Orang Tua/Wali",
+                "Status Tinggal", "Tanggal Masuk Pesantren", "Tahun Masuk",
+                "Jenjang Pendidikan", "Kelas/Tingkat", "Program/Kegiatan",
+                "Komplek/Asrama", "Kamar", "Status Santri", "Status Mukim",
+                "Sekolah Formal", "Alamat Sekolah Formal", "Pendidikan Terakhir",
+                "Hafalan Al-Qur'an (Juz)", "Metode Mengaji",
+                "No. KIP/KKS/PKH", "Penerima Bantuan", "Kebutuhan Khusus/Disabilitas",
+                "Catatan", "Tanggal Pemutakhiran"
+            ];
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const mapStatusData = s => {
+                const l = String(s || 'Pending').toLowerCase();
+                if (l === 'diterima') return 'Lulus';
+                if (l === 'berkas lengkap' || l === 'menunggu ujian') return 'Verifikasi';
+                return 'Baru';
+            };
+
+            const rows = sourceList.map((item, idx) => {
+                const e = item.emis || {};
+                return [
+                    idx + 1,
+                    mapStatusData(item.status),
+                    e.nik || '',
+                    e.no_kk || '',
+                    item.nisn || e.nisn || '',
+                    '',
+                    item.nama || e.nama_lengkap || '',
+                    e.jenis_kelamin || '',
+                    e.tempat_lahir || '',
+                    e.tanggal_lahir || '',
+                    e.agama || 'Islam',
+                    e.kewarganegaraan || 'WNI',
+                    e.anak_ke || '',
+                    e.jumlah_saudara || '',
+                    e.alamat_jalan || '',
+                    e.rt || '',
+                    e.rw || '',
+                    e.desa || '',
+                    e.kecamatan || '',
+                    e.kabupaten || '',
+                    e.provinsi || '',
+                    e.kode_pos || '',
+                    e.nama_ayah || item.wali || '',
+                    e.nik_ayah || '',
+                    e.pendidikan_ayah || '',
+                    e.pekerjaan_ayah || '',
+                    e.nama_ibu || '',
+                    e.nik_ibu || '',
+                    e.pendidikan_ibu || '',
+                    e.pekerjaan_ibu || '',
+                    e.nama_wali || '',
+                    e.hubungan_wali || '',
+                    item.whatsapp || e.no_hp_ortu || '',
+                    '',
+                    '',
+                    new Date().getFullYear(),
+                    item.program || '',
+                    '',
+                    item.jalur || '',
+                    '',
+                    '',
+                    item.status || 'Pending',
+                    '',
+                    e.sekolah_formal || '',
+                    e.alamat_sekolah_formal || '',
+                    e.pendidikan_terakhir || '',
+                    e.hafalan_juz || '',
+                    e.metode_mengaji || '',
+                    e.no_kip || '',
+                    e.penerima_bantuan || 'Tidak',
+                    e.kebutuhan_khusus || '',
+                    item.wave_code ? `Gelombang: ${item.wave_code}` : '',
+                    todayStr
+                ];
+            });
+
+            const filename = `Data_Santri_EMIS_PPDB_${todayStr}`;
+            if (typeof XLSX !== 'undefined' && XLSX.utils) {
+                const ws = XLSX.utils.aoa_to_sheet([EMIS_HEADERS, ...rows]);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Data Santri');
+                XLSX.writeFile(wb, `${filename}.xlsx`);
+                showToast(`✅ Export ${rows.length} pendaftar ke ${filename}.xlsx`);
+            } else {
+                const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+                const csv = [EMIS_HEADERS.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\n');
+                const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${filename}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast(`✅ Export ${rows.length} pendaftar ke ${filename}.csv`);
+            }
+        }
+        window.exportAdminPPDBToEMIS = exportAdminPPDBToEMIS;
 
         // Helper membaca file ke Base64
         function readFileAsBase64(file) {
