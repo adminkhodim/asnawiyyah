@@ -26,7 +26,7 @@ const OG_IMAGE_URL = `${PSB_CONFIG.siteUrl}/assets/img/psb-og-2027.jpg`;
 export const metadata: Metadata = {
   metadataBase: new URL(PSB_CONFIG.siteUrl),
   title: `PSB ${PSB_CONFIG.academicYear} — PPTQ Asnawiyyah Pilangwetan`,
-  description: `Penerimaan Santri Baru Tahun Ajaran ${PSB_CONFIG.academicYear} PPTQ Asnawiyyah Pilangwetan. Pendaftaran dibuka mulai ${PSB_CONFIG.waveStartLabel} ${PSB_CONFIG.waveEndLabel.toLowerCase()}.`,
+  description: `Penerimaan Santri Baru Tahun Ajaran ${PSB_CONFIG.academicYear} PPTQ Asnawiyyah Pilangwetan. Pendaftaran dibuka ${PSB_CONFIG.quotaLabel.toLowerCase()}.`,
   icons: {
     icon: "/assets/img/logo-asnawiyyah.jpg",
     shortcut: "/assets/img/logo-asnawiyyah.jpg",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     url: PSB_CONFIG.siteUrl,
     siteName: "PSB PPTQ Asnawiyyah",
     title: `Penerimaan Santri Baru ${PSB_CONFIG.academicYear} — PPTQ Asnawiyyah`,
-    description: `Pendaftaran mulai ${PSB_CONFIG.waveStartLabel} s/d Kuota Penuh. Daftar online sekarang atau unduh brosur resmi.`,
+    description: `Pendaftaran dibuka ${PSB_CONFIG.quotaLabel.toLowerCase()}. Daftar online sekarang atau unduh brosur resmi.`,
     images: [
       {
         url: OG_IMAGE_URL,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `PSB ${PSB_CONFIG.academicYear} — PPTQ Asnawiyyah Pilangwetan`,
-    description: `Pendaftaran mulai ${PSB_CONFIG.waveStartLabel} s/d Kuota Penuh.`,
+    description: `Pendaftaran dibuka ${PSB_CONFIG.quotaLabel.toLowerCase()}.`,
     images: [OG_IMAGE_URL],
   },
 };

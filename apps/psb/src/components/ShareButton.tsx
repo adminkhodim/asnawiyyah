@@ -5,7 +5,7 @@ import { Check, Copy, MessageCircle, Share2 } from "lucide-react";
 import { PSB_CONFIG } from "@/lib/psb-config";
 
 const SHARE_TITLE = `PSB ${PSB_CONFIG.academicYear} — PPTQ Asnawiyyah Pilangwetan`;
-const SHARE_TEXT = `Assalamu'alaikum, Penerimaan Santri Baru (PSB) TA ${PSB_CONFIG.academicYear} PPTQ Asnawiyyah Pilangwetan telah dibuka mulai ${PSB_CONFIG.waveStartLabel} sampai kuota penuh. Info lengkap:`;
+const SHARE_TEXT = `Assalamu'alaikum, Penerimaan Santri Baru (PSB) TA ${PSB_CONFIG.academicYear} PPTQ Asnawiyyah Pilangwetan telah dibuka ${PSB_CONFIG.quotaLabel.toLowerCase()}. Info lengkap:`;
 const SHARE_URL = PSB_CONFIG.siteUrl;
 
 export function ShareButton({

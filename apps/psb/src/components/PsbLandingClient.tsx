@@ -40,7 +40,7 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
       <Navbar />
 
       <main className="flex-1">
-        <HeroSection />
+        <HeroSection programs={programs} />
 
         {/* Keunggulan */}
         <section
@@ -96,9 +96,7 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
               </div>
               <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-900">
                 <CalendarDays className="h-5 w-5 text-amber-700" />
-                <span>
-                  {PSB_CONFIG.waveStartLabel} – {PSB_CONFIG.waveEndLabel}
-                </span>
+                <span>{PSB_CONFIG.quotaLabel}</span>
               </div>
             </div>
 
@@ -236,8 +234,8 @@ export function PsbLandingClient({ programs }: { programs: ProgramItem[] }) {
               Siap Bergabung Menjadi Santri PPTQ Asnawiyyah?
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-emerald-50/95 sm:text-lg">
-              Pendaftaran dibuka mulai{" "}
-              <strong>{PSB_CONFIG.waveStartLabel}</strong> sampai kuota penuh.
+              Pendaftaran dibuka{" "}
+              <strong>{PSB_CONFIG.quotaLabel.toLowerCase()}</strong>.
               Formulir pendaftaran dan cek status seleksi tersedia langsung di
               portal resmi PPDB PPTQ Asnawiyyah.
             </p>

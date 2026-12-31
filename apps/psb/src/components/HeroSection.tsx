@@ -3,51 +3,45 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  CalendarDays,
-  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Download,
   MessageCircle,
   Sparkles,
 } from "lucide-react";
-import { buildWaUrl, PSB_CONFIG } from "@/lib/psb-config";
+import {
+  buildWaUrl,
+  PSB_CONFIG,
+  type ProgramItem,
+} from "@/lib/psb-config";
 import { ShareButton } from "@/components/ShareButton";
 
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  isOpen: boolean;
-}
+export function HeroSection({ programs }: { programs: ProgramItem[] }) {
+  // Prioritaskan program yang memiliki gambar sampul
+  const slides =
+    programs.filter((p) => Boolean(p.image)).length > 0
+      ? programs.filter((p) => Boolean(p.image))
+      : programs;
 
-function calcTimeLeft(): TimeLeft {
-  const target = new Date(PSB_CONFIG.waveStartIso).getTime();
-  const diff = target - Date.now();
-  if (diff <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, isOpen: true };
-  }
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-  return { days, hours, minutes, seconds, isOpen: false };
-}
-
-export function HeroSection() {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const rafId = requestAnimationFrame(() => {
-      setTimeLeft(calcTimeLeft());
-    });
+    if (slides.length <= 1) return;
     const id = setInterval(() => {
-      setTimeLeft(calcTimeLeft());
-    }, 1000);
-    return () => {
-      cancelAnimationFrame(rafId);
-      clearInterval(id);
-    };
-  }, []);
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+    }, 4500);
+    return () => clearInterval(id);
+  }, [slides.length]);
+
+  const current = slides[activeIndex] || slides[0];
+
+  function handlePrev() {
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  }
+
+  function handleNext() {
+    setActiveIndex((prev) => (prev + 1) % slides.length);
+  }
 
   const waAskUrl = buildWaUrl(
     `Assalamu'alaikum Admin PSB PPTQ Asnawiyyah, saya ingin bertanya mengenai Penerimaan Santri Baru TA ${PSB_CONFIG.academicYear}.`
@@ -85,9 +79,8 @@ export function HeroSection() {
 
             <p className="max-w-xl text-base leading-relaxed text-emerald-50/95 sm:text-lg">
               Pondok Pesantren Tahfidzul Qur&apos;an (PPTQ) Asnawiyyah
-              Pilangwetan membuka pendaftaran santri baru mulai{" "}
-              <strong>{PSB_CONFIG.waveStartLabel}</strong>{" "}
-              <strong>{PSB_CONFIG.waveEndLabel.toLowerCase()}</strong>.
+              Pilangwetan membuka pendaftaran santri baru{" "}
+              <strong>{PSB_CONFIG.quotaLabel.toLowerCase()}</strong>.
               Memadukan hafalan Al-Qur&apos;an bersanad, kitab kuning, dan
               pendidikan formal unggulan.
             </p>
@@ -125,90 +118,86 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Info Card */}
+          {/* Right Foto Slider dari Sampul Program Pilihan */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-md">
-              <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
-                    <CalendarDays className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold tracking-wider text-emerald-200 uppercase">
-                      Jadwal Pendaftaran
-                    </p>
-                    <p className="text-base font-bold text-white">
-                      {PSB_CONFIG.waveStartLabel} – Kuota Penuh
-                    </p>
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-full bg-emerald-400/25 px-3 py-1 text-xs font-bold text-emerald-100">
-                  {timeLeft?.isOpen ? "DIBUKA" : "SEGERA"}
-                </span>
-              </div>
+            {current && (
+              <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-md">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-emerald-950 to-emerald-800">
+                  {current.image && (
+                    <img
+                      key={current.id}
+                      src={current.image}
+                      alt={current.title}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-opacity duration-500"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#062b1c]/95 via-[#062b1c]/25 to-transparent" />
 
-              {timeLeft && !timeLeft.isOpen ? (
-                <div className="mt-5">
-                  <p className="mb-3 text-center text-sm font-semibold text-emerald-100">
-                    Pembukaan pendaftaran dalam:
-                  </p>
-                  <div className="grid grid-cols-4 gap-2 text-center">
-                    {[
-                      { label: "Hari", value: timeLeft.days },
-                      { label: "Jam", value: timeLeft.hours },
-                      { label: "Menit", value: timeLeft.minutes },
-                      { label: "Detik", value: timeLeft.seconds },
-                    ].map((unit) => (
-                      <div
-                        key={unit.label}
-                        className="rounded-2xl border border-white/15 bg-black/20 px-2 py-3"
+                  <span
+                    className={`absolute top-3.5 left-3.5 rounded-full px-3.5 py-1 text-xs font-bold shadow-sm ${current.badgeClass}`}
+                  >
+                    {current.badge}
+                  </span>
+
+                  {slides.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label="Program sebelumnya"
+                        className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-xs transition hover:bg-black/65"
                       >
-                        <span className="block text-2xl font-bold text-amber-300 tabular-nums">
-                          {String(unit.value).padStart(2, "0")}
-                        </span>
-                        <span className="text-xs font-medium text-emerald-100/90">
-                          {unit.label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="mt-5 rounded-2xl border border-emerald-300/30 bg-emerald-950/35 p-4">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-amber-300" />
-                    <div>
-                      <p className="text-base font-bold text-white">
-                        Pendaftaran Sedang Dibuka
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-emerald-50/90">
-                        Pendaftaran ditutup sewaktu-waktu apabila kuota santri
-                        baru telah terpenuhi. Segera lengkapi formulir Anda.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
+                        <ChevronLeft className="h-5 w-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Program berikutnya"
+                        className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-xs transition hover:bg-black/65"
+                      >
+                        <ChevronRight className="h-5 w-5" />
+                      </button>
+                    </>
+                  )}
 
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-4 text-center">
-                <div className="rounded-2xl bg-white/5 p-3">
-                  <p className="font-serif text-xl font-bold text-white">
-                    Sejak {PSB_CONFIG.establishedYear}
-                  </p>
-                  <p className="mt-0.5 text-xs text-emerald-100/90">
-                    Tradisi &amp; Sanad
-                  </p>
+                  <div className="absolute right-0 bottom-0 left-0 p-5">
+                    <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
+                      Sampul Program • {current.audience}
+                    </p>
+                    <p className="mt-1 font-serif text-xl leading-snug font-bold text-white">
+                      {current.title}
+                    </p>
+                  </div>
                 </div>
-                <div className="rounded-2xl bg-white/5 p-3">
-                  <p className="font-serif text-xl font-bold text-white">
-                    4 Program
-                  </p>
-                  <p className="mt-0.5 text-xs text-emerald-100/90">
-                    Anak &amp; Dewasa
-                  </p>
-                </div>
+
+                {slides.length > 1 && (
+                  <div className="flex items-center justify-between gap-3 px-5 py-3.5">
+                    <div className="flex items-center gap-2">
+                      {slides.map((s, idx) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setActiveIndex(idx)}
+                          aria-label={`Tampilkan ${s.title}`}
+                          className={`h-2.5 rounded-full transition-all ${
+                            idx === activeIndex
+                              ? "w-7 bg-amber-400"
+                              : "w-2.5 bg-white/35 hover:bg-white/60"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <a
+                      href="#program"
+                      className="text-sm font-bold text-amber-300 transition hover:text-amber-200"
+                    >
+                      Lihat Program →
+                    </a>
+                  </div>
+                )}
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

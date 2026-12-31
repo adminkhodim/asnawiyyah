@@ -4,9 +4,7 @@ export const PSB_CONFIG = {
   ppdbUrl: "https://www.asnawiyyah.or.id/ppdb/",
   academicYear: "2027/2028",
   academicYearSlug: "2027-2028",
-  waveStartLabel: "1 Januari 2027",
-  waveStartIso: "2027-01-01T00:00:00+07:00",
-  waveEndLabel: "Sampai Kuota Penuh",
+  quotaLabel: "Sampai Kuota Terpenuhi",
   whatsappNumber: "628112787866",
   whatsappDisplay: "0811-2787-866",
   brosurPdfUrl:
@@ -176,7 +174,7 @@ export const SYARAT_RINGKAS = [
 export const FAQ_LIST = [
   {
     q: "Kapan pendaftaran PSB 2027/2028 dibuka dan sampai kapan?",
-    a: "Pendaftaran dibuka mulai tanggal 1 Januari 2027 dan akan ditutup otomatis apabila kuota santri baru telah terpenuhi. Kami menyarankan calon wali santri mendaftar lebih awal.",
+    a: "Pendaftaran dibuka sampai kuota terpenuhi dan akan ditutup otomatis apabila kuota santri baru telah terpenuhi. Kami menyarankan calon wali santri mendaftar lebih awal.",
   },
   {
     q: "Program apa saja yang dibuka pada tahun ajaran 2027/2028?",
