@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu, X, FileSignature, Search } from "lucide-react";
 import { PSB_CONFIG } from "@/lib/psb-config";
+import { ShareButton } from "@/components/ShareButton";
 
 const NAV_LINKS = [
   { label: "Keunggulan", href: "#keunggulan" },
@@ -42,6 +43,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <ShareButton variant="subtle" />
           <a
             href={PSB_CONFIG.ppdbUrl}
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/20"

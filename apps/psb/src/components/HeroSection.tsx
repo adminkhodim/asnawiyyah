@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { buildWaUrl, PSB_CONFIG } from "@/lib/psb-config";
+import { ShareButton } from "@/components/ShareButton";
 
 interface TimeLeft {
   days: number;
@@ -110,6 +111,8 @@ export function HeroSection() {
                 <Download className="h-4 w-4" />
                 <span>Unduh Brosur PDF</span>
               </a>
+
+              <ShareButton variant="glass" />
 
               <a
                 href={waAskUrl}
