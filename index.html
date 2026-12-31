@@ -1234,11 +1234,43 @@
                             </select>
                         </div>
 
+                        <!-- LANGKAH 2: UPLOAD BERKAS PENDAFTARAN -->
+                        <div class="pt-4 border-t border-slate-100 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Langkah 2 — Upload Berkas Pendaftaran</h3>
+                                    <p class="text-[11px] text-slate-400">Format JPG/PNG (maks. 5 MB, dikompres otomatis) atau PDF (maks. 2 MB). Berkas disimpan privat khusus panitia.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                                    <label for="ppdb-dok-kk" class="block text-[11px] font-bold text-slate-700 mb-1">Kartu Keluarga (KK) <span class="text-rose-500">*</span></label>
+                                    <input type="file" id="ppdb-dok-kk" accept=".jpg,.jpeg,.png,.pdf" required onchange="previewPPDBFile(this, 'ppdb-dok-kk-label')" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-brand-700 file:text-white hover:file:bg-brand-800 cursor-pointer">
+                                    <p id="ppdb-dok-kk-label" class="text-[10px] text-slate-400 mt-1 truncate">Belum ada berkas dipilih</p>
+                                </div>
+                                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                                    <label for="ppdb-dok-akta" class="block text-[11px] font-bold text-slate-700 mb-1">Akta Kelahiran <span class="text-rose-500">*</span></label>
+                                    <input type="file" id="ppdb-dok-akta" accept=".jpg,.jpeg,.png,.pdf" required onchange="previewPPDBFile(this, 'ppdb-dok-akta-label')" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-brand-700 file:text-white hover:file:bg-brand-800 cursor-pointer">
+                                    <p id="ppdb-dok-akta-label" class="text-[10px] text-slate-400 mt-1 truncate">Belum ada berkas dipilih</p>
+                                </div>
+                                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                                    <label for="ppdb-dok-foto" class="block text-[11px] font-bold text-slate-700 mb-1">Pas Foto Santri <span class="text-rose-500">*</span></label>
+                                    <input type="file" id="ppdb-dok-foto" accept=".jpg,.jpeg,.png" required onchange="previewPPDBFile(this, 'ppdb-dok-foto-label')" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-brand-700 file:text-white hover:file:bg-brand-800 cursor-pointer">
+                                    <p id="ppdb-dok-foto-label" class="text-[10px] text-slate-400 mt-1 truncate">Belum ada berkas dipilih</p>
+                                </div>
+                                <div class="p-3 rounded-xl border border-dashed border-slate-300 bg-white">
+                                    <label for="ppdb-dok-ijazah" class="block text-[11px] font-bold text-slate-600 mb-1">Ijazah / SKL <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                                    <input type="file" id="ppdb-dok-ijazah" accept=".jpg,.jpeg,.png,.pdf" onchange="previewPPDBFile(this, 'ppdb-dok-ijazah-label')" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-slate-600 file:text-white hover:file:bg-slate-700 cursor-pointer">
+                                    <p id="ppdb-dok-ijazah-label" class="text-[10px] text-slate-400 mt-1 truncate">Belum ada berkas dipilih</p>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="pt-4">
                             <button type="submit" id="submit-btn"
                                 class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2">
                                 <i class="fa-solid fa-circle-check" id="submit-btn-icon"></i>
-                                <span id="submit-btn-text">Kirim Formulir Pendaftaran</span>
+                                <span id="submit-btn-text">Kirim Formulir &amp; Berkas Pendaftaran</span>
                             </button>
                         </div>
                     </form>
@@ -3581,7 +3613,7 @@
     <script src="js/db-adapter.js?v=60" defer></script>
     <script src="js/data-programs.min.js" defer></script>
     <script src="js/programs.js" defer></script>
-    <script src="js/ppdb.js" defer></script>
+    <script src="js/ppdb.js?v=2" defer></script>
     <script src="js/alumni.js?v=66" defer></script>
     <script src="js/public-cms.js?v=1" defer></script>
     <script src="js/panduan.js?v=2" defer></script>

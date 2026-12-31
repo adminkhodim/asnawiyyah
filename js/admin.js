@@ -2111,8 +2111,11 @@
             filteredPPDBData.forEach((item, index) => {
                 const status = item.status || "Pending";
                 let statusBadgeClass = "bg-amber-100 text-amber-800 border-amber-200";
-                if (status.toLowerCase() === "diterima") statusBadgeClass = "bg-emerald-100 text-emerald-800 border-emerald-200";
-                if (status.toLowerCase() === "ditolak") statusBadgeClass = "bg-rose-100 text-rose-800 border-rose-200";
+                const stLower = status.toLowerCase();
+                if (stLower === "berkas lengkap") statusBadgeClass = "bg-sky-100 text-sky-800 border-sky-200";
+                if (stLower === "menunggu ujian") statusBadgeClass = "bg-indigo-100 text-indigo-800 border-indigo-200";
+                if (stLower === "diterima") statusBadgeClass = "bg-emerald-100 text-emerald-800 border-emerald-200";
+                if (stLower === "ditolak") statusBadgeClass = "bg-rose-100 text-rose-800 border-rose-200";
 
                 // Desktop Table Row
                 const tr = document.createElement('tr');
@@ -2165,11 +2168,22 @@
 
         let currentAdminPPDBDetailNisn = null;
 
+        function getAdminPPDBBadgeClass(rawStatus) {
+            const s = String(rawStatus || 'Pending').toLowerCase();
+            if (s === 'berkas lengkap') return 'bg-sky-100 text-sky-800';
+            if (s === 'menunggu ujian') return 'bg-indigo-100 text-indigo-800';
+            if (s === 'diterima') return 'bg-emerald-100 text-emerald-800';
+            if (s === 'ditolak') return 'bg-rose-100 text-rose-800';
+            return 'bg-amber-100 text-amber-800';
+        }
+
         function updatePPDBVerifyButtonsState(currentStatus, isLoading = false) {
             const normalized = String(currentStatus || 'Pending').toLowerCase();
             const btns = [
-                { id: 'modal-ppdb-btn-diterima', key: 'diterima' },
                 { id: 'modal-ppdb-btn-pending', key: 'pending' },
+                { id: 'modal-ppdb-btn-berkas-lengkap', key: 'berkas lengkap' },
+                { id: 'modal-ppdb-btn-menunggu-ujian', key: 'menunggu ujian' },
+                { id: 'modal-ppdb-btn-diterima', key: 'diterima' },
                 { id: 'modal-ppdb-btn-ditolak', key: 'ditolak' }
             ];
             btns.forEach(({ id, key }) => {
@@ -2182,6 +2196,40 @@
                     el.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-400', 'dark:ring-slate-500');
                 }
             });
+        }
+
+        function renderAdminPPDBDocs(item) {
+            const container = document.getElementById('modal-ppdb-docs-container');
+            if (!container) return;
+            const docs = [
+                { label: 'Kartu Keluarga (KK)', url: item.dok_kk || '', icon: 'fa-people-roof', required: true },
+                { label: 'Akta Kelahiran', url: item.dok_akta || '', icon: 'fa-file-shield', required: true },
+                { label: 'Pas Foto', url: item.dok_foto || '', icon: 'fa-id-badge', required: true },
+                { label: 'Ijazah / SKL', url: item.dok_ijazah || '', icon: 'fa-graduation-cap', required: false }
+            ];
+            container.innerHTML = docs.map(d => {
+                if (d.url) {
+                    return `
+                        <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer"
+                            class="p-2 rounded-lg bg-white dark:bg-[#15202d] border border-emerald-200 dark:border-emerald-900/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition flex items-center justify-between gap-2">
+                            <span class="flex items-center gap-1.5 min-w-0">
+                                <i class="fa-solid ${d.icon} text-emerald-600 text-[11px] shrink-0"></i>
+                                <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200 truncate">${d.label}</span>
+                            </span>
+                            <span class="text-[9px] font-bold text-emerald-700 dark:text-emerald-400 shrink-0"><i class="fa-solid fa-up-right-from-square"></i></span>
+                        </a>
+                    `;
+                }
+                return `
+                    <div class="p-2 rounded-lg bg-white/60 dark:bg-[#15202d]/60 border border-dashed border-slate-200 dark:border-[#253447] flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-1.5 min-w-0">
+                            <i class="fa-solid ${d.icon} text-slate-300 text-[11px] shrink-0"></i>
+                            <span class="text-[10px] text-slate-400 truncate">${d.label}</span>
+                        </span>
+                        <span class="text-[9px] font-semibold ${d.required ? 'text-amber-600' : 'text-slate-400'} shrink-0">${d.required ? 'Kosong' : 'Opsional'}</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         function viewAdminPPDBDetail(index) {
@@ -2201,12 +2249,10 @@
             const badge = document.getElementById('modal-ppdb-status-badge');
             if (badge) {
                 badge.innerText = status;
-                let statusClass = "bg-amber-100 text-amber-800";
-                if (status.toLowerCase() === "diterima") statusClass = "bg-emerald-100 text-emerald-800";
-                if (status.toLowerCase() === "ditolak") statusClass = "bg-rose-100 text-rose-800";
-                badge.className = `inline-block mt-0.5 px-2.5 py-0.5 rounded-md text-xs font-bold ${statusClass}`;
+                badge.className = `inline-block mt-0.5 px-2.5 py-0.5 rounded-md text-xs font-bold ${getAdminPPDBBadgeClass(status)}`;
             }
 
+            renderAdminPPDBDocs(item);
             updatePPDBVerifyButtonsState(status, false);
             const feedback = document.getElementById('modal-ppdb-verify-feedback');
             if (feedback) {
@@ -2260,10 +2306,7 @@
                     const badge = document.getElementById('modal-ppdb-status-badge');
                     if (badge) {
                         badge.innerText = newStatus;
-                        let statusClass = "bg-amber-100 text-amber-800";
-                        if (newStatus.toLowerCase() === "diterima") statusClass = "bg-emerald-100 text-emerald-800";
-                        if (newStatus.toLowerCase() === "ditolak") statusClass = "bg-rose-100 text-rose-800";
-                        badge.className = `inline-block mt-0.5 px-2.5 py-0.5 rounded-md text-xs font-bold ${statusClass}`;
+                        badge.className = `inline-block mt-0.5 px-2.5 py-0.5 rounded-md text-xs font-bold ${getAdminPPDBBadgeClass(newStatus)}`;
                     }
 
                     updatePPDBVerifyButtonsState(newStatus, false);

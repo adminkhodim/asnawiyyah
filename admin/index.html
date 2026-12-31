@@ -3425,6 +3425,8 @@
                                             class="px-3 py-2 rounded-xl border border-slate-200 dark:border-[#253447] text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 dark:bg-[#1c2836] dark:text-slate-100 focus:bg-white dark:focus:bg-[#15202d] transition">
                                             <option value="ALL">Semua Status</option>
                                             <option value="Pending">Menunggu (Pending)</option>
+                                            <option value="Berkas Lengkap">Berkas Lengkap</option>
+                                            <option value="Menunggu Ujian">Menunggu Ujian</option>
                                             <option value="Diterima">Diterima</option>
                                             <option value="Ditolak">Ditolak</option>
                                         </select>
@@ -13735,22 +13737,47 @@
                     </a>
                 </div>
 
-                <!-- Verifikasi Status Seleksi -->
+                <!-- Berkas Pendaftaran (Langkah 2) -->
+                <div
+                    class="p-3 bg-slate-50 dark:bg-[#1c2836] rounded-xl border border-slate-200/80 dark:border-[#253447] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span
+                            class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block tracking-wider">Berkas
+                            Pendaftaran (Privat Drive)</span>
+                    </div>
+                    <div id="modal-ppdb-docs-container" class="grid grid-cols-2 gap-2 text-xs">
+                        <span class="text-[11px] text-slate-400 col-span-2">Belum ada berkas terlampir.</span>
+                    </div>
+                </div>
+
+                <!-- Verifikasi Status Seleksi (5 Tahap) -->
                 <div
                     class="p-3 bg-slate-50 dark:bg-[#1c2836] rounded-xl border border-slate-200/80 dark:border-[#253447] space-y-2">
                     <span
                         class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block tracking-wider">Verifikasi
                         Status Seleksi</span>
                     <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="modal-ppdb-btn-pending" onclick="updateAdminPPDBStatus('Pending')"
+                            class="px-2 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Pending</span>
+                        </button>
+                        <button type="button" id="modal-ppdb-btn-berkas-lengkap" onclick="updateAdminPPDBStatus('Berkas Lengkap')"
+                            class="px-2 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                            <span>Berkas OK</span>
+                        </button>
+                        <button type="button" id="modal-ppdb-btn-menunggu-ujian" onclick="updateAdminPPDBStatus('Menunggu Ujian')"
+                            class="px-2 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Ujian</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
                         <button type="button" id="modal-ppdb-btn-diterima" onclick="updateAdminPPDBStatus('Diterima')"
                             class="px-2.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
                             <i class="fa-solid fa-circle-check"></i>
                             <span>Terima</span>
-                        </button>
-                        <button type="button" id="modal-ppdb-btn-pending" onclick="updateAdminPPDBStatus('Pending')"
-                            class="px-2.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
-                            <i class="fa-solid fa-clock"></i>
-                            <span>Pending</span>
                         </button>
                         <button type="button" id="modal-ppdb-btn-ditolak" onclick="updateAdminPPDBStatus('Ditolak')"
                             class="px-2.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -14958,7 +14985,7 @@
     <script src="js/perpulangan.js?v=66"></script>
     <script src="js/kedisiplinan.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/admin.js?v=126"></script>
+    <script src="js/admin.js?v=127"></script>
     <script src="js/main.js?v=125"></script>
 
     <!-- Inisialisasi Otomatis Portal Admin Desktop -->
