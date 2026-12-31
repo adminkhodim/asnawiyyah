@@ -174,7 +174,7 @@ export const SYARAT_RINGKAS = [
 export const FAQ_LIST = [
   {
     q: "Kapan pendaftaran PSB 2027/2028 dibuka dan sampai kapan?",
-    a: "Pendaftaran dibuka sampai kuota terpenuhi dan akan ditutup otomatis apabila kuota santri baru telah terpenuhi. Kami menyarankan calon wali santri mendaftar lebih awal.",
+    a: "Pendaftaran santri baru dibuka selama kuota masing-masing program masih tersedia dan akan ditutup sewaktu-waktu saat kapasitas sudah penuh, sehingga calon wali santri disarankan untuk mendaftar lebih awal.",
   },
   {
     q: "Program apa saja yang dibuka pada tahun ajaran 2027/2028?",
