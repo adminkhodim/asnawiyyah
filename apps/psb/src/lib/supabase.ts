@@ -14,6 +14,81 @@ function getSupabaseEnv() {
   return { url: url.replace(/\/$/, ""), key };
 }
 
+function normalizeMediaUrl(rawUrl: string): string {
+  const url = rawUrl.trim();
+  if (!url) return "";
+
+  // Google Drive -> lh3 direct CDN URL (sesuai standar desain.md)
+  const driveIdMatch =
+    url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+    url.match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
+    url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (
+    driveIdMatch &&
+    (url.includes("drive.google.com") ||
+      url.includes("docs.google.com") ||
+      url.includes("googleusercontent.com"))
+  ) {
+    return `https://lh3.googleusercontent.com/d/${driveIdMatch[1]}`;
+  }
+
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    return url;
+  }
+
+  // Relative path -> asnawiyyah.or.id
+  return `https://asnawiyyah.or.id/${url.replace(/^\/+/, "")}`;
+}
+
+/**
+ * Mengambil URL gambar Banner Slider #3 (Tab: #ppdb / PENERIMAAN SANTRI BARU)
+ * dari tabel `banner` Supabase untuk preview link share (Open Graph / WhatsApp).
+ */
+export async function fetchPsbBannerImage(): Promise<string> {
+  const fallback = "https://psb.asnawiyyah.or.id/assets/img/og-banner.jpg";
+  const env = getSupabaseEnv();
+  if (!env) return fallback;
+
+  try {
+    const res = await fetch(
+      `${env.url}/rest/v1/banner?status=eq.Aktif&order=urutan.asc`,
+      {
+        headers: {
+          apikey: env.key,
+          Authorization: `Bearer ${env.key}`,
+        },
+        next: { revalidate: 300 },
+      }
+    );
+    if (!res.ok) return fallback;
+    const list = await res.json();
+    if (!Array.isArray(list) || list.length === 0) return fallback;
+
+    const match =
+      list.find((item: Record<string, unknown>) => {
+        const target = String(
+          item.target_aksi || item.link_url || item.url || ""
+        ).toLowerCase();
+        const title = String(
+          item.nama_banner || item.judul || item.title || ""
+        ).toLowerCase();
+        return (
+          target.includes("ppdb") ||
+          title.includes("penerimaan santri baru") ||
+          title.includes("psb")
+        );
+      }) || list[2]; // fallback ke urutan ke-3 (#3)
+
+    const rawImg = String(
+      match?.gambar_url || match?.gambar || match?.image || ""
+    );
+    const normalized = normalizeMediaUrl(rawImg);
+    return normalized || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function fetchPublishedPrograms(): Promise<ProgramItem[]> {
   const env = getSupabaseEnv();
   if (!env) return DEFAULT_PROGRAMS;
