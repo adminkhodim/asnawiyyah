@@ -81,6 +81,36 @@ function doPost(e) {
       );
     }
 
+    if (action === "getPPDBWavesAdmin") {
+      const token = payload.token || (payload.data && payload.data.token) || null;
+      try {
+        verifySessionToken(token);
+      } catch (authErr) {
+        return createJsonResponse({ status: "error", message: authErr.message });
+      }
+      return createJsonResponse(getPPDBWavesData(false));
+    }
+
+    if (action === "savePPDBWave") {
+      const token = payload.token || (payload.data && payload.data.token) || null;
+      try {
+        verifySessionToken(token);
+      } catch (authErr) {
+        return createJsonResponse({ status: "error", message: authErr.message });
+      }
+      return createJsonResponse(savePPDBWave(payload.data || payload));
+    }
+
+    if (action === "deletePPDBWave") {
+      const token = payload.token || (payload.data && payload.data.token) || null;
+      try {
+        verifySessionToken(token);
+      } catch (authErr) {
+        return createJsonResponse({ status: "error", message: authErr.message });
+      }
+      return createJsonResponse(deletePPDBWave(payload.data || payload));
+    }
+
     if (action === "saveBerita") {
       const token = payload.token || (payload.data && payload.data.token) || null;
       var actor = null;
@@ -1125,6 +1155,10 @@ function doGet(e) {
       return createJsonResponse(
         getPengaturanData()
       );
+    }
+
+    if (action === "getPPDBWaves") {
+      return createJsonResponse(getPPDBWavesData(true));
     }
 
     if (action === "checkStatus") {

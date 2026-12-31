@@ -1,13 +1,89 @@
         // ==================== PPDB & PENDAFTARAN ====================
         const PPDB_PANITIA_WA = '628112787866';
         let currentPPDBReceipt = null;
+        let currentActivePPDBWave = null;
 
-        function formatPPDBRegNo(rawId) {
+        function formatPPDBRegNo(rawId, waveCode = '') {
             const year = new Date().getFullYear() || 2026;
             const digits = String(rawId || '').replace(/\D/g, '');
             const tail = digits.length >= 4 ? digits.slice(-4) : String(Math.floor(1000 + Math.random() * 9000));
-            return `PPDB-${year}-${tail}`;
+            const cleanCode = String(waveCode || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+            return cleanCode ? `PPDB-${year}-${cleanCode}-${tail}` : `PPDB-${year}-${tail}`;
         }
+
+        function formatRupiahSimple(num) {
+            const n = Number(num) || 0;
+            if (n <= 0) return 'Gratis';
+            return 'Rp ' + n.toLocaleString('id-ID');
+        }
+
+        async function loadActivePPDBWave() {
+            if (!isApiConfigured()) return;
+            const banner = document.getElementById('ppdb-wave-banner');
+            const badge = document.getElementById('ppdb-wave-status-badge');
+            const nameEl = document.getElementById('ppdb-wave-name');
+            const metaEl = document.getElementById('ppdb-wave-meta');
+            const quotaEl = document.getElementById('ppdb-wave-quota');
+            const closedNotice = document.getElementById('ppdb-closed-notice');
+            const closedReason = document.getElementById('ppdb-closed-reason');
+            const form = document.getElementById('ppdbForm');
+            const jalurSelect = document.getElementById('ppdb-jalur');
+
+            try {
+                const res = await apiGet('getPPDBWaves');
+                if (!res || res.status !== 'success') return;
+
+                const wave = res.activeWave || null;
+                currentActivePPDBWave = wave;
+                const isOpen = Boolean(res.isOpen && wave && wave.isOpen);
+
+                if (banner && wave) {
+                    banner.classList.remove('hidden');
+                    if (nameEl) nameEl.innerText = wave.nama || 'Gelombang Pendaftaran';
+                    const period = (wave.startDate || wave.endDate)
+                        ? `${wave.startDate || '-'} s.d. ${wave.endDate || '-'}`
+                        : 'Periode aktif';
+                    if (metaEl) metaEl.innerText = `${period} • Biaya: ${formatRupiahSimple(wave.biaya)}`;
+                    if (quotaEl) {
+                        quotaEl.innerText = wave.quotaTotal > 0
+                            ? `${wave.sisaKuota} / ${wave.quotaTotal}`
+                            : 'Tidak Dibatasi';
+                    }
+                    if (isOpen) {
+                        banner.className = 'rounded-2xl p-3.5 border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+                        if (badge) { badge.innerText = 'Dibuka'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-600 text-white'; }
+                    } else {
+                        banner.className = 'rounded-2xl p-3.5 border border-rose-200 bg-rose-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+                        if (badge) { badge.innerText = 'Ditutup'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-rose-600 text-white'; }
+                    }
+                }
+
+                if (isOpen) {
+                    if (closedNotice) closedNotice.classList.add('hidden');
+                    if (form) form.classList.remove('hidden');
+                    if (jalurSelect && Array.isArray(wave.tracks) && wave.tracks.length > 0) {
+                        jalurSelect.innerHTML = wave.tracks
+                            .map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`)
+                            .join('');
+                    }
+                } else {
+                    if (closedNotice) closedNotice.classList.remove('hidden');
+                    if (closedReason) {
+                        closedReason.innerText = (wave && wave.closedReason) || 'Belum ada gelombang pendaftaran aktif saat ini.';
+                    }
+                    if (form) form.classList.add('hidden');
+                }
+            } catch (err) {
+                console.warn('Gagal memuat gelombang PPDB:', err);
+            }
+        }
+        window.loadActivePPDBWave = loadActivePPDBWave;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('ppdb-wave-banner')) {
+                loadActivePPDBWave();
+            }
+        });
 
         function setPPDBStep(step) {
             const s1 = document.getElementById('ppdb-step-1');
@@ -407,6 +483,7 @@
             const wali = document.getElementById('ppdb-wali').value.trim();
             const whatsapp = document.getElementById('ppdb-whatsapp').value.trim();
             const program = document.getElementById('ppdb-program').value.trim();
+            const jalur = (document.getElementById('ppdb-jalur')?.value || 'Reguler').trim();
 
             const fileKK = document.getElementById('ppdb-dok-kk')?.files?.[0] || null;
             const fileAkta = document.getElementById('ppdb-dok-akta')?.files?.[0] || null;
@@ -447,6 +524,7 @@
                     wali,
                     whatsapp,
                     program,
+                    jalur,
                     files: {
                         kk: kkData,
                         akta: aktaData,
@@ -456,7 +534,8 @@
                 });
 
                 if (response && response.status === "success") {
-                    const regNo = formatPPDBRegNo(response.id);
+                    const waveCode = response.waveCode || (currentActivePPDBWave && currentActivePPDBWave.kode) || '';
+                    const regNo = formatPPDBRegNo(response.id, waveCode);
                     const tanggal = new Date().toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'long',
@@ -481,6 +560,9 @@
                     document.getElementById('ppdbForm').reset();
                     resetPPDBFileLabels();
                     renderPPDBReceiptCard(receipt);
+                } else if (response && response.status === "closed") {
+                    showToast("⚠️ " + (response.message || "Pendaftaran sedang ditutup."));
+                    loadActivePPDBWave();
                 } else if (response && response.status === "duplicate") {
                     showToast("⚠️ " + response.message);
                 } else {

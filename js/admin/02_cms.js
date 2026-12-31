@@ -18,6 +18,149 @@
         // ==================== DASHBOARD ADMIN: MANAJEMEN DATA PPDB ====================
         let mockPPDBData = [];
         let filteredPPDBData = [];
+        let mockPPDBWaves = [];
+
+        async function loadAdminPPDBWaves() {
+            if (!isApiConfigured()) return;
+            try {
+                const res = await apiPost('getPPDBWavesAdmin');
+                if (res && res.status === 'success' && Array.isArray(res.data)) {
+                    mockPPDBWaves = res.data;
+                }
+                renderAdminPPDBWaves();
+                populateAdminPPDBWaveFilter();
+            } catch (err) {
+                console.warn('Gagal memuat gelombang PPDB admin:', err);
+            }
+        }
+        window.loadAdminPPDBWaves = loadAdminPPDBWaves;
+
+        function populateAdminPPDBWaveFilter() {
+            const sel = document.getElementById('admin-ppdb-filter-wave');
+            if (!sel) return;
+            const prev = sel.value || 'ALL';
+            sel.innerHTML = `<option value="ALL">Semua Gelombang</option>` + mockPPDBWaves
+                .map(w => `<option value="${escapeHtml(w.kode)}">${escapeHtml(w.kode)} — ${escapeHtml(w.nama)}</option>`)
+                .join('');
+            if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+        }
+
+        function renderAdminPPDBWaves() {
+            const container = document.getElementById('admin-ppdb-waves-list');
+            if (!container) return;
+            if (!Array.isArray(mockPPDBWaves) || mockPPDBWaves.length === 0) {
+                container.innerHTML = `<div class="text-slate-400 text-[11px] py-2 col-span-full">Belum ada gelombang pendaftaran. Klik "Tambah Gelombang" untuk memulai.</div>`;
+                return;
+            }
+            container.innerHTML = mockPPDBWaves.map((w, idx) => {
+                const openBadge = w.isOpen
+                    ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-100 text-emerald-800">Dibuka</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-rose-100 text-rose-700">Ditutup</span>`;
+                const quotaText = w.quotaTotal > 0 ? `${w.terisi || 0} / ${w.quotaTotal} terisi (sisa ${w.sisaKuota})` : `${w.terisi || 0} pendaftar (tanpa batas)`;
+                const tracksText = Array.isArray(w.tracks) ? w.tracks.join(', ') : (w.tracks || 'Reguler');
+                const feeText = Number(w.biaya) > 0 ? 'Rp ' + Number(w.biaya).toLocaleString('id-ID') : 'Gratis';
+                return `
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#1c2836] border border-slate-200 dark:border-[#253447] flex flex-col gap-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${openBadge}
+                                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${escapeHtml(w.kode)}</span>
+                                </div>
+                                <h4 class="font-bold text-slate-800 dark:text-slate-100 mt-1 truncate">${escapeHtml(w.nama)}</h4>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="editAdminPPDBWave(${idx})" class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 flex items-center justify-center" title="Edit Gelombang"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                                <button type="button" onclick="deleteAdminPPDBWave('${escapeHtml(w.id)}')" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 flex items-center justify-center" title="Hapus Gelombang"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                            </div>
+                        </div>
+                        <div class="text-[10px] text-slate-500 space-y-0.5">
+                            <div><i class="fa-regular fa-calendar mr-1"></i> ${escapeHtml(w.startDate || '-')} s.d. ${escapeHtml(w.endDate || '-')}</div>
+                            <div><i class="fa-solid fa-users mr-1"></i> Kuota: <strong>${escapeHtml(quotaText)}</strong> • Biaya: <strong>${feeText}</strong></div>
+                            <div><i class="fa-solid fa-route mr-1"></i> Jalur: ${escapeHtml(tracksText)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleAdminPPDBWaveForm(forceShow = null) {
+            const wrap = document.getElementById('admin-ppdb-wave-form-wrap');
+            if (!wrap) return;
+            const willShow = forceShow !== null ? forceShow : wrap.classList.contains('hidden');
+            wrap.classList.toggle('hidden', !willShow);
+            if (!willShow) {
+                const form = document.getElementById('adminPPDBWaveForm');
+                if (form) form.reset();
+                const idInput = document.getElementById('ppdb-wave-id');
+                if (idInput) idInput.value = '';
+            }
+        }
+        window.toggleAdminPPDBWaveForm = toggleAdminPPDBWaveForm;
+
+        function editAdminPPDBWave(idx) {
+            const w = mockPPDBWaves[idx];
+            if (!w) return;
+            document.getElementById('ppdb-wave-id').value = w.id || '';
+            document.getElementById('ppdb-wave-input-nama').value = w.nama || '';
+            document.getElementById('ppdb-wave-input-kode').value = w.kode || '';
+            document.getElementById('ppdb-wave-input-status').value = w.status || 'Aktif';
+            document.getElementById('ppdb-wave-input-start').value = w.startDate || '';
+            document.getElementById('ppdb-wave-input-end').value = w.endDate || '';
+            document.getElementById('ppdb-wave-input-quota').value = w.quotaTotal || 0;
+            document.getElementById('ppdb-wave-input-biaya').value = w.biaya || 0;
+            document.getElementById('ppdb-wave-input-tracks').value = Array.isArray(w.tracks) ? w.tracks.join(',') : (w.tracks || 'Reguler');
+            toggleAdminPPDBWaveForm(true);
+        }
+        window.editAdminPPDBWave = editAdminPPDBWave;
+
+        async function saveAdminPPDBWave(event) {
+            event.preventDefault();
+            const btn = document.getElementById('ppdb-wave-save-btn');
+            if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
+            try {
+                const payload = {
+                    id: document.getElementById('ppdb-wave-id').value.trim(),
+                    nama: document.getElementById('ppdb-wave-input-nama').value.trim(),
+                    kode: document.getElementById('ppdb-wave-input-kode').value.trim().toUpperCase(),
+                    status: document.getElementById('ppdb-wave-input-status').value,
+                    startDate: document.getElementById('ppdb-wave-input-start').value,
+                    endDate: document.getElementById('ppdb-wave-input-end').value,
+                    quotaTotal: Number(document.getElementById('ppdb-wave-input-quota').value) || 0,
+                    biaya: Number(document.getElementById('ppdb-wave-input-biaya').value) || 0,
+                    tracks: document.getElementById('ppdb-wave-input-tracks').value.trim()
+                };
+                const res = await apiPost('savePPDBWave', payload);
+                if (res && (res.status === 'success' || res.success)) {
+                    showToast('✅ ' + (res.message || 'Gelombang berhasil disimpan!'));
+                    toggleAdminPPDBWaveForm(false);
+                    await loadAdminPPDBWaves();
+                } else {
+                    showToast('❌ ' + ((res && res.message) || 'Gagal menyimpan gelombang.'));
+                }
+            } catch (err) {
+                showToast('❌ ' + err.message);
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerText = 'Simpan'; }
+            }
+        }
+        window.saveAdminPPDBWave = saveAdminPPDBWave;
+
+        async function deleteAdminPPDBWave(id) {
+            if (!confirm('Hapus gelombang pendaftaran ini?')) return;
+            try {
+                const res = await apiPost('deletePPDBWave', { id });
+                if (res && (res.status === 'success' || res.success)) {
+                    showToast('✅ ' + (res.message || 'Gelombang dihapus.'));
+                    await loadAdminPPDBWaves();
+                } else {
+                    showToast('❌ ' + ((res && res.message) || 'Gagal menghapus gelombang.'));
+                }
+            } catch (err) {
+                showToast('❌ ' + err.message);
+            }
+        }
+        window.deleteAdminPPDBWave = deleteAdminPPDBWave;
 
         async function loadAdminPPDBData() {
             if (!isApiConfigured()) {
@@ -26,7 +169,10 @@
             }
 
             try {
-                const response = await apiPost("getPPDB");
+                const [response] = await Promise.all([
+                    apiPost("getPPDB"),
+                    loadAdminPPDBWaves()
+                ]);
                 if (response && response.status === "success" && Array.isArray(response.data)) {
                     mockPPDBData = response.data;
                 } else if (Array.isArray(response)) {
@@ -737,6 +883,8 @@
             const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
             const statusFilter = document.getElementById('admin-ppdb-filter-status');
             const selectedStatus = statusFilter ? statusFilter.value : "ALL";
+            const waveFilter = document.getElementById('admin-ppdb-filter-wave');
+            const selectedWave = waveFilter ? waveFilter.value : "ALL";
 
             filteredPPDBData = mockPPDBData.filter(item => {
                 const matchesSearch = !query ||
@@ -749,7 +897,10 @@
                 const matchesStatus = selectedStatus === "ALL" ||
                     itemStatus.toLowerCase() === selectedStatus.toLowerCase();
 
-                return matchesSearch && matchesStatus;
+                const matchesWave = selectedWave === "ALL" ||
+                    String(item.wave_code || "").toUpperCase() === selectedWave.toUpperCase();
+
+                return matchesSearch && matchesStatus && matchesWave;
             });
 
             renderAdminPPDBList();
@@ -908,7 +1059,8 @@
             document.getElementById('modal-ppdb-nama').innerText = item.nama || '-';
             document.getElementById('modal-ppdb-nisn').innerText = item.nisn || '-';
             document.getElementById('modal-ppdb-wali').innerText = item.wali || '-';
-            document.getElementById('modal-ppdb-program').innerText = item.program || '-';
+            const programExtra = [item.program || '-', item.jalur ? `(${item.jalur})` : '', item.wave_code ? `[${item.wave_code}]` : ''].filter(Boolean).join(' ');
+            document.getElementById('modal-ppdb-program').innerText = programExtra;
             document.getElementById('modal-ppdb-whatsapp').innerText = item.whatsapp || '-';
             document.getElementById('modal-ppdb-tanggal').innerText = item.tanggalDaftar || '-';
 

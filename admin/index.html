@@ -3410,6 +3410,73 @@
                                     </div>
                                 </div>
 
+                                <!-- KELOLA GELOMBANG PENDAFTARAN (TAHAP 1) -->
+                                <section class="bg-white dark:bg-[#15202d] p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-[#253447] space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <h3 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                                                <i class="fa-solid fa-layer-group text-emerald-600"></i> Gelombang Pendaftaran &amp; Kuota
+                                            </h3>
+                                            <p class="text-[11px] text-slate-400">Atur periode buka/tutup otomatis, kuota, jalur, dan biaya pendaftaran.</p>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button type="button" onclick="toggleAdminPPDBWaveForm()"
+                                                class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                                                <i class="fa-solid fa-plus text-[10px]"></i><span>Tambah Gelombang</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div id="admin-ppdb-wave-form-wrap" class="hidden p-3.5 rounded-xl bg-slate-50 dark:bg-[#1c2836] border border-slate-200 dark:border-[#253447]">
+                                        <form id="adminPPDBWaveForm" onsubmit="saveAdminPPDBWave(event)" class="grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs">
+                                            <input type="hidden" id="ppdb-wave-id">
+                                            <div class="md:col-span-2">
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama Gelombang *</label>
+                                                <input type="text" id="ppdb-wave-input-nama" required placeholder="Contoh: Gelombang 1 — TA 2026/2027" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d]">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kode *</label>
+                                                <input type="text" id="ppdb-wave-input-kode" required placeholder="G1" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d] uppercase">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status</label>
+                                                <select id="ppdb-wave-input-status" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d]">
+                                                    <option value="Aktif">Aktif</option>
+                                                    <option value="Nonaktif">Nonaktif</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tanggal Mulai</label>
+                                                <input type="date" id="ppdb-wave-input-start" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d]">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tanggal Selesai</label>
+                                                <input type="date" id="ppdb-wave-input-end" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d]">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kuota Total (0=Bebas)</label>
+                                                <input type="number" min="0" id="ppdb-wave-input-quota" value="100" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d]">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Biaya Daftar (Rp)</label>
+                                                <input type="number" min="0" id="ppdb-wave-input-biaya" value="0" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d]">
+                                            </div>
+                                            <div class="md:col-span-3">
+                                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jalur (pisahkan dengan koma)</label>
+                                                <input type="text" id="ppdb-wave-input-tracks" value="Reguler,Tahfidz,Prestasi" placeholder="Reguler,Tahfidz,Prestasi" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#253447] bg-white dark:bg-[#15202d]">
+                                            </div>
+                                            <div class="flex items-end gap-2">
+                                                <button type="submit" id="ppdb-wave-save-btn" class="flex-1 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold transition">Simpan</button>
+                                                <button type="button" onclick="toggleAdminPPDBWaveForm(false)" class="py-2 px-3 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-bold">Batal</button>
+                                            </div>
+                                        </form>
+                                    </div>
+
+                                    <div id="admin-ppdb-waves-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                                        <div class="text-slate-400 text-[11px] py-2">Memuat daftar gelombang...</div>
+                                    </div>
+                                </section>
+
                                 <!-- FITUR SEARCH & FILTER -->
                                 <div
                                     class="bg-white dark:bg-[#15202d] p-3.5 md:p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-[#253447] flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between animate-fade-in-up stagger-6">
@@ -3421,6 +3488,10 @@
                                             class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#253447] text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 dark:bg-[#1c2836] dark:text-slate-100 focus:bg-white dark:focus:bg-[#15202d] transition">
                                     </div>
                                     <div class="flex items-center space-x-2">
+                                        <select id="admin-ppdb-filter-wave" onchange="filterAdminPPDBList()"
+                                            class="px-3 py-2 rounded-xl border border-slate-200 dark:border-[#253447] text-xs font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 dark:bg-[#1c2836] dark:text-slate-100 focus:bg-white dark:focus:bg-[#15202d] transition">
+                                            <option value="ALL">Semua Gelombang</option>
+                                        </select>
                                         <select id="admin-ppdb-filter-status" onchange="filterAdminPPDBList()"
                                             class="px-3 py-2 rounded-xl border border-slate-200 dark:border-[#253447] text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50 dark:bg-[#1c2836] dark:text-slate-100 focus:bg-white dark:focus:bg-[#15202d] transition">
                                             <option value="ALL">Semua Status</option>
@@ -14985,7 +15056,7 @@
     <script src="js/perpulangan.js?v=66"></script>
     <script src="js/kedisiplinan.js?v=1"></script>
     <script src="js/panduan.js?v=2"></script>
-    <script src="js/admin.js?v=127"></script>
+    <script src="js/admin.js?v=128"></script>
     <script src="js/main.js?v=125"></script>
 
     <!-- Inisialisasi Otomatis Portal Admin Desktop -->
