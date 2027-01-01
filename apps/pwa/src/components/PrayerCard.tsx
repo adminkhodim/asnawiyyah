@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Clock, MapPin, ChevronRight } from "lucide-react";
+import { Calendar, MapPin, Moon } from "lucide-react";
 
 interface PrayerTimes {
   Subuh: string;
@@ -13,18 +13,17 @@ interface PrayerTimes {
 }
 
 const DEFAULT_PRAYER_TIMES: PrayerTimes = {
-  Subuh: "04:10",
+  Subuh: "04:02",
   Zuhur: "11:43",
-  Asar: "15:08",
+  Asar: "15:10",
   Magrib: "17:58",
-  Isya: "19:13",
+  Isya: "19:15",
 };
 
 const PASARAN = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"] as const;
-const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] as const;
+const HARI = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] as const;
 
 function getJavaneseDay(date: Date): string {
-  // Reference: 1 Jan 1970 (UTC) was Thursday Wage (index 3)
   const utcDays = Math.floor(
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000
   );
@@ -98,7 +97,6 @@ export function PrayerCard() {
     const mm = String(today.getMonth() + 1).padStart(2, "0");
     const yyyy = today.getFullYear();
 
-    // Kab. Demak coordinates, method 20 (Kemenag RI)
     fetch(
       `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=-6.8944&longitude=110.6383&method=20`
     )
@@ -128,46 +126,38 @@ export function PrayerCard() {
     <Link
       href="/ibadah"
       aria-label="Buka Portal Ibadah Jadwal Sholat"
-      className="block rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-green-800 p-4 text-white shadow-sm transition active:scale-[0.99]"
+      className="flex items-stretch justify-between gap-2 rounded-2xl bg-gradient-to-br from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25] px-3.5 py-3 text-white shadow-sm transition active:scale-[0.99]"
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="space-y-0.5">
-          <div className="flex items-center gap-1 text-[11px] font-medium text-emerald-100">
-            <MapPin className="h-3.5 w-3.5" />
-            <span>Kab. Demak, Jawa Tengah</span>
-          </div>
-          {now && (
-            <span className="inline-block rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold tracking-wide text-amber-200">
-              {getJavaneseDay(now)}
-            </span>
-          )}
+      <div className="flex min-w-0 flex-col justify-between gap-1.5">
+        <div className="flex items-center gap-1 text-[11px] font-bold">
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#facc15]" />
+          <span className="truncate">Kab. Demak, Jawa Tengah</span>
         </div>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15">
-          <Clock className="h-4 w-4" />
-        </span>
-      </div>
-
-      <div className="mt-3 flex items-end justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-medium text-emerald-100">
-            Waktu Sholat Berikutnya
-          </p>
-          <p className="text-xl font-extrabold tracking-tight">
-            {next ? `${next.name} ${next.timeStr} WIB` : "Memuat jadwal..."}
-          </p>
-        </div>
-        {next && (
-          <div className="rounded-xl bg-black/20 px-2.5 py-1.5 text-right font-mono text-sm font-bold tracking-wider text-amber-200">
-            {formatCountdown(next.diffMs)}
-          </div>
+        {now && (
+          <span className="inline-block w-fit rounded-md bg-black/25 px-2 py-0.5 text-[10px] font-bold text-white/95">
+            {getJavaneseDay(now)}
+          </span>
         )}
+        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-100">
+          <Calendar className="h-3 w-3 shrink-0" />
+          <span>{now ? getGregorianDate(now) : "—"}</span>
+        </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2.5 text-[11px] text-emerald-50">
-        <span>
-          {now ? `${getGregorianDate(now)} • ${getHijriDate(now)}` : "—"}
-        </span>
-        <ChevronRight className="h-4 w-4 shrink-0" />
+      <div className="flex shrink-0 flex-col items-end justify-between gap-1.5 text-right">
+        <div className="text-[11px] font-bold">
+          <span className="text-emerald-100">{next ? next.name : "Zuhur"} </span>
+          <span className="text-[#facc15]">
+            {next ? `${next.timeStr} WIB` : "11:43 WIB"}
+          </span>
+        </div>
+        <div className="rounded-md bg-black/25 px-2 py-0.5 font-mono text-[11px] font-extrabold tracking-wider text-white">
+          {next ? formatCountdown(next.diffMs) : "00:00:00"}
+        </div>
+        <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100">
+          <Moon className="h-3 w-3 shrink-0 text-[#facc15]" />
+          <span>{now ? getHijriDate(now) : "—"}</span>
+        </div>
       </div>
     </Link>
   );

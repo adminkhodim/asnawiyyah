@@ -22,7 +22,7 @@ const DEFAULT_SLIDES: SlideItem[] = [
     id: "default-2",
     tag: "PSB 2027/2028",
     title: "Penerimaan Santri Baru",
-    subtitle: "Informasi pendaftaran santri baru tersedia di psb.asnawiyyah.or.id",
+    subtitle: "Informasi pendaftaran tersedia di psb.asnawiyyah.or.id",
     url: "https://psb.asnawiyyah.or.id",
   },
 ];
@@ -78,8 +78,8 @@ export function BannerCarousel() {
   const hasValidImage = Boolean(current.image && !brokenImages[current.id]);
 
   const slideContent = (
-    <div className="relative h-36 w-full overflow-hidden rounded-2xl bg-gradient-to-r from-[#0d3b23] via-[#114a2c] to-[#0a2e1b] shadow-sm">
-      {hasValidImage && (
+    <div className="relative aspect-[3/1] w-full overflow-hidden rounded-2xl bg-gradient-to-r from-[#0d3b23] via-[#114a2c] to-[#0a2e1b] shadow-xs">
+      {hasValidImage ? (
         <img
           src={current.image}
           alt={current.title}
@@ -89,26 +89,19 @@ export function BannerCarousel() {
           }
           className="h-full w-full object-cover"
         />
+      ) : (
+        <div className="flex h-full w-full flex-col justify-center px-5 text-white">
+          <span className="mb-1 inline-block w-fit rounded-full bg-[#facc15] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-emerald-950">
+            {current.tag}
+          </span>
+          <p className="line-clamp-1 text-base font-extrabold">{current.title}</p>
+          {current.subtitle && (
+            <p className="line-clamp-1 text-[11px] text-emerald-100">
+              {current.subtitle}
+            </p>
+          )}
+        </div>
       )}
-      <div
-        className={`absolute inset-0 flex flex-col justify-end p-4 ${
-          hasValidImage
-            ? "bg-gradient-to-t from-black/75 via-black/25 to-transparent"
-            : ""
-        }`}
-      >
-        <span className="mb-1 inline-block w-fit rounded-full bg-amber-400/95 px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-emerald-950">
-          {current.tag}
-        </span>
-        <p className="line-clamp-1 text-sm font-extrabold text-white">
-          {current.title}
-        </p>
-        {current.subtitle && (
-          <p className="line-clamp-1 text-[11px] text-emerald-50/90">
-            {current.subtitle}
-          </p>
-        )}
-      </div>
     </div>
   );
 
@@ -137,7 +130,7 @@ export function BannerCarousel() {
               onClick={() => setActiveIndex(idx)}
               className={`h-1.5 rounded-full transition-all ${
                 idx === activeIndex
-                  ? "w-5 bg-emerald-600"
+                  ? "w-4 bg-[#0f7a46]"
                   : "w-1.5 bg-slate-300 hover:bg-slate-400"
               }`}
             />

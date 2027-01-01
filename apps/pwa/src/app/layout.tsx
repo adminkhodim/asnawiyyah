@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#059669",
+  themeColor: "#0f5c35",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -47,11 +47,11 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakarta.variable} ${amiri.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-100 font-sans text-slate-900">
+      <body className="min-h-full bg-[#e9eff2] font-sans text-slate-900">
         <SwRegister />
-        <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-slate-50 shadow-sm">
+        <div className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-[#f4f7f8] shadow-[0_0_24px_rgba(15,23,42,0.08)]">
           <PwaHeader />
-          <main className="flex-1 overflow-y-auto px-4 pb-24 pt-4">
+          <main className="flex-1 overflow-y-auto px-3.5 pb-24 pt-3">
             {children}
           </main>
           <BottomNav />

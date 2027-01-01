@@ -3,283 +3,333 @@
 import { useEffect, useState } from "react";
 import {
   Bell,
+  Briefcase,
+  ChevronDown,
+  ChevronRight,
   Download,
-  ExternalLink,
-  Globe,
+  Lock,
   RefreshCw,
-  ShieldCheck,
-  Smartphone,
-  Wifi,
-  WifiOff,
-  ClipboardList,
+  Sun,
+  Volume2,
 } from "lucide-react";
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+interface MiniTime {
+  label: string;
+  time: string;
 }
 
-const PORTAL_LINKS = [
-  {
-    label: "Web Publik",
-    desc: "www.asnawiyyah.or.id",
-    href: "https://www.asnawiyyah.or.id",
-    icon: Globe,
-  },
-  {
-    label: "Portal PSB 2027/2028",
-    desc: "psb.asnawiyyah.or.id",
-    href: "https://psb.asnawiyyah.or.id",
-    icon: ClipboardList,
-  },
-  {
-    label: "Portal Admin & Asatidz",
-    desc: "admin.asnawiyyah.or.id",
-    href: "https://admin.asnawiyyah.or.id",
-    icon: ShieldCheck,
-  },
-] as const;
+const DEFAULT_MINI_TIMES: MiniTime[] = [
+  { label: "Subuh", time: "04:02" },
+  { label: "Dzuhur", time: "11:43" },
+  { label: "Ashar", time: "15:10" },
+  { label: "Maghrib", time: "17:58" },
+  { label: "Isya", time: "19:15" },
+];
 
 export default function PengaturanPage() {
-  const [online, setOnline] = useState(true);
-  const [installPrompt, setInstallPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-  const [installMessage, setInstallMessage] = useState<string>("");
-  const [cacheMessage, setCacheMessage] = useState<string>("");
-  const [notifStatus, setNotifStatus] = useState<string>("default");
+  const [portalOpen, setPortalOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+  const [azanEnabled, setAzanEnabled] = useState(true);
+  const [location, setLocation] = useState("Kab. Demak (PPTQ Asnawiyyah)");
+  const [azanRegular, setAzanRegular] = useState("Makkah Al-Mukarramah");
+  const [azanSubuh, setAzanSubuh] = useState("Subuh Abu Hazim (Tatswib Subuh)");
+  const [times, setTimes] = useState<MiniTime[]>(DEFAULT_MINI_TIMES);
+  const [cacheMsg, setCacheMsg] = useState("");
+  const [azanMsg, setAzanMsg] = useState("");
 
   useEffect(() => {
-    setOnline(navigator.onLine);
-    const onOnline = () => setOnline(true);
-    const onOffline = () => setOnline(false);
-    window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
+    let mounted = true;
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, "0");
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const yyyy = today.getFullYear();
 
-    if ("Notification" in window) {
-      setNotifStatus(Notification.permission);
-    }
-
-    const onBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setInstallPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    fetch(
+      `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=-6.8944&longitude=110.6383&method=20`
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        const t = json?.data?.timings;
+        if (!mounted || !t) return;
+        const clean = (v: string, f: string) =>
+          String(v || "").split(" ")[0] || f;
+        setTimes([
+          { label: "Subuh", time: clean(t.Fajr, "04:02") },
+          { label: "Dzuhur", time: clean(t.Dhuhr, "11:43") },
+          { label: "Ashar", time: clean(t.Asr, "15:10") },
+          { label: "Maghrib", time: clean(t.Maghrib, "17:58") },
+          { label: "Isya", time: clean(t.Isha, "19:15") },
+        ]);
+      })
+      .catch(() => {});
 
     return () => {
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
-      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      mounted = false;
     };
   }, []);
-
-  async function handleInstall() {
-    if (!installPrompt) {
-      setInstallMessage(
-        "Untuk memasang: di Android Chrome pilih menu (⋮) → Tambahkan ke layar utama; di iPhone Safari pilih Bagikan → Tambah ke Layar Utama."
-      );
-      return;
-    }
-    await installPrompt.prompt();
-    const choice = await installPrompt.userChoice;
-    setInstallMessage(
-      choice.outcome === "accepted"
-        ? "Aplikasi sedang dipasang ke layar utama."
-        : "Instalasi dibatalkan."
-    );
-    setInstallPrompt(null);
-  }
-
-  async function handleRequestNotif() {
-    if (!("Notification" in window)) {
-      setNotifStatus("unsupported");
-      return;
-    }
-    const result = await Notification.requestPermission();
-    setNotifStatus(result);
-  }
 
   async function handleClearCache() {
     try {
       if ("caches" in window) {
         const keys = await caches.keys();
-        await Promise.all(keys.map((key) => caches.delete(key)));
+        await Promise.all(keys.map((k) => caches.delete(k)));
       }
-      if ("serviceWorker" in navigator) {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map((r) => r.update()));
-      }
-      setCacheMessage("Cache offline berhasil dibersihkan.");
+      setCacheMsg("Cache offline berhasil dibersihkan.");
     } catch {
-      setCacheMessage("Gagal membersihkan cache offline.");
+      setCacheMsg("Gagal membersihkan cache.");
     }
-    setTimeout(() => setCacheMessage(""), 3000);
+    setTimeout(() => setCacheMsg(""), 2500);
   }
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-green-800 p-4 text-white shadow-sm">
-        <div className="flex items-center gap-3">
-          <img
-            src="/assets/img/logo-asnawiyyah.jpg"
-            alt="Logo PPTQ Asnawiyyah"
-            className="h-12 w-12 rounded-2xl border border-white/30 object-cover"
-          />
-          <div className="min-w-0 flex-1">
-            <h1 className="text-base font-extrabold tracking-tight">
-              PPTQ Asnawiyyah
-            </h1>
-            <p className="text-[11px] text-emerald-100">
-              Aplikasi Mobile Santri &amp; Wali (PWA)
-            </p>
-            <div className="mt-1 flex items-center gap-2 text-[10px] font-bold">
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-amber-200">
-                v3.0.0-next
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2 py-0.5">
-                {online ? (
-                  <>
-                    <Wifi className="h-3 w-3 text-emerald-300" />
-                    Online
-                  </>
-                ) : (
-                  <>
-                    <WifiOff className="h-3 w-3 text-amber-300" />
-                    Offline
-                  </>
-                )}
+    <div className="space-y-3.5">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-xs">
+        <button
+          type="button"
+          onClick={() => setPortalOpen((o) => !o)}
+          className="flex w-full items-center justify-between px-4 py-3 text-left"
+        >
+          <span className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
+            <Lock className="h-3.5 w-3.5 text-[#0f7a46]" />
+            <Briefcase className="h-3.5 w-3.5 text-amber-500" />
+            <span>Pintu Akses Resmi</span>
+          </span>
+          {portalOpen ? (
+            <ChevronDown className="h-4 w-4 text-slate-400" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-slate-400" />
+          )}
+        </button>
+
+        {portalOpen && (
+          <div className="space-y-2 border-t border-slate-100 bg-slate-50/70 px-4 py-3 text-xs">
+            <a
+              href="https://admin.asnawiyyah.or.id"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 font-bold text-slate-800"
+            >
+              <span>Portal Admin &amp; Asatidz</span>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            </a>
+            <a
+              href="https://psb.asnawiyyah.or.id"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 font-bold text-slate-800"
+            >
+              <span>Portal PSB 2027/2028</span>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            </a>
+            <a
+              href="https://www.asnawiyyah.or.id"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 font-bold text-slate-800"
+            >
+              <span>Website Publik</span>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            </a>
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleClearCache}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-slate-600"
+              >
+                <RefreshCw className="h-3 w-3" />
+                <span>Bersihkan Cache</span>
+              </button>
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0f7a46]">
+                <Download className="h-3 w-3" />
+                PWA Siap Pasang
               </span>
             </div>
+            {cacheMsg && (
+              <p className="text-[10px] font-semibold text-[#0f7a46]">
+                {cacheMsg}
+              </p>
+            )}
           </div>
-        </div>
+        )}
       </div>
 
-      <section className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-        <div className="p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <Smartphone className="h-4.5 w-4.5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-slate-900">
-                  Pasang Aplikasi (PWA)
-                </p>
-                <p className="text-[11px] text-slate-500">
-                  Akses lebih cepat dari layar utama HP
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleInstall}
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-800"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Pasang</span>
-            </button>
-          </div>
-          {installMessage && (
-            <p className="mt-2.5 rounded-xl bg-emerald-50 p-2.5 text-[11px] leading-relaxed text-emerald-800">
-              {installMessage}
-            </p>
-          )}
-        </div>
-
-        <div className="flex items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-              <Bell className="h-4.5 w-4.5" />
+      <section className="space-y-2.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
+        <h2 className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+          <span className="h-3 w-1 rounded-full bg-[#0f7a46]" />
+          <span>Tampilan Aplikasi</span>
+        </h2>
+        <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
+              <Sun className="h-4 w-4" />
             </span>
-            <div>
-              <p className="text-xs font-extrabold text-slate-900">
-                Notifikasi Perangkat
+            <div className="leading-tight">
+              <p className="text-xs font-extrabold text-slate-800">
+                Mode Tampilan
               </p>
-              <p className="text-[11px] text-slate-500">
-                Status:{" "}
-                <strong className="text-slate-700">
-                  {notifStatus === "granted"
-                    ? "Diizinkan"
-                    : notifStatus === "denied"
-                      ? "Ditolak"
-                      : notifStatus === "unsupported"
-                        ? "Tidak didukung"
-                        : "Belum aktif"}
-                </strong>
+              <p className="text-[10px] text-slate-500">
+                {darkMode ? "Mode Gelap (Dark)" : "Mode Terang (Light)"}
               </p>
             </div>
           </div>
-          {notifStatus !== "granted" && notifStatus !== "unsupported" && (
-            <button
-              type="button"
-              onClick={handleRequestNotif}
-              className="shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50"
-            >
-              Aktifkan
-            </button>
-          )}
-        </div>
-
-        <div className="p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
-                <RefreshCw className="h-4.5 w-4.5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-slate-900">
-                  Cache Offline
-                </p>
-                <p className="text-[11px] text-slate-500">
-                  Muat ulang aset &amp; data bacaan terbaru
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleClearCache}
-              className="shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50"
-            >
-              Bersihkan
-            </button>
-          </div>
-          {cacheMessage && (
-            <p className="mt-2.5 rounded-xl bg-sky-50 p-2.5 text-[11px] text-sky-800">
-              {cacheMessage}
-            </p>
-          )}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={darkMode}
+            onClick={() => setDarkMode((d) => !d)}
+            className={`relative h-6 w-11 rounded-full transition ${
+              darkMode ? "bg-[#0f7a46]" : "bg-slate-200"
+            }`}
+          >
+            <span
+              className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
+                darkMode ? "left-[22px]" : "left-0.5"
+              }`}
+            />
+          </button>
         </div>
       </section>
 
-      <section className="space-y-2 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
-        <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-          Ekosistem Portal Asnawiyyah
+      <section className="space-y-2.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
+        <h2 className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+          <span className="h-3 w-1 rounded-full bg-[#0f7a46]" />
+          <span>Lokasi &amp; Jadwal Shalat</span>
         </h2>
-        <div className="divide-y divide-slate-100">
-          {PORTAL_LINKS.map(({ label, desc, href, icon: Icon }) => (
-            <a
-              key={href}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-0"
+        <div>
+          <label className="mb-1 block text-[9px] font-bold uppercase tracking-wider text-slate-400">
+            Pilih Kota / Kab. Lokasi Anda
+          </label>
+          <select
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:border-[#0f7a46]"
+          >
+            <option>Kab. Demak (PPTQ Asnawiyyah)</option>
+            <option>Kota Semarang</option>
+            <option>Kab. Kudus</option>
+            <option>Kab. Jepara</option>
+            <option>Kab. Grobogan</option>
+          </select>
+        </div>
+        <div className="grid grid-cols-5 gap-1.5 pt-1">
+          {times.map((t, idx) => (
+            <div
+              key={t.label}
+              className={`rounded-xl px-1 py-2 text-center ${
+                idx === 0
+                  ? "border border-emerald-200 bg-[#e6f6ee] text-[#0f5c35]"
+                  : "border border-slate-100 bg-slate-50 text-slate-700"
+              }`}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
-                <Icon className="h-4 w-4" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-extrabold text-slate-900">{label}</p>
-                <p className="text-[11px] text-slate-500">{desc}</p>
-              </div>
-              <ExternalLink className="h-4 w-4 shrink-0 text-slate-400" />
-            </a>
+              <p className="text-[9px] font-semibold text-slate-500">
+                {t.label}
+              </p>
+              <p className="mt-0.5 font-mono text-[10px] font-extrabold">
+                {t.time}
+              </p>
+            </div>
           ))}
         </div>
       </section>
 
-      <p className="px-1 text-center text-[10px] leading-relaxed text-slate-400">
-        Login Santri/Wali &amp; pengajuan/approval izin akan dihubungkan pada
-        tahap integrasi autentikasi berikutnya.
-      </p>
+      <section className="space-y-3 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
+        <h2 className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+          <span className="h-3 w-1 rounded-full bg-[#0f7a46]" />
+          <span>Notifikasi</span>
+        </h2>
+
+        <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+              <Bell className="h-4 w-4" />
+            </span>
+            <div className="leading-tight">
+              <p className="text-xs font-extrabold text-slate-800">
+                Pengingat Azan &amp; Shalat
+              </p>
+              <p className="text-[10px] text-slate-500">
+                Bunyikan pengingat saat masuk waktu shalat
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={azanEnabled}
+            onClick={() => setAzanEnabled((a) => !a)}
+            className={`relative h-6 w-11 shrink-0 rounded-full transition ${
+              azanEnabled ? "bg-[#0f7a46]" : "bg-slate-200"
+            }`}
+          >
+            <span
+              className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
+                azanEnabled ? "left-[22px]" : "left-0.5"
+              }`}
+            />
+          </button>
+        </div>
+
+        <div className="space-y-2">
+          <div>
+            <div className="mb-1 flex items-center justify-between text-[10px]">
+              <span className="font-bold text-slate-700">
+                Lantunan Azan Reguler:
+              </span>
+              <span className="text-[9px] text-slate-400">
+                Dzuhur, Ashar, Maghrib, Isya&apos;
+              </span>
+            </div>
+            <select
+              value={azanRegular}
+              onChange={(e) => setAzanRegular(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#0f7a46]"
+            >
+              <option>Makkah Al-Mukarramah</option>
+              <option>Madinah Al-Munawwarah</option>
+              <option>Mesir (Al-Azhar)</option>
+            </select>
+          </div>
+
+          <div>
+            <div className="mb-1 flex items-center justify-between text-[10px]">
+              <span className="font-bold text-slate-700">
+                Khusus Waktu Subuh:
+              </span>
+              <span className="text-[9px] font-bold text-amber-600">
+                Ada Tatswib Subuh
+              </span>
+            </div>
+            <select
+              value={azanSubuh}
+              onChange={(e) => setAzanSubuh(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#0f7a46]"
+            >
+              <option>Subuh Abu Hazim (Tatswib Subuh)</option>
+              <option>Subuh Makkah Al-Mukarramah</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-slate-100 pt-2.5">
+          <span className="text-[10px] font-semibold text-amber-600">
+            Mode: Suara &amp; Spanduk Aplikasi
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setAzanMsg(`Simulasi bunyi azan: ${azanRegular}`);
+              setTimeout(() => setAzanMsg(""), 2500);
+            }}
+            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold text-[#0f5c35] shadow-xs hover:bg-emerald-50"
+          >
+            <Volume2 className="h-3 w-3" />
+            <span>Tes Bunyi Azan</span>
+          </button>
+        </div>
+        {azanMsg && (
+          <p className="text-[10px] font-semibold text-[#0f7a46]">{azanMsg}</p>
+        )}
+      </section>
     </div>
   );
 }
