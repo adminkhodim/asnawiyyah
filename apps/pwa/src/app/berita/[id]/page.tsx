@@ -216,7 +216,7 @@ export default function BeritaDetailPage() {
 
   return (
     <div className="space-y-3">
-      <div className="sticky top-[60px] z-20 flex items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-white/95 px-3 py-2.5 shadow-xs backdrop-blur-md">
+      <div className="relative z-20 flex items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-white px-3 py-2.5 shadow-xs">
         <div className="flex items-center gap-2">
           <Link
             href="/berita"
