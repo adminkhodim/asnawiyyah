@@ -49,17 +49,27 @@ export default function BeritaDetailPage() {
     }
 
     const encoded = encodeURIComponent(rawId);
-    fetch(
-      `${sbUrl}/rest/v1/berita?or=(id.eq.${encoded},slug.eq.${encoded})&limit=1`,
-      {
-        headers: {
-          apikey: sbKey,
-          Authorization: `Bearer ${sbKey}`,
-        },
-      }
-    )
-      .then((res) => (res.ok ? res.json() : null))
-      .then((list) => {
+    const headers = {
+      apikey: sbKey,
+      Authorization: `Bearer ${sbKey}`,
+    };
+
+    (async () => {
+      try {
+        let res = await fetch(
+          `${sbUrl}/rest/v1/berita?slug=eq.${encoded}&limit=1`,
+          { headers }
+        );
+        let list = res.ok ? await res.json() : [];
+
+        if (!Array.isArray(list) || list.length === 0) {
+          res = await fetch(
+            `${sbUrl}/rest/v1/berita?id=eq.${encoded}&limit=1`,
+            { headers }
+          );
+          list = res.ok ? await res.json() : [];
+        }
+
         if (!mounted) return;
         const row = Array.isArray(list) ? list[0] : null;
         if (row) {
@@ -86,10 +96,10 @@ export default function BeritaDetailPage() {
           });
         }
         setLoading(false);
-      })
-      .catch(() => {
+      } catch {
         if (mounted) setLoading(false);
-      });
+      }
+    })();
 
     return () => {
       mounted = false;

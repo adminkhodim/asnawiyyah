@@ -6,6 +6,7 @@ import { Eye, Newspaper, Search } from "lucide-react";
 
 interface BeritaItem {
   id: string;
+  routeKey: string;
   judul: string;
   kategori: string;
   ringkasan: string;
@@ -62,8 +63,11 @@ export default function BeritaPage() {
                 .replace(/\s+/g, " ")
                 .trim();
 
+              const realId = item.id !== undefined && item.id !== null ? String(item.id) : "";
+              const slug = item.slug ? String(item.slug).trim() : "";
               return {
-                id: String(item.id || `berita-${idx}`),
+                id: realId || slug || `berita-${idx}`,
+                routeKey: slug || realId,
                 judul: String(item.judul || item.title || "Berita Pesantren"),
                 kategori: String(item.kategori || "Kegiatan").trim(),
                 ringkasan:
@@ -173,7 +177,7 @@ export default function BeritaPage() {
             return (
               <Link
                 key={item.id}
-                href={`/berita/${encodeURIComponent(item.id)}`}
+                href={`/berita/${encodeURIComponent(item.routeKey || item.id)}`}
                 className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs transition hover:border-emerald-200"
               >
                 <div className="min-w-0 flex-1 space-y-1">

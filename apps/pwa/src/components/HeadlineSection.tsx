@@ -6,6 +6,7 @@ import { Eye, Newspaper } from "lucide-react";
 
 interface HeadlineItem {
   id: string;
+  routeKey: string;
   judul: string;
   kategori: string;
   gambar: string;
@@ -52,8 +53,11 @@ export function HeadlineSection() {
                       year: "numeric",
                     })
                   : "";
+              const realId = item.id !== undefined && item.id !== null ? String(item.id) : "";
+              const slug = item.slug ? String(item.slug).trim() : "";
               return {
-                id: String(item.id || `berita-${idx}`),
+                id: realId || slug || `berita-${idx}`,
+                routeKey: slug || realId,
                 judul: String(item.judul || item.title || "Berita Pesantren"),
                 kategori: String(item.kategori || "Kegiatan"),
                 gambar: String(item.gambar_url || item.gambar || item.image || "").trim(),
@@ -108,7 +112,7 @@ export function HeadlineSection() {
             return (
               <Link
                 key={item.id}
-                href={`/berita/${encodeURIComponent(item.id)}`}
+                href={`/berita/${encodeURIComponent(item.routeKey || item.id)}`}
                 className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0"
               >
                 <div className="min-w-0 flex-1 space-y-1">
