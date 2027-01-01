@@ -160,13 +160,8 @@ export default function IbadahPage() {
         <div className="grid grid-cols-4 gap-x-2 gap-y-4">
           {IBADAH_MENU.map(({ key, label, icon: Icon, bg, color }) => {
             const isSelected = active === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setActive(key)}
-                className="flex flex-col items-center gap-1.5 text-center transition active:scale-95"
-              >
+            const iconBox = (
+              <>
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-2xl ${bg} ${color} ${
                     isSelected ? "ring-2 ring-[#0f7a46] ring-offset-1" : ""
@@ -177,6 +172,29 @@ export default function IbadahPage() {
                 <span className="line-clamp-2 text-[10px] font-semibold leading-tight text-slate-700">
                   {label}
                 </span>
+              </>
+            );
+
+            if (key === "quran") {
+              return (
+                <Link
+                  key={key}
+                  href="/ibadah/quran"
+                  className="flex flex-col items-center gap-1.5 text-center transition active:scale-95"
+                >
+                  {iconBox}
+                </Link>
+              );
+            }
+
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setActive(key)}
+                className="flex flex-col items-center gap-1.5 text-center transition active:scale-95"
+              >
+                {iconBox}
               </button>
             );
           })}
