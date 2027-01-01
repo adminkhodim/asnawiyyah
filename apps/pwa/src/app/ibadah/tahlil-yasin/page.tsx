@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AlignLeft, ArrowLeft, ArrowUp, Languages } from "lucide-react";
+import { AlignLeft, ArrowLeft, ArrowUp, Languages, Pause, Play } from "lucide-react";
 
 type TahlilTab = "tahlil" | "yasin" | "doa";
 
@@ -14,6 +14,7 @@ interface LineItem {
 
 interface TahlilEntry {
   id: string;
+  no: number;
   title: string;
   lines: LineItem[];
 }
@@ -28,6 +29,29 @@ function parseTahlilScript(source: string): {
   const res = fn() as { tahlil: Record<string, unknown>[]; yasin: Record<string, unknown> | null };
 
   const normalize = (entry: Record<string, unknown>, idx: number): TahlilEntry => {
+    const no = Number(entry.no || entry.id || idx + 1);
+    const title = String(
+      entry.title || entry.judul || (no >= 22 ? `Doa Tahlil • Bagian ${no - 21}` : `Bacaan ke-${no}`)
+    );
+
+    if (typeof entry.arabic === "string" || typeof entry.arab === "string") {
+      return {
+        id: String(entry.id || `t-${no}-${idx}`),
+        no,
+        title,
+        lines: [
+          {
+            arab: String(entry.arabic || entry.arab || ""),
+            latin: entry.latin ? String(entry.latin) : undefined,
+            terjemah:
+              entry.translation || entry.terjemahan || entry.terjemah
+                ? String(entry.translation || entry.terjemahan || entry.terjemah)
+                : undefined,
+          },
+        ],
+      };
+    }
+
     const arr = (entry.content || entry.verses || entry.ayat || entry.items || []) as unknown[];
     const lines: LineItem[] = Array.isArray(arr)
       ? arr.map((it) => {
@@ -37,15 +61,17 @@ function parseTahlilScript(source: string): {
             arab: o.arab || o.arabic ? String(o.arab || o.arabic) : undefined,
             latin: o.latin || o.transliterasi ? String(o.latin || o.transliterasi) : undefined,
             terjemah:
-              o.terjemah || o.terjemahan || o.arti || o.id
-                ? String(o.terjemah || o.terjemahan || o.arti || o.id)
+              o.terjemah || o.terjemahan || o.translation || o.arti || o.id
+                ? String(o.terjemah || o.terjemahan || o.translation || o.arti || o.id)
                 : undefined,
           };
         })
       : [];
+
     return {
-      id: String(entry.id || `t-${idx}`),
-      title: String(entry.title || entry.judul || `Bagian ${idx + 1}`),
+      id: String(entry.id || `t-${no}-${idx}`),
+      no,
+      title,
       lines,
     };
   };
@@ -63,6 +89,8 @@ export default function TahlilYasinPage() {
   const [loading, setLoading] = useState(true);
   const [showLatin, setShowLatin] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -87,15 +115,31 @@ export default function TahlilYasinPage() {
 
     return () => {
       mounted = false;
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
     };
   }, []);
 
-  const doaItems = tahlilList.filter((item) =>
-    item.title.toLowerCase().includes("doa")
-  );
-  const mainTahlil = tahlilList.filter(
-    (item) => !item.title.toLowerCase().includes("doa")
-  );
+  function toggleYasinAudio() {
+    if (!audioRef.current) {
+      audioRef.current = new Audio(
+        "https://equran.nos.wjv-1.neo.id/audio-full/Misyari-Rasyid-Al-Afasi/036.mp3"
+      );
+      audioRef.current.onended = () => setPlaying(false);
+    }
+    if (playing) {
+      audioRef.current.pause();
+      setPlaying(false);
+    } else {
+      audioRef.current.play().catch(() => {});
+      setPlaying(true);
+    }
+  }
+
+  const mainTahlil = tahlilList.filter((item) => item.no <= 21);
+  const doaItems = tahlilList.filter((item) => item.no >= 22);
 
   const badgeText =
     tab === "tahlil"
@@ -116,7 +160,7 @@ export default function TahlilYasinPage() {
       : tab === "doa"
         ? doaItems.length > 0
           ? doaItems
-          : tahlilList.slice(-3)
+          : tahlilList.slice(-4)
         : yasinData
           ? [yasinData]
           : [];
@@ -191,6 +235,25 @@ export default function TahlilYasinPage() {
             {showTranslation ? "Sembunyikan Terjemah" : "Tampilkan Terjemah"}
           </span>
         </button>
+        {tab === "yasin" && (
+          <button
+            type="button"
+            onClick={toggleYasinAudio}
+            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-[10px] font-bold text-white"
+          >
+            {playing ? (
+              <>
+                <Pause className="h-3 w-3" />
+                <span>Jeda Murottal</span>
+              </>
+            ) : (
+              <>
+                <Play className="h-3 w-3" />
+                <span>Putar Murottal</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       {tab === "tahlil" && (
@@ -221,14 +284,14 @@ export default function TahlilYasinPage() {
         </div>
       ) : (
         <div className="space-y-3">
-          {activeEntries.map((entry, idx) => (
+          {activeEntries.map((entry) => (
             <article
               key={entry.id}
               className="space-y-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xs"
             >
               <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-extrabold text-blue-700">
-                  {idx + 1}
+                  {entry.no}
                 </span>
                 <h2 className="text-xs font-extrabold text-slate-800">
                   {entry.title}
