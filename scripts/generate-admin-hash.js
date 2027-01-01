@@ -7,7 +7,7 @@
  * Jalankan: node scripts/generate-admin-hash.js
  */
 
-import bcrypt from 'bcrypt';
+const bcrypt = require('bcrypt');
 
 const DEFAULT_PASSWORD = 'Admin@123';
 const BCRYPT_ROUNDS = 10;

@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 let hasError = false;
@@ -21,6 +22,17 @@ function testFileSyntax(filePath, isModule = false) {
     console.log(`  ✅ [PASS] ${relativePath}`);
     return true;
   } catch (err) {
+    if (err.message.includes('Cannot use import statement outside a module') || err.message.includes("Unexpected token 'export'")) {
+      try {
+        execSync(`node --check "${filePath}"`, { stdio: 'pipe' });
+        console.log(`  ✅ [PASS] ${relativePath} (ESM)`);
+        return true;
+      } catch (esmErr) {
+        console.error(`  ❌ [FAIL] ${relativePath}: ${esmErr.stderr ? esmErr.stderr.toString().trim() : esmErr.message}`);
+        hasError = true;
+        return false;
+      }
+    }
     console.error(`  ❌ [FAIL] ${relativePath}: ${err.message}`);
     hasError = true;
     return false;

@@ -4,6 +4,10 @@
   "private": true,
   "description": "Portal Resmi PPTQ Asnawiyyah Pilangwetan - Vercel + Supabase",
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
