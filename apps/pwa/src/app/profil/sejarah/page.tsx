@@ -4,18 +4,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Home } from "lucide-react";
 
+const DEFAULT_SEJARAH = [
+  "Pondok Pesantren Tahfidz al-Qur'an Asnawiyyah (PPTQ Asnawiyyah) didirikan oleh H.M. Muchozin dan Hj. Siti Hajar Harni pada tahun 1981 di desa Pilangwetan Kebonagung Demak. Pendirian pesantren ini pada hakikatnya dilandasi oleh rasa tanggung jawab pribadi beliau selaku hamba Allah untuk membumikan al-Qur'an yaitu membentuk atau mempersiapkan manusia yang Akram (lebih bertakwa kepada Allah SWT) dan Shalih (yang mampu mewarisi bumi ini dalam arti luas, mengelola, memanfaatkan, menyeimbangkan dan melestarikan) dengan tujuan akhir سعادة الدارين.",
+  "Pemberian nama Asnawiyyah merupakan Tafa'ul terhadap kakek dari pengasuh PPTQ Asnawiyyah yaitu H.M. Muchozin yang bernama K. Asnawi, seorang tokoh agama di desa Pilangwetan. Dengan pemberian nama tersebut diharapkan PPTQ Asnawiyyah kelak menjadi pesantren atau lembaga pendidikan Islam yang mampu memberikan sinar pencerahan yang menerangi dan mengarahkan umat dalam menggapai kebahagiaan dunia dan akhirat (al-sa'adah fi al-darayn).",
+  "PPTQ Asnawiyyah bermula dari sebuah tempat mengaji bagi pemudi-pemudi desa Pilangwetan, kegiatan tersebut diasuh secara langsung oleh Hj. Siti Hajar Harni dengan menempati ruang depan rumah beliau. Hal tersebut berjalan mulai tahun 1978, hingga pada akhirnya pada awal tahun 1981 ada santri luar yang ingin belajar al-Qur'an kepada murid Hadrotus Syaikh KH. Arwani Kudus ini. Karena pada saat itu beliau belum mempunyai tempat untuk para santri dari luar (santri tetap), maka santri pertama PPTQ Asnawiyyah tersebut yang tak lain adalah Musyafa'ah (sekarang menjadi pengasuh PP. An-Nur Mranggen), Hifdliyah (Sekarang mengelola Yayasan anak yatim-piatu di Semarang), Syarofah (Sekarang menjadi istri bapak Zuhdi, S.Pd.), Masnu'ah dan Hazinah hanya menempati kamar kecil satu atap dengan pengasuh.",
+  "Setelah beberapa bulan menempati tempat yang sangat sederhana dan sempit tersebut, akhirnya pada akhir tahun 1981 pengasuh memutuskan membuatkan rumah tersendiri untuk para santri yang letaknya di belakang rumah beliau. Rumah kecil cikal bakal asrama santri Asnawiyyah ini mempunyai 1 kamar tidur, 1 kamar dapur dan ruang tengah dijadikan sebagai musholla. Untuk MCK para santri masih ikut dengan nDalem. Dari rumah kecil itulah proses ngangsu kaweruh oleh para santri berjalan dengan khidmat dengan fasilitas yang serba terbatas.",
+];
+
 export default function SejarahPage() {
-  const [content, setContent] = useState<string>("");
-  const [loading, setLoading] = useState(true);
+  const [dbText, setDbText] = useState<string>("");
 
   useEffect(() => {
     let mounted = true;
     const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const sbKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!sbUrl || !sbKey) {
-      setLoading(false);
-      return;
-    }
+    if (!sbUrl || !sbKey) return;
 
     fetch(`${sbUrl}/rest/v1/pengaturan?select=*`, {
       headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` },
@@ -28,19 +31,19 @@ export default function SejarahPage() {
             const val =
               r.sejarah ||
               r.sejarah_berdirinya ||
-              ((r.key === "sejarah" || r.key === "sejarah_berdirinya") &&
+              r.sejarah_pesantren ||
+              ((r.key === "sejarah" ||
+                r.key === "sejarah_berdirinya" ||
+                r.key === "sejarah_pesantren") &&
                 r.value);
             if (typeof val === "string" && val.trim()) {
-              setContent(val.replace(/<[^>]+>/g, " ").trim());
+              setDbText(val.replace(/<[^>]+>/g, " ").trim());
               break;
             }
           }
         }
-        setLoading(false);
       })
-      .catch(() => {
-        if (mounted) setLoading(false);
-      });
+      .catch(() => {});
 
     return () => {
       mounted = false;
@@ -86,13 +89,11 @@ export default function SejarahPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl border border-slate-100 bg-slate-50 p-5 text-xs leading-relaxed text-slate-600">
-        {loading ? (
-          <div className="h-20 animate-pulse rounded-xl bg-slate-200/70" />
-        ) : content ? (
-          <p className="whitespace-pre-line">{content}</p>
+      <div className="space-y-3 rounded-3xl border border-slate-100 bg-slate-50 p-5 text-xs leading-relaxed text-slate-600">
+        {dbText ? (
+          <p className="whitespace-pre-line">{dbText}</p>
         ) : (
-          <p className="text-slate-400">Sejarah belum ditambahkan.</p>
+          DEFAULT_SEJARAH.map((p, idx) => <p key={idx}>{p}</p>)
         )}
       </div>
     </div>
