@@ -1,7 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Info, Plus, Settings } from "lucide-react";
+import {
+  CalendarPlus,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  ExternalLink,
+  Info,
+  Plus,
+  Settings,
+  Trash2,
+  X,
+} from "lucide-react";
+
+interface PersonalNote {
+  id: string;
+  dateKey: string;
+  title: string;
+  time?: string;
+  desc?: string;
+}
+
+const STORAGE_KEY = "asnawiyyah_kalender_notes";
 
 const HARI_PANJANG = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] as const;
 const HARI_HEADER = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] as const;
@@ -19,6 +40,13 @@ const PUASA_LIST = [
   { title: "Puasa Senin & Kamis", desc: "Sunnah mingguan setiap Senin dan Kamis", badge: "Sunnah" },
   { title: "Puasa Ayyamul Bidh", desc: "Tanggal 13, 14, 15 setiap bulan Hijriyah", badge: "Sunnah" },
 ] as const;
+
+function toDateKey(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 function toArabicDigits(num: string): string {
   return num.replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)] ?? d);
@@ -88,13 +116,60 @@ export default function KalenderPage() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [tab, setTab] = useState<KalenderTab>("agenda");
 
+  const [notes, setNotes] = useState<PersonalNote[]>([]);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [showSyncBox, setShowSyncBox] = useState(false);
+  const [noteTitle, setNoteTitle] = useState("");
+  const [noteTime, setNoteTime] = useState("");
+  const [noteDesc, setNoteDesc] = useState("");
+
   useEffect(() => {
     const now = new Date();
     setToday(now);
     setSelectedDate(now);
     setViewYear(now.getFullYear());
     setViewMonth(now.getMonth());
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setNotes(parsed);
+      }
+    } catch {
+      // Ignore storage error
+    }
   }, []);
+
+  function persistNotes(next: PersonalNote[]) {
+    setNotes(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage error
+    }
+  }
+
+  function handleAddNote(e: React.FormEvent) {
+    e.preventDefault();
+    if (!noteTitle.trim() || !activeDate) return;
+    const newNote: PersonalNote = {
+      id: `${Date.now()}`,
+      dateKey: toDateKey(activeDate),
+      title: noteTitle.trim(),
+      time: noteTime.trim() || undefined,
+      desc: noteDesc.trim() || undefined,
+    };
+    persistNotes([newNote, ...notes]);
+    setNoteTitle("");
+    setNoteTime("");
+    setNoteDesc("");
+    setShowAddForm(false);
+  }
+
+  function handleDeleteNote(id: string) {
+    persistNotes(notes.filter((n) => n.id !== id));
+  }
 
   const calendarCells = useMemo(() => {
     const firstDay = new Date(viewYear, viewMonth, 1).getDay();
@@ -149,6 +224,21 @@ export default function KalenderPage() {
   }
 
   const activeDate = selectedDate || today;
+  const activeKey = activeDate ? toDateKey(activeDate) : "";
+  const activeNotes = notes.filter((n) => n.dateKey === activeKey);
+
+  const googleEventUrl = useMemo(() => {
+    if (!activeDate) return "https://calendar.google.com";
+    const ymd = toDateKey(activeDate).replace(/-/g, "");
+    const title = encodeURIComponent(
+      activeNotes[0]?.title || "Agenda PPTQ Asnawiyyah"
+    );
+    const details = encodeURIComponent(
+      activeNotes[0]?.desc ||
+        `${HARI_PANJANG[activeDate.getDay()]} ${getPasaran(activeDate)} • ${getHijriFull(activeDate)}`
+    );
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${ymd}/${ymd}&details=${details}`;
+  }, [activeDate, activeNotes]);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
@@ -180,7 +270,8 @@ export default function KalenderPage() {
           </button>
           <button
             type="button"
-            aria-label="Pengaturan Kalender"
+            aria-label="Sync Google Calendar"
+            onClick={() => setShowSyncBox((s) => !s)}
             className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
           >
             <Settings className="h-3.5 w-3.5" />
@@ -234,7 +325,7 @@ export default function KalenderPage() {
             const pasaran = getPasaran(date);
             const dow = date.getDay();
             const isFasting = dow === 1 || dow === 4;
-            const isSpecial = date.getDate() === 1 && !outside;
+            const hasNote = notes.some((n) => n.dateKey === toDateKey(date));
 
             return (
               <button
@@ -269,7 +360,7 @@ export default function KalenderPage() {
                   {pasaran}
                 </span>
                 <div className="mt-0.5 flex h-1 items-center gap-0.5">
-                  {isSpecial && (
+                  {hasNote && (
                     <span className="h-1 w-1 rounded-full bg-emerald-600" />
                   )}
                   {isFasting && !outside && (
@@ -306,32 +397,167 @@ export default function KalenderPage() {
           {tab === "agenda" && (
             <>
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-extrabold text-slate-800">
-                  Catatan{" "}
-                  {activeDate
-                    ? `${HARI_PANJANG[activeDate.getDay()]} ${getPasaran(activeDate)}, ${activeDate.getDate()} ${activeDate.toLocaleDateString("id-ID", { month: "long" })}`
-                    : ""}
-                </p>
+                <div className="flex items-center gap-1.5">
+                  <p className="text-xs font-extrabold text-slate-800">
+                    Catatan{" "}
+                    {activeDate
+                      ? `${HARI_PANJANG[activeDate.getDay()]} ${getPasaran(activeDate)}, ${activeDate.getDate()} ${activeDate.toLocaleDateString("id-ID", { month: "long" })}`
+                      : ""}
+                  </p>
+                  {activeNotes.length > 0 && (
+                    <span className="rounded-full bg-[#e6f6ee] px-1.5 py-0.5 text-[9px] font-extrabold text-[#0f7a46]">
+                      {activeNotes.length}
+                    </span>
+                  )}
+                </div>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#0f7a46]"
+                    onClick={() => {
+                      setShowAddForm((v) => !v);
+                      setShowSyncBox(false);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#0f7a46] hover:bg-emerald-50"
                   >
                     <Plus className="h-3 w-3" />
                     <span>Tambah</span>
                   </button>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600"
+                    onClick={() => {
+                      setShowSyncBox((v) => !v);
+                      setShowAddForm(false);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-50"
                   >
                     <span className="font-extrabold text-amber-500">G</span>
                     <span>Sync Google</span>
                   </button>
                 </div>
               </div>
-              <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 py-4 text-center text-[11px] text-slate-400">
-                Belum ada catatan pribadi pada tanggal ini.
-              </p>
+
+              {showAddForm && (
+                <form
+                  onSubmit={handleAddNote}
+                  className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="text-[11px] font-extrabold text-[#0f5c35]">
+                      Tambah Catatan Baru
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddForm(false)}
+                      className="text-slate-400 hover:text-slate-600"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={noteTitle}
+                    onChange={(e) => setNoteTitle(e.target.value)}
+                    placeholder="Judul catatan / agenda *"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0f7a46]"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={noteTime}
+                      onChange={(e) => setNoteTime(e.target.value)}
+                      placeholder="Jam (mis. 08:00)"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0f7a46]"
+                    />
+                    <input
+                      type="text"
+                      value={noteDesc}
+                      onChange={(e) => setNoteDesc(e.target.value)}
+                      placeholder="Keterangan singkat"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0f7a46]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full rounded-lg bg-[#0f5c35] py-1.5 text-xs font-bold text-white hover:bg-[#0a3f25]"
+                  >
+                    Simpan Catatan
+                  </button>
+                </form>
+              )}
+
+              {showSyncBox && (
+                <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[11px] font-extrabold text-slate-800">
+                      Sinkronisasi Google Calendar
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowSyncBox(false)}
+                      className="text-slate-400 hover:text-slate-600"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <a
+                      href={googleEventUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0f5c35] px-3 py-2 text-[11px] font-bold text-white"
+                    >
+                      <CalendarPlus className="h-3.5 w-3.5" />
+                      <span>Tambahkan Tanggal Ini ke Google Calendar</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <a
+                      href="https://www.asnawiyyah.or.id/kalender.ics"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold text-slate-700"
+                    >
+                      <Download className="h-3.5 w-3.5 text-[#0f7a46]" />
+                      <span>Unduh / Langganan Kalender (.ics)</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {activeNotes.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 py-4 text-center text-[11px] text-slate-400">
+                  Belum ada catatan pribadi pada tanggal ini.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {activeNotes.map((n) => (
+                    <div
+                      key={n.id}
+                      className="flex items-start justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-extrabold text-slate-800">
+                          {n.title}
+                        </p>
+                        {(n.time || n.desc) && (
+                          <p className="text-[10px] text-slate-500">
+                            {n.time ? `${n.time} · ` : ""}
+                            {n.desc}
+                          </p>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Hapus catatan"
+                        onClick={() => handleDeleteNote(n.id)}
+                        className="shrink-0 text-slate-400 hover:text-rose-600"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </>
           )}
 
