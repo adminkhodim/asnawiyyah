@@ -170,7 +170,23 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   9. **Prosedur & Persyaratan Pendaftaran:** langkah prosedur + foto prosedur (jika ada), diikuti daftar kartu syarat berikon lingkaran hijau (`bg-emerald-500 text-white`).
   10. **Biaya Pendidikan & Bottom CTA Banner:** 2 kartu biaya (`Biaya Pendaftaran` & `Biaya Syahriyah (Bulanan)`) dengan daftar *termasuk* (centang hijau) dan *tidak termasuk* (`line-through`, x merah), ditutup banner CTA gradient bertema sama dengan tombol kuning **`Daftar Sekarang ke Form PPDB`** (`/psb`) dan tombol hijau **`Konsultasi via WA`**.
 
-### G. Pengaturan — Mode Admin Login (`/pengaturan`)
+### G. Jadwal Kegiatan (`/jadwal-kegiatan`)
+- **Container Utama:** 1 kartu putih `rounded-3xl border border-slate-100 bg-white p-4 shadow-sm space-y-5`.
+- **Header Internal:** tombol `←` persegi (`h-8 w-8 rounded-lg bg-slate-100`) → `/`, eyebrow **`INFORMASI SANTRI`**, judul **`Jadwal Kegiatan Pesantren`**.
+- **Tanpa hero banner.** Langsung masuk ke **segmented pill bar** (`bg-slate-100 p-1 rounded-2xl flex gap-1`) dengan 4 tab: `Harian`, `Mingguan`, `Bulanan`, `Tahunan` (aktif: `bg-white text-emerald-900 shadow-sm`).
+- **Tampilan per Tab:**
+  - **`Harian`:** section header `RUTINITAS SANTRI HARIAN` + pill `24 Jam`, diikuti **timeline vertikal** (`border-l-2 border-emerald-100 pl-4 ml-2 space-y-2.5`). Baris `Hafalan` & `Kajian` diberi highlight amber (`bg-amber-50/50 border-amber-100`, dot `bg-amber-500`, time pill `bg-amber-100 text-amber-800`).
+  - **`Mingguan`:** kartu `bg-slate-50 border-slate-100 rounded-2xl p-4`, baris atas label hari + pill kategori + tombol lonceng pengingat.
+  - **`Bulanan`:** kartu horizontal dengan kotak badge kiri `P-1`..`P-4` (`w-10 h-10 rounded-2xl`), label `PEKAN KE-X`, tombol lonceng, judul, & deskripsi.
+  - **`Tahunan`:** kartu dengan pill periode Hijriyah (`Bulan Muharram`, dll.) + tombol lonceng, judul, & deskripsi.
+
+### H. Unit Kegiatan (`/unit-kegiatan`)
+- **Container Utama:** 1 kartu putih `rounded-3xl border border-slate-100 bg-white p-4 shadow-sm space-y-4`.
+- **Header Internal:** tombol `←` persegi → `/`, eyebrow **`PENGEMBANGAN BAKAT & MINAT`**, judul **`Unit Kegiatan Pesantren`**.
+- **Hero Gradient Card:** `from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25] rounded-3xl p-5 text-white`, judul kuning **`Wadah Kreativitas & Potensi Santri`**, subtitle `text-xs text-emerald-100`.
+- **Daftar Kartu Unit:** kartu `bg-slate-50 border border-slate-100 rounded-3xl p-4 space-y-3` dengan foto penuh **`h-36 w-full rounded-2xl object-cover`** (`referrerPolicy="no-referrer"`), baris meta (pill amber kategori `bg-amber-100 text-amber-800` + jadwal kanan dengan ikon kalender), judul bold, & deskripsi lengkap.
+
+### I. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.

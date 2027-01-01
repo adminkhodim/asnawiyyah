@@ -15,7 +15,7 @@ import { HeadlineSection } from "@/components/HeadlineSection";
 
 const QUICK_MENUS = [
   { label: "Program Pilihan", icon: Layers, bg: "bg-amber-50", color: "text-amber-700", href: "/program" },
-  { label: "Jadwal Kegiatan", icon: CalendarHeart, bg: "bg-rose-50", color: "text-rose-600", href: "/kalender" },
+  { label: "Jadwal Kegiatan", icon: CalendarHeart, bg: "bg-rose-50", color: "text-rose-600", href: "/jadwal-kegiatan" },
   { label: "Unit Kegiatan", icon: Users, bg: "bg-blue-50", color: "text-blue-600", href: "/unit-kegiatan" },
   { label: "SD Islam Unggulan", icon: School, bg: "bg-sky-50", color: "text-sky-600", href: "/sd-islam-unggulan" },
   { label: "Profil", icon: Landmark, bg: "bg-teal-50", color: "text-teal-700", href: "/profil" },

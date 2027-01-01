@@ -63,7 +63,16 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
    - Tema warna hero & bottom CTA wajib mengikuti program: biru (`sd-islam-unggulan`), hijau (`tahfidz-anak` & `dewasa-putra`), ungu (`dewasa-putri`).
    - Semua gambar wajib memakai `referrerPolicy="no-referrer"`, `loading="lazy"`, dan fallback aman jika gagal dimuat.
 
-8. **Performa & Kebersihan Kode**
+8. **Jadwal Kegiatan (`/jadwal-kegiatan`)**
+   - Pisahkan dari tab `Kalender` (`/kalender`). Menu cepat `Jadwal Kegiatan` di Beranda wajib mengarah ke `/jadwal-kegiatan`.
+   - Gunakan segmented pill bar 4 tab (`Harian`, `Mingguan`, `Bulanan`, `Tahunan`) dari Supabase `jadwal_kegiatan?status=eq.Aktif&order=urutan.asc`.
+   - Tab `Harian` wajib berbentuk **timeline vertikal** dengan highlight amber untuk baris `Hafalan` & `Kajian`.
+
+9. **Unit Kegiatan (`/unit-kegiatan`)**
+   - Wajib memiliki hero gradient hijau `Wadah Kreativitas & Potensi Santri` (`text-amber-300`) tanpa tab/filter.
+   - Ambil data dari Supabase `unit_kegiatan?status=eq.Aktif&order=urutan.asc` (gambar dari `gambar_url`/`gambar`/`image` dengan `referrerPolicy="no-referrer"`).
+
+10. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.
