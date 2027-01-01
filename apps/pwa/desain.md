@@ -222,7 +222,19 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   - Step 2 (**Riwayat & Aktivitas**): `Tahun Masuk *`, `Tahun Lulus *`, `Program Terakhir *`, `Kesibukan Saat Ini *`, `Instansi/Perusahaan`, `Kesan & Pesan / Testimoni`.
   - Step 3 (**Domisili & Konfirmasi**): `Provinsi *`, `Kabupaten / Kota *`, `Kecamatan *`, `Desa / Kelurahan *`, `Alamat Lengkap *`, tombol opsional GPS, checkbox izin publikasi, dan tombol **`Simpan Data`** (`POST /rest/v1/alumni`).
 
-### K. Pengaturan — Mode Admin Login (`/pengaturan`)
+### K. Galeri Foto & Video (`/galeri`)
+- **Container Utama:** 1 kartu putih `rounded-3xl bg-white p-4 shadow-sm border border-slate-100 space-y-5`.
+- **Header Internal:** tombol `←` (`h-8 w-8 rounded-lg bg-slate-100`) → `/`, eyebrow **`DOKUMENTASI PESANTREN`**, judul **`Galeri Foto & Video PPTQ Asnawiyyah`**.
+- **Filter Pills:** baris horizontal geser (`Semua`, + kategori unik dari Supabase `galeri`), aktif `bg-[#0f5c35] text-white rounded-2xl`, non-aktif `bg-slate-100 text-slate-600 rounded-2xl`.
+- **Grid Foto (1 kolom di frame mobile):**
+  - Kartu `relative aspect-video rounded-2xl overflow-hidden bg-slate-100 border border-slate-100`:
+  - Gambar `object-contain` (`referrerPolicy="no-referrer"`).
+  - Overlay bawah `bg-gradient-to-t from-black/80 via-black/20 to-transparent p-3.5`: pill kategori **`bg-purple-600 text-white`**, judul putih bold, dan tag (`text-emerald-200`) dengan ikon tag.
+- **Section Bawah:**
+  1. **`Video Highlight Kegiatan`:** batang hijau + link kanan `Buka di YouTube` + iframe YouTube 16:9 (`ZQZqPcAlrk0`, `rounded-3xl`).
+  2. **`Ikuti Media Sosial Resmi PPTQ Asnawiyyah`:** kartu `bg-slate-50 rounded-3xl p-5 text-center` dengan 3 tombol warna (`Instagram` `bg-rose-500`, `YouTube` `bg-red-600`, `Facebook` `bg-blue-600`).
+
+### L. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.

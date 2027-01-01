@@ -81,7 +81,11 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - `/alumni` wajib membaca Supabase `alumni?izin_publikasi=eq.Ya&order=id.desc&select=*` (jangan tampilkan nomor kontak di direktori publik).
     - Tombol `Update Data Alumni (Form)` wajib mengarah ke `/alumni/form` (wizard 3 langkah) yang mengirim ke Supabase `POST /rest/v1/alumni` dengan nama kolom persis (`nama_lengkap`, `jenis_kelamin`, `no_whatsapp`, `media_sosial`, `tahun_masuk`, `tahun_lulus`, `program_terakhir`, `kesibukan`, `instansi_perusahaan`, `kesan_pesan`, `provinsi`, `kabupaten`, `kecamatan`, `desa_kelurahan`, `alamat_lengkap`, `latitude`, `longitude`, `izin_publikasi`).
 
-12. **Performa & Kebersihan Kode**
+12. **Galeri Foto & Video (`/galeri`)**
+    - Gunakan kartu `aspect-video` (16:9) 1 kolom dengan `object-contain`, overlay gelap bawah, pill kategori `bg-purple-600`, dan tag `text-emerald-200`.
+    - Sertakan section `Video Highlight Kegiatan` (YouTube `ZQZqPcAlrk0`) dan kartu `Ikuti Media Sosial Resmi PPTQ Asnawiyyah` (`Instagram`, `YouTube`, `Facebook`).
+
+13. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.
