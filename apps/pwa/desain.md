@@ -1,0 +1,137 @@
+# Desain Sistem Aplikasi Mobile (PWA) — PPTQ Asnawiyyah
+
+Dokumen ini menyimpan standar desain visual, layout, palet warna, tipografi, dan pola UX dari tampilan lama (`https://www.asnawiyyah.or.id/app` — `app/index.html`) berdasarkan **5 tangkapan layar referensi** agar seluruh migrasi dan pengembangan di `apps/pwa` (Next.js 16 + Tailwind CSS v4) **presisi 100%**.
+
+> Catatan: Desain sistem untuk Portal Admin desktop berada di [`../../desain.md`](../../desain.md).
+
+---
+
+## 1. Identitas Visual & Palet Warna
+
+| Peran | Kode / Class Acuan | Penggunaan |
+|---|---|---|
+| Latar Belakang Desktop Luar | `#e9eff2` / `bg-slate-200/70` | Area kiri/kanan di luar frame mobile `max-w-[430px]` |
+| Latar Belakang Konten App | `#f4f7f8` / `bg-[#f4f7f8]` | Area `<main>` di dalam frame mobile |
+| Surface Kartu | `#ffffff` (`bg-white`) | Kartu menu, headline, kalender, pengaturan (`rounded-2xl`, border halus `#e5eaf0`) |
+| Hijau Utama (Brand) | `#0f5c35` / `bg-[#0f5c35]` (emerald-800/900) | Header atas, bottom navigation bar, kartu hero gradient |
+| Gradient Kartu Hero | `from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25]` | Kartu sholat Beranda, hero Ibadah, header Kalender, kartu profil Admin |
+| Aksen Emas / Kuning | `#facc15` (`text-amber-300` / `bg-amber-400`) | Ikon lonceng header, pin lokasi, pill `PANDUAN AMALIAH`, badge countdown |
+| Aksen Oranye / Batang Judul | `#f59e0b` (`bg-amber-500`) | Batang vertikal kecil `| Headline` |
+| Aksen Mint / Hijau Muda | `#e6f6ee` / `text-[#0f7a46]` | Pill status (`AMALIAH`, `22 Modul Aktif`, counter agenda, tile sholat aktif) |
+| Teks Utama | `#0f172a` (`text-slate-900`) | Judul artikel, tanggal, nama menu utama |
+| Teks Sekunder | `#64748b` (`text-slate-500`) | Label kecil, nama pasaran, subtitle |
+| Hari Ahad / Merah | `#dc2626` (`text-rose-600`) | Label & angka hari Ahad pada kalender |
+
+---
+
+## 2. Shell Layout Global
+
+- **Frame Mobile:** Terpusat di layar desktop dengan lebar **`max-w-[430px]`**, `min-h-screen`, shadow halus.
+- **Top Header (`h-14`–`h-16`, sticky, `bg-[#0f5c35]`):**
+  - Kiri: Logo lingkaran putih `PPTQ ASNAWIYYAH` + kaligrafi Arab + subjudul `PILANGWETAN - KEBONAGUNG - DEMAK` (`assets/img/brand-header.png`).
+  - Kanan: Tombol lingkaran transparan (`bg-white/15`) dengan ikon lonceng **kuning emas** (`#facc15`).
+- **Bottom Navigation Bar (fixed, `h-16`, `bg-[#0f5c35]`):**
+  - 5 tab sejajar: `Beranda`, `Ibadah`, `Berita`, `Kalender`, `Pengaturan`.
+  - Tab aktif: ikon & label sedikit lebih terang (hijau neon/putih terang atau amber sesuai highlight).
+  - Tab non-aktif: ikon putih transparan (`text-white/80`).
+
+---
+
+## 3. Spesifikasi per Halaman (Berdasarkan Screenshot Referensi)
+
+### A. Beranda (`/`)
+1. **Kartu Ringkas Jadwal Sholat & Tanggal (Gradient Hijau):**
+   - Tata letak **2 kolom kompak** (bukan kartu tinggi):
+     - **Kiri:** ikon pin emas + `Kab. Demak, Jawa Tengah` · pill gelap transparan `Jumat Pon` · ikon kalender hijau muda + `1 Januari 2027`.
+     - **Kanan:** `Zuhur 11:43 WIB` (teks kuning/putih) · kotak countdown gelap monospace `03:55:08` · ikon bulan sabit + `23 Rajab 1448 H`.
+2. **Grid Menu Cepat (4 kolom × 2 baris, tanpa kotak kartu individual):**
+   - Ikon berada di atas lingkaran/kotak rounded pastel dengan label pendek di bawahnya:
+     - `Program Pilihan` (cokelat/amber)
+     - `Jadwal Kegiatan` (pink/rose)
+     - `Unit Kegiatan` (biru)
+     - `SD Islam Unggulan` (biru langit)
+     - `Profil` (hijau teal)
+     - `Alumni` (oranye)
+     - `Galeri` (ungu)
+     - `PSB` (hijau emerald)
+3. **Banner Carousel:**
+   - Kartu penuh `rounded-2xl`, rasio landscape ~`3:1`, shadow halus.
+   - Indikator 4 titik di bawah banner (aktif = pill hijau memanjang `#0f7a46`, non-aktif = titik abu-abu).
+4. **Section Headline:**
+   - Header: batang vertikal oranye kecil + **`Headline`** (bold) di kiri, **`Lihat Semua >`** di kanan.
+   - Kartu artikel horizontal putih `rounded-2xl`:
+     - Kiri: badge kategori pill solid (`KEGIATAN` emerald, `ARTIKEL` teal, dst.) + ikon mata & angka views + judul bold 2 baris (`line-clamp-2`).
+     - Kanan: thumbnail persegi `rounded-xl` (`w-20 h-20` / `w-16 h-16`, `object-cover`).
+
+### B. Portal Ibadah & Yaumiyyah (`/ibadah`)
+1. **Card Header Kembali:** Tombol panah kiri `←` dalam lingkaran abu-abu muda + eyebrow `AMALIAH SANTRI` + judul bold `Portal Ibadah & Yaumiyyah`.
+2. **Kartu Hero Gradient Hijau:**
+   - Pill kuning **`PANDUAN AMALIAH`** (`text-emerald-950`).
+   - Judul besar **`Ibadah & Dzikir Harian Santri`**.
+   - Subjudul italic: *"Basahilah Lidahmu dengan Dzikir dan Al-Qur'an Setiap Saat"*.
+3. **Card Grid Menu Ibadah (4 kolom × 2 baris):**
+   - Kotak ikon pastel (`rounded-2xl`) dengan label di bawah:
+     - `Al-Qur'an` (hijau emerald)
+     - `Maulid` (ungu)
+     - `Tahlil & Yasin` (biru)
+     - `Wirid` (indigo)
+     - `Jadwal Sholat` (oranye/amber)
+     - `Arah Kiblat` (teal/emerald)
+     - `Doa` (oranye lembut)
+     - `Tutorial Ibadah` (hijau mint)
+4. **Card Bawah `Pilih Fitur Ibadah`:**
+   - Header: ikon buku hijau + **`Pilih Fitur Ibadah`** di kiri, pill mint **`AMALIAH`** di kanan.
+   - Area isi dengan empty state italic: *"Klik salah satu menu ikon di atas untuk memilih amaliah dan jadwal."* (atau panel konten fitur aktif saat dipilih).
+
+### C. Kalender (`/kalender`)
+1. **Unified Card (Header Hijau Menyatu dengan Grid Kalender):**
+   - **Bagian Atas Hijau:**
+     - Kiri: judul **`Jumat Pon, 1 Januari 2027`** + subjudul **`23 Rajab 1448`**.
+     - Kanan: 2 tombol ikon lingkaran transparan (`i` info & `⚙` pengaturan kalender).
+   - **Navigasi Bulan:** Panah `<` kiri, tengah **`Januari 2027`** (bold) + **`Rajab - Sya'ban 1448`** (hijau kecil), panah `>` kanan.
+   - **Header Hari:** `Ahad` (merah), `Senin`, `Selasa`, `Rabu`, `Kamis`, `Jumat`, `Sabtu`.
+   - **Setiap Sel Tanggal (3 baris kompak):**
+     - Pojok kiri atas: angka Hijriyah Arab-Indic kecil (contoh `٢٣`).
+     - Tengah: angka Masehi bold (`1`).
+     - Bawah: nama pasaran Jawa (`Pon`, `Wage`, `Kliwon`, `Legi`, `Pahing`).
+     - Titik warna indikator agenda di bawah pasaran (emerald/amber/sky).
+     - Sel aktif / hari ini: bingkai hijau `border-[#0f7a46]` + fill mint lembut `bg-emerald-50/70`.
+2. **Bagian Tab Agenda Bawah:**
+   - 3 tab dengan underline hijau aktif: **`Agenda Saya`**, **`Hari Besar`**, **`Puasa`**.
+   - Header: **`Agenda Jumat Pon, 1 Januari`** + pill mint counter **`1`**.
+   - Tombol aksi kecil: **`+ Tambah`** dan **`G Sync Google`**.
+   - Daftar kartu agenda (contoh: *Tahun Baru Masehi* + pill `Agenda Nasional`).
+
+### D. Pengaturan — Mode Tamu / Umum (`/pengaturan`)
+1. **Accordion `Pintu Akses Resmi`** (ikon gembok + koper emas + chevron kanan).
+2. **Card `TAMPILAN APLIKASI`** (judul kategori uppercase dengan batang vertikal hijau kecil):
+   - Baris `Mode Tampilan` / `Mode Terang (Light)` dengan ikon matahari kuning + toggle switch kanan.
+3. **Card `LOKASI & JADWAL SHALAT`:**
+   - Dropdown `PILIH KOTA / KAB. LOKASI ANDA` (default: `Kab. Demak (PPTQ Asnawiyyah)`).
+   - **5 mini-tile sejajar** (`Subuh`, `Dzuhur`, `Ashar`, `Maghrib`, `Isya`) berisi label + jam WIB; tile waktu aktif diberi aksen mint/hijau muda.
+4. **Card `NOTIFIKASI`:**
+   - Baris `Pengingat Azan & Shalat` + toggle switch hijau aktif.
+   - Dropdown `Lantunan Azan Reguler:` (`Makkah Al-Mukarramah`).
+   - Dropdown `Khusus Waktu Subuh:` (`Subuh Abu Hazim (Tatswib Subuh)`) dengan label kanan `Ada Tatswib Subuh`.
+   - Footer baris: `Mode: Suara & Spanduk Aplikasi` + tombol pill `Tes Bunyi Azan`.
+
+### E. Pengaturan — Mode Admin Login (`/pengaturan`)
+1. **Kartu Profil Gradient Hijau Tua:**
+   - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
+   - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.
+   - Tombol kanan **`→ Keluar`** dalam pill transparan.
+2. **Card `PUSAT KONTROL ADMIN`:**
+   - Header dengan batang hijau + pill kanan **`22 Modul Aktif`**.
+   - Grid ikon pastel **7 kolom** ringkas untuk modul-modul admin (`Berita`, `Banner`, `Notifikasi`, `Data Santri`, `Perpulangan`, `Kedisiplinan`, `Wali Santri`, `Pegawai`, `Tahfidz`, `Evaluasi`, `Keaktifan`, `Izin Asatidz`, `PSB`, `Galeri`, `Program`, `Unit`, `Jadwal Kegiatan`, `Alumni`, `Profil`, `Sosmed`, `Pengguna`, `Peran`).
+3. **Card `KEAMANAN & SESI`:**
+   - Baris key-value: `Mekanisme Sesi` (`Server HMAC-SHA256 Token`), `Level Hak Akses` (`Full Operational Admin`), `Audit Status` (`● Terotentikasi`).
+4. Diikuti card `TAMPILAN APLIKASI`, `LOKASI & JADWAL SHALAT`, dan `NOTIFIKASI`.
+
+---
+
+## 4. Checklist Kemiripan Sebelum Rilis
+- [ ] Header & Bottom Nav memakai hijau brand `#0f5c35` dengan lebar frame `max-w-[430px]`.
+- [ ] Beranda: kartu sholat kompak 2 kolom + menu cepat 4×2 ikon pastel tanpa border card tebal + indikator dot banner + `| Headline` dengan batang oranye.
+- [ ] Portal Ibadah: header `←`, hero gradient `PANDUAN AMALIAH`, grid 4×2 ikon pastel, panel bawah `Pilih Fitur Ibadah`.
+- [ ] Kalender: header hijau menyatu ke grid, angka Hijriyah kecil + Masehi + nama Pasaran di setiap sel, tab `Agenda Saya` / `Hari Besar` / `Puasa`.
+- [ ] Pengaturan: accordion `Pintu Akses Resmi`, toggle Light/Dark, dropdown lokasi + 5 mini-tile sholat, pengaturan azan + tombol `Tes Bunyi Azan`.
