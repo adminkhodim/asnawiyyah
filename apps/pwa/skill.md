@@ -72,7 +72,12 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
    - Wajib memiliki hero gradient hijau `Wadah Kreativitas & Potensi Santri` (`text-amber-300`) tanpa tab/filter.
    - Ambil data dari Supabase `unit_kegiatan?status=eq.Aktif&order=urutan.asc` (gambar dari `gambar_url`/`gambar`/`image` dengan `referrerPolicy="no-referrer"`).
 
-10. **Performa & Kebersihan Kode**
+10. **Profil Pesantren (`/profil`) & Submenu (`/profil/sejarah`, `/profil/visi-misi`, `/profil/struktur`)**
+    - Pertahankan grid **3 kolom** submenu (`Sejarah`, `Visi Misi`, `Struktur`) di bawah hero gradient `linear-gradient(135deg, #022c22 0%, #064e3b 50%, #047857 100%)`.
+    - Setiap submenu wajib memiliki tombol kembali `←` ke `/profil` dan tombol rumah kanan ke `/`.
+    - `/profil/struktur` wajib memakai grid 2 kolom avatar lingkaran berborder hijau `#0f7a46` dari Supabase `pengaturan` (`struktur_kepengurusan`).
+
+11. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.

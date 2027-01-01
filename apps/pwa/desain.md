@@ -186,7 +186,28 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
 - **Hero Gradient Card:** `from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25] rounded-3xl p-5 text-white`, judul kuning **`Wadah Kreativitas & Potensi Santri`**, subtitle `text-xs text-emerald-100`.
 - **Daftar Kartu Unit:** kartu `bg-slate-50 border border-slate-100 rounded-3xl p-4 space-y-3` dengan foto penuh **`h-36 w-full rounded-2xl object-cover`** (`referrerPolicy="no-referrer"`), baris meta (pill amber kategori `bg-amber-100 text-amber-800` + jadwal kanan dengan ikon kalender), judul bold, & deskripsi lengkap.
 
-### I. Pengaturan — Mode Admin Login (`/pengaturan`)
+### I. Profil Pesantren (`/profil`) & 3 Submenu
+- **Halaman Utama `/profil`:**
+  - Header internal: tombol `←` persegi (`h-9 w-9 rounded-xl bg-slate-100`) → `/`, eyebrow **`TENTANG KAMI`**, judul **`Profil PPTQ Asnawiyyah`**.
+  - **Hero Gradient Card** (`linear-gradient(135deg, #022c22 0%, #064e3b 50%, #047857 100%)`, `rounded-[2rem]`, aksen lingkaran putih tipis kanan):
+    - 2 pill atas: kuning **`Pilangwetan, Demak`** (`bg-amber-400 text-emerald-950`) & frosted **`Berdiri sejak 1981`**.
+    - Kicker `Pondok Pesantren Tahfidzul Qur'an`, judul **`PPTQ Asnawiyyah`**, subtitle deskripsi singkat.
+  - **Grid 3 Submenu (`grid-cols-3 gap-3`):**
+    1. **`Sejarah`** (`/profil/sejarah`, ikon landmark)
+    2. **`Visi Misi`** (`/profil/visi-misi`, ikon target/bullseye)
+    3. **`Struktur`** (`/profil/struktur`, ikon sitemap)
+    - Setiap card putih `rounded-[1.5rem]`, lingkaran ikon `bg-emerald-50 text-emerald-700`, label uppercase kecil bold.
+- **Submenu `/profil/sejarah`:**
+  - Header `←` (kembali ke `/profil`) + ikon rumah kanan (ke `/`).
+  - Kartu highlight **`Didirikan` / `1981` / `5 Desember 1981`** (`bg-emerald-50 border-emerald-100 rounded-3xl`) + kartu narasi `bg-slate-50 rounded-3xl`.
+- **Submenu `/profil/visi-misi`:**
+  - Header `←` + ikon rumah kanan.
+  - Kartu `rounded-3xl bg-slate-50` dengan kotak ikon putih `Target` + heading **`Arah & Tujuan`** + narasi visi & misi dari Supabase `pengaturan`.
+- **Submenu `/profil/struktur`:**
+  - Header `←` + ikon rumah kanan.
+  - Grid **2 kolom** kartu pengurus (`bg-slate-50 rounded-3xl p-4 text-center`): avatar lingkaran `h-24 w-24 border-2 border-[#0f7a46]` (`referrerPolicy="no-referrer"` + fallback inisial), pill jabatan `bg-[#e6f6ee] text-[#0f5c35]`, dan nama bold. Data dari Supabase `pengaturan` (`struktur_kepengurusan`).
+
+### J. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.
