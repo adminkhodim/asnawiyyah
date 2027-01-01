@@ -90,7 +90,13 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - Tombol **`Isi Formulir Pendaftaran`** wajib mengarah ke **`/psb/daftar`** di dalam `apps/pwa` (tidak melempar pengguna keluar aplikasi).
     - `/psb/daftar` wajib mengikuti `/app/ppdb/`: sub-tab `Formulir Daftar` & `Cek Kelulusan`, wave banner, 3-step wizard (`Isi Data Diri` → `Upload Berkas` → `Kartu & Bukti`), Sections A/B/C + EMIS opsional, dan `Dokumen Resmi & Download`.
 
-14. **Performa & Kebersihan Kode**
+14. **Submenu Al-Qur'an (`/ibadah/quran`, `/ibadah/quran/[nomor]`, `/ibadah/quran/halaman/[page]`)**
+    - Tombol `Al-Qur'an` di `/ibadah` wajib mengarah ke `/ibadah/quran` di dalam aplikasi.
+    - `/ibadah/quran` wajib memiliki 2 tab: `Daftar Surah (1-114)` (API `equran.id/api/v2/surat`) dan `Qur'an Pojok (Per Halaman & Juz)` (604 halaman, 30 Juz).
+    - `/ibadah/quran/[nomor]` wajib memiliki toggle `Latin`, `Terjemah`, dan `Putar Murottal`.
+    - `/ibadah/quran/halaman/[page]` wajib menampilkan Mushaf Kemenag RI (`QK_001.webp`..`QK_604.webp`) dengan tema `Malam`/`Putih`/`Sepia` dan zoom.
+
+15. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.

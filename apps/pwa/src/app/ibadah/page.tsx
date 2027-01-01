@@ -223,20 +223,20 @@ export default function IbadahPage() {
             })}
           </div>
         ) : active === "quran" ? (
-          <a
-            href="https://quran.nu.or.id"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href="/ibadah/quran"
             className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-emerald-950"
           >
             <div>
               <p className="font-[family-name:var(--font-arabic)] text-base font-bold text-[#0f5c35]">
                 القرآن الكريم
               </p>
-              <p className="text-xs font-extrabold">Buka Mushaf Digital NU Online</p>
+              <p className="text-xs font-extrabold">
+                Buka Al-Qur&apos;an Digital &amp; Qur&apos;an Pojok
+              </p>
             </div>
-            <ExternalLink className="h-4 w-4 text-[#0f7a46]" />
-          </a>
+            <ChevronRight className="h-4 w-4 text-[#0f7a46]" />
+          </Link>
         ) : active === "maulid" ? (
           <div className="space-y-2">
             {[

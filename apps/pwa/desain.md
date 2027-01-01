@@ -250,7 +250,20 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   - **Step 3:** Kartu Bukti Pendaftaran dengan ringkasan data & tombol cetak.
   - **Bottom Section:** `Dokumen Resmi & Download` (`3 Berkas Aktif`).
 
-### M. Pengaturan — Mode Admin Login (`/pengaturan`)
+### M. Submenu Ibadah — Al-Qur'an Digital (`/ibadah/quran`)
+- **Halaman Index `/ibadah/quran`:**
+  - Header: tombol `←` → `/ibadah`, eyebrow **`AL-QUR'AN DIGITAL`**, judul **`Daftar Surah`** (atau `Qur'an Pojok (Per Halaman & Juz)`).
+  - 2-tab pill bar: **`Daftar Surah (1-114)`** & **`Qur'an Pojok (Per Halaman & Juz)`**.
+  - **Tab Daftar Surah:** input pencarian surah + daftar 114 surah (`equran.id/api/v2/surat`) dengan nomor kotak kiri, nama Latin + `Mekah/Madinah • X Ayat`, serta nama Arab + arti di kanan.
+  - **Tab Qur'an Pojok:** kartu `Mushaf Qur'an Pojok (604 Halaman)` + input lompat cepat (`1-604`) + selector horizontal `Juz 1`–`Juz 30` + daftar kartu halaman (`Halaman X`, `Lembar ke-Y`, `Ayat Pojok`).
+- **Surah Reader (`/ibadah/quran/[nomor]`):**
+  - Header kembali + tombol **`Tampilkan Latin`**, **`Tampilkan Terjemah`**, **`Putar Murottal`**.
+  - Kartu ayat: badge nomor bulat emerald, teks Arab RTL `Amiri` (`leading-[2.4]`), serta Latin & Terjemahan opsional.
+- **Mushaf Pojok Reader (`/ibadah/quran/halaman/[page]`):**
+  - Toolbar: `←`, pill `Juz X`, dropdown pilih halaman `1-604`, tema kertas (`Malam`, `Putih`, `Sepia`), zoom (`-`/`100%`/`+`), dan navigasi `<` / `>`.
+  - Menampilkan gambar Mushaf Kemenag RI (`https://media.qurankemenag.net/khat2/QK_XXX.webp`).
+
+### N. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.
