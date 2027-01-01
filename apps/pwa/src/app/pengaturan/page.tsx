@@ -18,6 +18,8 @@ import {
   Users,
   Volume2,
 } from "lucide-react";
+import { AuthModals, AuthModalType, PwaSession } from "@/components/AuthModals";
+import { LoggedInProfileSection } from "@/components/LoggedInProfileSection";
 
 interface MiniTime {
   label: string;
@@ -40,6 +42,8 @@ const SOSMED_ITEMS = [
 ] as const;
 
 export default function PengaturanPage() {
+  const [session, setSession] = useState<PwaSession | null>(null);
+  const [activeModal, setActiveModal] = useState<AuthModalType>(null);
   const [portalOpen, setPortalOpen] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
   const [azanEnabled, setAzanEnabled] = useState(true);
@@ -58,6 +62,10 @@ export default function PengaturanPage() {
         document.documentElement.classList.contains("dark");
       setDarkMode(isDark);
       document.documentElement.classList.toggle("dark", isDark);
+      const savedSession = localStorage.getItem("asnawiyyah_pwa_session");
+      if (savedSession) {
+        setSession(JSON.parse(savedSession));
+      }
     } catch {
       // Ignore
     }
@@ -123,6 +131,29 @@ export default function PengaturanPage() {
       await navigator.clipboard.writeText(url);
       setShareMsg("Tautan aplikasi disalin.");
       setTimeout(() => setShareMsg(""), 2200);
+      const savedSession = localStorage.getItem("asnawiyyah_pwa_session");
+      if (savedSession) {
+        setSession(JSON.parse(savedSession));
+      }
+    } catch {
+      // Ignore
+    }
+  }
+
+  function handleLoginSuccess(next: PwaSession) {
+    setSession(next);
+    setActiveModal(null);
+    try {
+      localStorage.setItem("asnawiyyah_pwa_session", JSON.stringify(next));
+    } catch {
+      // Ignore
+    }
+  }
+
+  function handleLogout() {
+    setSession(null);
+    try {
+      localStorage.removeItem("asnawiyyah_pwa_session");
     } catch {
       // Ignore
     }
@@ -130,105 +161,112 @@ export default function PengaturanPage() {
 
   return (
     <div className="space-y-3.5">
-      <div className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-xs">
-        <button
-          type="button"
-          onClick={() => setPortalOpen((o) => !o)}
-          className="flex w-full items-center justify-between px-4 py-3 text-left"
-        >
-          <span className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-[#0f7a46]">
-              <Lock className="h-3.5 w-3.5" />
+      <AuthModals
+        activeModal={activeModal}
+        onClose={() => setActiveModal(null)}
+        onSuccess={handleLoginSuccess}
+      />
+
+      {session ? (
+        <LoggedInProfileSection session={session} onLogout={handleLogout} />
+      ) : (
+        <div className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-xs">
+          <button
+            type="button"
+            onClick={() => setPortalOpen((o) => !o)}
+            className="flex w-full items-center justify-between px-4 py-3 text-left"
+          >
+            <span className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-[#0f7a46]">
+                <Lock className="h-3.5 w-3.5" />
+              </span>
+              <Briefcase className="h-3.5 w-3.5 text-amber-500" />
+              <span>Pintu Akses Resmi</span>
             </span>
-            <Briefcase className="h-3.5 w-3.5 text-amber-500" />
-            <span>Pintu Akses Resmi</span>
-          </span>
-          {portalOpen ? (
-            <ChevronUp className="h-4 w-4 text-slate-400" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-slate-400" />
+            {portalOpen ? (
+              <ChevronUp className="h-4 w-4 text-slate-400" />
+            ) : (
+              <ChevronDown className="h-4 w-4 text-slate-400" />
+            )}
+          </button>
+
+          {portalOpen && (
+            <div className="space-y-2 border-t border-slate-100 p-3">
+              <button
+                type="button"
+                onClick={() => setActiveModal("wali")}
+                className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5 text-left transition hover:border-emerald-200"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#0f7a46]">
+                  <Users className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0 flex-1 leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-800">
+                      Wali Santri
+                    </span>
+                    <span className="rounded-full bg-[#e6f6ee] px-1.5 py-0.5 text-[8px] font-extrabold text-[#0f7a46]">
+                      Email OTP
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[10px] text-slate-500">
+                    Pantau perkembangan anak
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveModal("admin")}
+                className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5 text-left transition hover:border-blue-200"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <Shield className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0 flex-1 leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-800">
+                      Pengelola / Admin
+                    </span>
+                    <span className="rounded-full bg-blue-50 px-1.5 py-0.5 text-[8px] font-extrabold text-blue-700">
+                      1-Klik / OTP
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[10px] text-slate-500">
+                    Operasional &amp; CMS pesantren
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveModal("pengasuh")}
+                className="flex w-full items-center gap-3 rounded-xl border border-amber-200 bg-[#fffdf2] px-3 py-2.5 text-left transition hover:border-amber-300"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                  <Layers className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0 flex-1 leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-800">
+                      Khidmat Pengasuh
+                    </span>
+                    <span className="rounded-full bg-[#facc15] px-1.5 py-0.5 text-[8px] font-extrabold text-emerald-950">
+                      1-KLIK
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[10px] text-slate-500">
+                    Kiai &amp; Asatidz Pesantren
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-amber-500" />
+              </button>
+            </div>
           )}
-        </button>
-
-        {portalOpen && (
-          <div className="space-y-2 border-t border-slate-100 p-3">
-            <a
-              href="https://www.asnawiyyah.or.id/app/pengaturan"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5 transition hover:border-emerald-200"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#0f7a46]">
-                <Users className="h-4.5 w-4.5" />
-              </span>
-              <div className="min-w-0 flex-1 leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-extrabold text-slate-800">
-                    Wali Santri
-                  </span>
-                  <span className="rounded-full bg-[#e6f6ee] px-1.5 py-0.5 text-[8px] font-extrabold text-[#0f7a46]">
-                    Email OTP
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[10px] text-slate-500">
-                  Pantau perkembangan anak
-                </p>
-              </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
-            </a>
-
-            <a
-              href="https://admin.asnawiyyah.or.id"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5 transition hover:border-blue-200"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                <Shield className="h-4.5 w-4.5" />
-              </span>
-              <div className="min-w-0 flex-1 leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-extrabold text-slate-800">
-                    Pengelola / Admin
-                  </span>
-                  <span className="rounded-full bg-blue-50 px-1.5 py-0.5 text-[8px] font-extrabold text-blue-700">
-                    1-Klik / OTP
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[10px] text-slate-500">
-                  Operasional &amp; CMS pesantren
-                </p>
-              </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
-            </a>
-
-            <a
-              href="https://admin.asnawiyyah.or.id"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-amber-200 bg-[#fffdf2] px-3 py-2.5 transition hover:border-amber-300"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-                <Layers className="h-4.5 w-4.5" />
-              </span>
-              <div className="min-w-0 flex-1 leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-extrabold text-slate-800">
-                    Khidmat Pengasuh
-                  </span>
-                  <span className="rounded-full bg-[#facc15] px-1.5 py-0.5 text-[8px] font-extrabold text-emerald-950">
-                    1-KLIK
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[10px] text-slate-500">
-                  Kiai &amp; Asatidz Pesantren
-                </p>
-              </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-amber-500" />
-            </a>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <section className="space-y-2.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
         <h2 className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
