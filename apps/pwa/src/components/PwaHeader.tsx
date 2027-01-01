@@ -12,7 +12,7 @@ export function PwaHeader() {
         />
       </Link>
       <Link
-        href="/pengaturan"
+        href="/notifikasi"
         aria-label="Pemberitahuan & Approval Izin"
         className="flex h-9 w-9 items-center justify-center rounded-full bg-white/12 text-[#facc15] transition hover:bg-white/20"
       >
