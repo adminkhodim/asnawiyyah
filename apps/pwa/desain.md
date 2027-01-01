@@ -150,7 +150,27 @@ Dokumen ini menyimpan standar desain visual, layout, palet warna, tipografi, dan
   3. **Pesantren Dewasa Putra** — badge `DEWASA PUTRA` (`bg-[#0f7a46] text-white`)
   4. **Pesantren Dewasa Putri** — badge `DEWASA PUTRI` (`bg-purple-600 text-white`)
 
-### F. Pengaturan — Mode Admin Login (`/pengaturan`)
+### F. Detail Program Pilihan (`/program/[slug]`)
+Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-putra`, `dewasa-putri`.
+- **Tema Warna Hero & Bottom CTA:**
+  - `sd-islam-unggulan`: biru (`from-blue-900 via-blue-800 to-cyan-800`, badge `bg-blue-500 text-white`, eyebrow `text-blue-700`)
+  - `tahfidz-anak`: hijau (`from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25]`, badge `bg-amber-500 text-emerald-950`, eyebrow `text-[#0f7a46]`)
+  - `dewasa-putra`: hijau (`from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25]`, badge `bg-[#0f7a46] text-white`, eyebrow `text-[#0f7a46]`)
+  - `dewasa-putri`: ungu (`from-purple-900 via-purple-800 to-[#0a3f25]`, badge `bg-purple-600 text-white`, eyebrow `text-purple-700`)
+- **Container Utama:** 1 kartu putih `rounded-3xl border border-slate-100 bg-white p-4 shadow-sm space-y-6`.
+- **10 Section Berurutan:**
+  1. **Header Kembali:** tombol persegi `←` (`bg-slate-100`) → `/program` + eyebrow `PROGRAM UNGGULAN`.
+  2. **Hero Gradient Card:** badge usia uppercase + judul bold + subtitle kuning italic (`text-amber-300`) + ikon watermark dekoratif (`text-white/10`).
+  3. **Intro Summary Card:** `bg-slate-50 border border-slate-100 rounded-2xl p-4`.
+  4. **Video Profil Kegiatan:** lazy YouTube thumbnail (`aspect-video rounded-2xl`) dengan tombol play merah (`bg-red-600`); saat diklik berubah menjadi iframe YouTube.
+  5. **Keunggulan & Metode Pembelajaran:** 3 kartu (`bg-slate-50 rounded-2xl p-3.5`) dengan wadah ikon pastel.
+  6. **Target Output Santri:** kartu hijau **`bg-emerald-700 text-white rounded-2xl p-4`** berisi daftar `bg-white/10 rounded-xl p-2.5` dengan ikon ceklis kuning `text-amber-400`.
+  7. **Galeri Dokumentasi Kegiatan:** badge `X Foto Tersedia`, carousel `aspect-video` dengan counter `1 / X`, panah prev/next, caption, dan strip thumbnail.
+  8. **Fasilitas Santri:** daftar tile `bg-slate-50 rounded-xl p-3` dengan ikon centang hijau.
+  9. **Prosedur & Persyaratan Pendaftaran:** langkah prosedur + foto prosedur (jika ada), diikuti daftar kartu syarat berikon lingkaran hijau (`bg-emerald-500 text-white`).
+  10. **Biaya Pendidikan & Bottom CTA Banner:** 2 kartu biaya (`Biaya Pendaftaran` & `Biaya Syahriyah (Bulanan)`) dengan daftar *termasuk* (centang hijau) dan *tidak termasuk* (`line-through`, x merah), ditutup banner CTA gradient bertema sama dengan tombol kuning **`Daftar Sekarang ke Form PPDB`** (`/psb`) dan tombol hijau **`Konsultasi via WA`**.
+
+### G. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.

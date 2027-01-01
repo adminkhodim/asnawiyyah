@@ -23,7 +23,7 @@ const DEFAULT_PROGRAMS: ProgramCardData[] = [
     deskripsi:
       "Pendidikan Sekolah Dasar Islam Unggulan memadukan kurikulum nasional dan Pendidikan Religi dengan penerapan nilai-nilai Al-Qur'an.",
     gambar: "",
-    href: "/sd-islam-unggulan",
+    href: "/program/sd-islam-unggulan",
   },
   {
     id: "tahfidz-anak",
@@ -33,7 +33,7 @@ const DEFAULT_PROGRAMS: ProgramCardData[] = [
     deskripsi:
       "Program khusus hafalan Al-Qur'an untuk anak-anak dengan metode seru dan menyenangkan.",
     gambar: "",
-    href: "https://www.asnawiyyah.or.id/pendidikan/tahfidz-anak",
+    href: "/program/tahfidz-anak",
   },
   {
     id: "dewasa-putra",
@@ -43,7 +43,7 @@ const DEFAULT_PROGRAMS: ProgramCardData[] = [
     deskripsi:
       "Program intensif tahfidz dan pendalaman kitab kuning untuk santri dewasa putra.",
     gambar: "",
-    href: "https://www.asnawiyyah.or.id/pendidikan/dewasa-putra",
+    href: "/program/dewasa-putra",
   },
   {
     id: "dewasa-putri",
@@ -53,7 +53,7 @@ const DEFAULT_PROGRAMS: ProgramCardData[] = [
     deskripsi:
       "Program intensif tahfidz Al-Qur'an dan fiqih wanita untuk santri dewasa putri.",
     gambar: "",
-    href: "https://www.asnawiyyah.or.id/pendidikan/dewasa-putri",
+    href: "/program/dewasa-putri",
   },
 ];
 
@@ -68,14 +68,19 @@ function getBadgeStyle(label: string, idx: number): string {
 
 function getProgramHref(slug: string, judul: string): string {
   const lower = `${slug} ${judul}`.toLowerCase();
-  if (lower.includes("sd islam") || lower.includes("sd-islam")) {
-    return "/sd-islam-unggulan";
+  if (lower.includes("sd islam") || lower.includes("sd-islam") || lower.includes("sdiu")) {
+    return "/program/sd-islam-unggulan";
   }
-  const cleanSlug = slug.trim();
-  if (cleanSlug) {
-    return `https://www.asnawiyyah.or.id/pendidikan/${cleanSlug}`;
+  if (lower.includes("tahfidz anak") || lower.includes("tahfidz-anak")) {
+    return "/program/tahfidz-anak";
   }
-  return "https://www.asnawiyyah.or.id/pendidikan/semua-program-pilihan";
+  if (lower.includes("putri")) {
+    return "/program/dewasa-putri";
+  }
+  if (lower.includes("putra")) {
+    return "/program/dewasa-putra";
+  }
+  return "/program";
 }
 
 export default function ProgramPage() {

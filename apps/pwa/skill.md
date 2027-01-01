@@ -58,7 +58,12 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
    - Tampilkan **selalu 1 kolom vertikal** (`aspect-[21/9]`) — jangan pakai `md:grid-cols-3` di dalam frame `max-w-[430px]` agar teks tidak terpotong di layar desktop.
    - Setiap kartu wajib berupa foto *full-bleed* + overlay gelap `from-black/90 via-black/40 to-transparent` + badge kategori warna-warni (`blue-500`, `amber-500`, `#0f7a46`, `purple-600`) + `selengkapnya >` (`text-amber-300`) + judul putih + deskripsi `line-clamp-1`.
 
-7. **Performa & Kebersihan Kode**
+7. **Detail Program Pilihan (`/program/[slug]`)**
+   - Wajib memiliki **10 section berurutan** sesuai `apps/pwa/desain.md` bagian F (`Header Kembali` → `Hero Gradient` → `Intro` → `Video Profil Lazy YouTube` → `Keunggulan` → `Target Output (bg-emerald-700)` → `Galeri Carousel` → `Fasilitas` → `Prosedur & Persyaratan` → `Biaya Pendidikan` → `Bottom CTA`).
+   - Tema warna hero & bottom CTA wajib mengikuti program: biru (`sd-islam-unggulan`), hijau (`tahfidz-anak` & `dewasa-putra`), ungu (`dewasa-putri`).
+   - Semua gambar wajib memakai `referrerPolicy="no-referrer"`, `loading="lazy"`, dan fallback aman jika gagal dimuat.
+
+8. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.
