@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Amiri } from "next/font/google";
-import { PwaHeader } from "@/components/PwaHeader";
-import { BottomNav } from "@/components/BottomNav";
+import { PwaShell } from "@/components/PwaShell";
 import { SwRegister } from "@/components/SwRegister";
 import "./globals.css";
 
@@ -49,13 +48,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-[#e9eff2] font-sans text-slate-900">
         <SwRegister />
-        <div className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-[#f4f7f8] shadow-[0_0_24px_rgba(15,23,42,0.08)]">
-          <PwaHeader />
-          <main className="flex-1 overflow-y-auto px-3.5 pb-24 pt-3">
-            {children}
-          </main>
-          <BottomNav />
-        </div>
+        <PwaShell>{children}</PwaShell>
       </body>
     </html>
   );
