@@ -300,7 +300,17 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
 - Hero gradient emerald (`FIKIH IBADAH SANTRI`, `8 Bab Panduan Praktis`, HR. Bukhari 631).
 - Pencarian + filter chips + 8 bab panduan dengan modal rincian materi.
 
-### U. Pengaturan — Mode Admin Login (`/pengaturan`)
+### U. Berita (`AsnawiyyahNews`: `/berita` & `/berita/[id]`)
+- **Halaman `/berita`:**
+  - Top bar putih: `←` + pill **`Terverifikasi`** (`bg-emerald-50 text-emerald-700`) + input cari `Cari berita...`.
+  - Bar kategori hijau tua (`bg-[#0f5c35] rounded-xl px-2 py-1`): `Semua`, `Dawuh Pengasuh`, `Kabar Alumni`, `Warta Pondok`, `Prestasi Santri`, `Artikel & Opini`, `Kajian Keilmuan`, `PSB` (aktif: `bg-white text-emerald-900`).
+  - **Featured Headline Card:** gambar `aspect-[16/10]`, badge kategori, penulis, tanggal, views, judul bold, ringkasan 2 baris, & CTA **`Baca Selengkapnya →`**.
+  - **Warta & Artikel Lainnya:** titik hijau + counter kanan + kartu horizontal (`w-24 h-20` thumbnail, badge kategori, tanggal, penulis, views, judul 2 baris).
+- **Halaman `/berita/[id]`:**
+  - Sticky sub-header: `←` + wordmark **`AsnawiyyahNews`** + tombol **Bagikan**, **Markah (Bookmark)**, & **`aA` Ukuran Teks** (`Kecil`/`Normal`/`Besar`).
+  - Kartu artikel: badge + tanggal, judul `h1`, baris penulis + `X kali dibaca`, gambar `aspect-video`, callout ringkasan (`border-l-4 border-emerald-600 bg-emerald-50/60 italic`), isi artikel terformat rapi (heading, bold, italic tanpa simbol Markdown mentah), & footer bagikan (**`WhatsApp`**, **`Facebook`**, **`Salin`**, **`← AsnawiyyahNews`**).
+
+### V. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.

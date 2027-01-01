@@ -105,7 +105,11 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - `/ibadah/tahlil-yasin` wajib memiliki 3 tab (`Susunan Tahlil`, `Surat Yasin`, `Doa Arwah`) + toggle `Latin` & `Terjemah`.
     - `/ibadah/wirid`, `/ibadah/doa`, dan `/ibadah/tutorial-ibadah` wajib memiliki hero banner, search bar, filter chips, dan modal rincian daftar isi/materi.
 
-17. **Performa & Kebersihan Kode**
+17. **Berita (`AsnawiyyahNews`: `/berita` & `/berita/[id]`)**
+    - `/berita` wajib memiliki bar kategori hijau tua `#0f5c35` (aktif: `bg-white text-emerald-900`), kartu Featured Headline `aspect-[16/10]`, dan section `Warta & Artikel Lainnya`.
+    - `/berita/[id]` wajib memiliki sticky sub-header `AsnawiyyahNews` (Bagikan, Markah, `aA` ukuran teks), callout ringkasan emerald, formatter Markdown bersih (tanpa `#` / `**` / `*` mentah), dan footer bagikan (`WhatsApp`, `Facebook`, `Salin`).
+
+18. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.
