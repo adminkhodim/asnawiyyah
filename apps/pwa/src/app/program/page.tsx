@@ -88,7 +88,7 @@ export default function ProgramPage() {
     const sbKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (!sbUrl || !sbKey) return;
 
-    fetch(`${sbUrl}/rest/v1/program?order=urutan.asc&limit=12`, {
+    fetch(`${sbUrl}/rest/v1/programs?status=eq.published&order=sort_order.asc`, {
       headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` },
     })
       .then((res) => (res.ok ? res.json() : null))
@@ -96,14 +96,14 @@ export default function ProgramPage() {
         if (!mounted || !Array.isArray(list) || list.length === 0) return;
         setPrograms(
           list.map((r: Record<string, unknown>, idx: number) => {
-            const judul = String(r.nama || r.judul || r.title || "Program Pesantren");
-            const badge = String(r.kategori || r.jenjang || r.badge || "Program").trim();
-            const slug = String(r.slug || "");
-            const deskripsi = String(r.deskripsi || r.ringkasan || "")
+            const judul = String(r.name || r.title || r.nama || r.judul || "Program Pesantren");
+            const badge = String(r.badge || r.kategori || r.jenjang || "Program").trim();
+            const slug = String(r.slug || r.id || "");
+            const deskripsi = String(r.description || r.summary || r.deskripsi || r.ringkasan || "")
               .replace(/<[^>]+>/g, " ")
               .replace(/\s+/g, " ")
               .trim();
-            const gambar = String(r.gambar_url || r.gambar || r.image || r.cover_url || "").trim();
+            const gambar = String(r.image || r.image_url || r.gambar_url || r.gambar || r.cover_url || "").trim();
             return {
               id: String(r.id || slug || `prog-${idx}`),
               judul,
@@ -154,6 +154,7 @@ export default function ProgramPage() {
                   src={item.gambar}
                   alt={item.judul}
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                   onError={() =>
                     setBrokenImages((prev) => ({ ...prev, [item.id]: true }))
                   }
