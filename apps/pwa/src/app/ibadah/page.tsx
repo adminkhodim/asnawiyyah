@@ -175,11 +175,13 @@ export default function IbadahPage() {
               </>
             );
 
-            if (key === "quran") {
+            if (key === "quran" || key === "maulid") {
+              const targetHref =
+                key === "quran" ? "/ibadah/quran" : "/ibadah/maulid";
               return (
                 <Link
                   key={key}
-                  href="/ibadah/quran"
+                  href={targetHref}
                   className="flex flex-col items-center gap-1.5 text-center transition active:scale-95"
                 >
                   {iconBox}

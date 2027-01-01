@@ -96,7 +96,11 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - `/ibadah/quran/[nomor]` wajib memiliki toggle `Latin`, `Terjemah`, dan `Putar Murottal`.
     - `/ibadah/quran/halaman/[page]` wajib menampilkan Mushaf Kemenag RI (`QK_001.webp`..`QK_604.webp`) dengan tema `Malam`/`Putih`/`Sepia` dan zoom.
 
-15. **Performa & Kebersihan Kode**
+15. **Submenu Maulid (`/ibadah/maulid`)**
+    - Tombol `Maulid` di `/ibadah` wajib mengarah langsung ke `/ibadah/maulid`.
+    - Tampilkan 4 kartu kitab sesuai `apps/pwa/desain.md` Bagian N (`Qasidah Burdah` highlight emerald → `/ibadah/qasidah-burdah`, `Maulid Ad-Diba'i` → `/ibadah/maulid-dibai`, `Simtuddurar`, & `Al-Barzanji`).
+
+16. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.

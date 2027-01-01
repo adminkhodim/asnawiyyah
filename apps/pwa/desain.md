@@ -263,7 +263,15 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   - Toolbar: `←`, pill `Juz X`, dropdown pilih halaman `1-604`, tema kertas (`Malam`, `Putih`, `Sepia`), zoom (`-`/`100%`/`+`), dan navigasi `<` / `>`.
   - Menampilkan gambar Mushaf Kemenag RI (`https://media.qurankemenag.net/khat2/QK_XXX.webp`).
 
-### N. Pengaturan — Mode Admin Login (`/pengaturan`)
+### N. Submenu Ibadah — Kitab Maulid Nabi (`/ibadah/maulid`)
+- **Header Card:** tombol `← Kembali` (`/ibadah`) di kiri + pill ungu **`MAULID`** (`bg-purple-100 text-purple-800`) dan judul **`Kitab Maulid Nabi`** di kanan.
+- **4 Kartu Kitab (`space-y-2.5`):**
+  1. **Qasidah Burdah (قصيدة البردة)** — kartu highlight gradient emerald (`border-2 border-emerald-500/30`), ikon kotak emerald solid, pill `10 FASAL`, menuju `/ibadah/qasidah-burdah`.
+  2. **Maulid Ad-Diba'i (الإمام الديبعي)** — kartu putih, ikon kotak ungu lembut (`bg-purple-100 text-purple-700`), menuju `/ibadah/maulid-dibai`.
+  3. **Maulid Simtuddurar (سمط الدرر)** — kartu putih, ikon abu-abu (`bg-slate-100 text-slate-600`), subjudul *Al-Habib Ali bin Muhammad Al-Habsyi*.
+  4. **Maulid Al-Barzanji (البرزنجي)** — kartu putih, ikon abu-abu, subjudul *Sayyid Ja'far bin Hasan Al-Barzanji*.
+
+### O. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.
