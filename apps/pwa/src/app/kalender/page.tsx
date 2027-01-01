@@ -3,18 +3,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Info, Plus, Settings } from "lucide-react";
 
-interface KegiatanItem {
-  id: string;
-  judul: string;
-  waktu: string;
-  deskripsi: string;
-  tipe: string;
-}
-
 const HARI_PANJANG = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] as const;
 const HARI_HEADER = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] as const;
 const PASARAN = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"] as const;
 const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+
+const HARI_BESAR_LIST = [
+  { title: "1 Muharram 1448 H", desc: "Tahun Baru Islam", badge: "Hari Besar" },
+  { title: "12 Rabiul Awal 1448 H", desc: "Maulid Nabi Muhammad SAW", badge: "Hari Besar" },
+  { title: "27 Rajab 1448 H", desc: "Isra Mi'raj Nabi Muhammad SAW", badge: "Hari Besar" },
+  { title: "1 Syawal 1448 H", desc: "Hari Raya Idul Fitri", badge: "Hari Besar" },
+] as const;
+
+const PUASA_LIST = [
+  { title: "Puasa Senin & Kamis", desc: "Sunnah mingguan setiap Senin dan Kamis", badge: "Sunnah" },
+  { title: "Puasa Ayyamul Bidh", desc: "Tanggal 13, 14, 15 setiap bulan Hijriyah", badge: "Sunnah" },
+] as const;
 
 function toArabicDigits(num: string): string {
   return num.replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)] ?? d);
@@ -75,16 +79,14 @@ function isSameDay(a: Date, b: Date): boolean {
   );
 }
 
-type AgendaTab = "agenda" | "haribesar" | "puasa";
+type KalenderTab = "agenda" | "haribesar" | "puasa";
 
 export default function KalenderPage() {
   const [today, setToday] = useState<Date | null>(null);
   const [viewYear, setViewYear] = useState(2027);
   const [viewMonth, setViewMonth] = useState(0);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [tab, setTab] = useState<AgendaTab>("agenda");
-  const [kegiatan, setKegiatan] = useState<KegiatanItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState<KalenderTab>("agenda");
 
   useEffect(() => {
     const now = new Date();
@@ -92,51 +94,6 @@ export default function KalenderPage() {
     setSelectedDate(now);
     setViewYear(now.getFullYear());
     setViewMonth(now.getMonth());
-  }, []);
-
-  useEffect(() => {
-    let mounted = true;
-    const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const sbKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!sbUrl || !sbKey) {
-      setLoading(false);
-      return;
-    }
-
-    fetch(
-      `${sbUrl}/rest/v1/jadwal_kegiatan?status=eq.Aktif&order=urutan.asc&limit=60`,
-      {
-        headers: {
-          apikey: sbKey,
-          Authorization: `Bearer ${sbKey}`,
-        },
-      }
-    )
-      .then((res) => (res.ok ? res.json() : null))
-      .then((list) => {
-        if (!mounted) return;
-        if (Array.isArray(list)) {
-          setKegiatan(
-            list.map((row: Record<string, unknown>, idx: number) => ({
-              id: String(row.id || `keg-${idx}`),
-              judul: String(
-                row.judul || row.nama_kegiatan || row.kegiatan || "Kegiatan Santri"
-              ),
-              waktu: String(row.waktu || row.jam || row.tanggal || "").trim(),
-              deskripsi: String(row.deskripsi || row.keterangan || "").trim(),
-              tipe: String(row.tipe || "harian").trim().toLowerCase(),
-            }))
-          );
-        }
-        setLoading(false);
-      })
-      .catch(() => {
-        if (mounted) setLoading(false);
-      });
-
-    return () => {
-      mounted = false;
-    };
   }, []);
 
   const calendarCells = useMemo(() => {
@@ -172,22 +129,6 @@ export default function KalenderPage() {
       }),
     [viewYear, viewMonth]
   );
-
-  const activeItems = useMemo(() => {
-    if (tab === "haribesar") {
-      return kegiatan.filter(
-        (k) => k.tipe === "tahunan" || k.tipe === "bulanan"
-      );
-    }
-    if (tab === "puasa") {
-      return kegiatan.filter((k) =>
-        k.judul.toLowerCase().includes("puasa")
-      );
-    }
-    return kegiatan.filter(
-      (k) => k.tipe === "harian" || k.tipe === "mingguan"
-    );
-  }, [kegiatan, tab]);
 
   function prevMonth() {
     if (viewMonth === 0) {
@@ -225,7 +166,7 @@ export default function KalenderPage() {
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            aria-label="Informasi Kalender"
+            aria-label="Kembali ke Hari Ini"
             onClick={() => {
               const now = new Date();
               setToday(now);
@@ -247,7 +188,7 @@ export default function KalenderPage() {
         </div>
       </div>
 
-      <div className="px-3 pb-3 pt-3.5">
+      <div className="px-3 pb-4 pt-3.5">
         <div className="mb-3 flex items-center justify-between px-1">
           <button
             type="button"
@@ -362,64 +303,75 @@ export default function KalenderPage() {
         </div>
 
         <div className="mt-3 space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <p className="text-xs font-extrabold text-slate-800">
-                Agenda{" "}
-                {activeDate
-                  ? `${HARI_PANJANG[activeDate.getDay()]} ${getPasaran(activeDate)}, ${activeDate.getDate()} ${activeDate.toLocaleDateString("id-ID", { month: "long" })}`
-                  : ""}
+          {tab === "agenda" && (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-extrabold text-slate-800">
+                  Catatan{" "}
+                  {activeDate
+                    ? `${HARI_PANJANG[activeDate.getDay()]} ${getPasaran(activeDate)}, ${activeDate.getDate()} ${activeDate.toLocaleDateString("id-ID", { month: "long" })}`
+                    : ""}
+                </p>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#0f7a46]"
+                  >
+                    <Plus className="h-3 w-3" />
+                    <span>Tambah</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600"
+                  >
+                    <span className="font-extrabold text-amber-500">G</span>
+                    <span>Sync Google</span>
+                  </button>
+                </div>
+              </div>
+              <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 py-4 text-center text-[11px] text-slate-400">
+                Belum ada catatan pribadi pada tanggal ini.
               </p>
-              <span className="rounded-full bg-[#e6f6ee] px-1.5 py-0.5 text-[9px] font-extrabold text-[#0f7a46]">
-                {activeItems.length}
-              </span>
-            </div>
-          </div>
+            </>
+          )}
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-[#0f7a46]"
-            >
-              <Plus className="h-3 w-3" />
-              <span>Tambah</span>
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600"
-            >
-              <span className="font-extrabold text-amber-500">G</span>
-              <span>Sync Google</span>
-            </button>
-          </div>
-
-          {loading ? (
-            <div className="h-14 animate-pulse rounded-xl bg-slate-100" />
-          ) : activeItems.length === 0 ? (
-            <p className="py-3 text-center text-[11px] text-slate-400">
-              Belum ada agenda untuk tab ini.
-            </p>
-          ) : (
+          {tab === "haribesar" && (
             <div className="space-y-2">
-              {activeItems.slice(0, 8).map((item) => (
+              {HARI_BESAR_LIST.map((item) => (
                 <div
-                  key={item.id}
-                  className="rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2"
+                  key={item.title}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div>
                     <p className="text-[11px] font-extrabold text-slate-800">
-                      {item.judul}
+                      {item.title}
                     </p>
-                    <span className="shrink-0 rounded-full bg-[#e6f6ee] px-2 py-0.5 text-[9px] font-bold capitalize text-[#0f7a46]">
-                      {item.tipe}
-                    </span>
+                    <p className="text-[10px] text-slate-500">{item.desc}</p>
                   </div>
-                  {(item.waktu || item.deskripsi) && (
-                    <p className="mt-0.5 line-clamp-1 text-[10px] text-slate-500">
-                      {item.waktu ? `${item.waktu} · ` : ""}
-                      {item.deskripsi}
+                  <span className="shrink-0 rounded-full bg-[#e6f6ee] px-2 py-0.5 text-[9px] font-bold text-[#0f7a46]">
+                    {item.badge}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {tab === "puasa" && (
+            <div className="space-y-2">
+              {PUASA_LIST.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2"
+                >
+                  <div>
+                    <p className="text-[11px] font-extrabold text-slate-800">
+                      {item.title}
                     </p>
-                  )}
+                    <p className="text-[10px] text-slate-500">{item.desc}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">
+                    {item.badge}
+                  </span>
                 </div>
               ))}
             </div>
