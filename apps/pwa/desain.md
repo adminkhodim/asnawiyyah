@@ -271,7 +271,36 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   3. **Maulid Simtuddurar (سمط الدرر)** — kartu putih, ikon abu-abu (`bg-slate-100 text-slate-600`), subjudul *Al-Habib Ali bin Muhammad Al-Habsyi*.
   4. **Maulid Al-Barzanji (البرزنجي)** — kartu putih, ikon abu-abu, subjudul *Sayyid Ja'far bin Hasan Al-Barzanji*.
 
-### O. Pengaturan — Mode Admin Login (`/pengaturan`)
+### O. Submenu Ibadah — Tahlil & Yasin (`/ibadah/tahlil-yasin`)
+- Header: `← Kembali` (`/ibadah`) + pill biru **`AMALIAH NU`** / **`Susunan Tahlil Lengkap`**.
+- Segmented 3-tab bar: **`Susunan Tahlil`**, **`Surat Yasin`**, **`Doa Arwah`**.
+- Toggle bar: **`Tampilkan Latin`** & **`Tampilkan Terjemah`** (plus **`Putar Murottal`** di tab Surat Yasin).
+- Memakai data offline `/data/data-tahlil-yasin.js` (`dataTahlil` & `dataYasin`).
+
+### P. Submenu Ibadah — Wirid (`/ibadah/wirid`)
+- Header: `← Kembali` + pill indigo **`AMALIAH NAHDLIYIN`** / **`Kumpulan Wirid & Dzikir`**.
+- Hero gradient indigo gelap (`REFERENSI NU ONLINE`, `8 Kategori Utama`, ayat QS. Ar-Ra'd: 28).
+- Pencarian + filter chips (9 chip) + 8 kartu kategori (`Wirid Harian`, `Shalawat`, `Asmaul Husna`, `Istighotsah & Mujahadah`, `Ratib`, `Hizib`, `Manaqib Syekh Abdul Qadir` → `/ibadah/manaqib`, `Dala'ilul Khairat`). Klik kategori membuka modal daftar isi.
+
+### Q. Submenu Ibadah — Jadwal Sholat (`/ibadah/jadwal-sholat`)
+- Header rapi (tanpa overlap di mobile) + dropdown pilih **11 kota** (`Kab. Demak (PPTQ Asnawiyyah)`, Semarang, Kudus, Jepara, Surakarta, Surabaya, Jakarta, Bandung, Yogyakarta, Makassar, Medan) + tombol `Salin`.
+- Hero countdown hijau (`WAKTU TERDEKAT`, jam sholat berikutnya, countdown live, tombol `Hari Ini`) + **8 kartu waktu** (`Imsak`, `Subuh`, `Terbit`, `Dhuha`, `Zuhur`, `Ashar`, `Maghrib`, `Isya'`).
+
+### R. Submenu Ibadah — Arah Kiblat (`/ibadah/arah-kiblat`)
+- Kartu kompas gradient teal gelap (`#0c7062` → `#053e36`), header `←` + judul `Arah Kiblat`, tombol GPS & dropdown kota.
+- Menampilkan derajat kiblat (mis. **`294.48°`**), dial kompas `U/T/S/B`, jarak ke Masjidil Haram (`8.333 km`), dan tombol sensor kompas perangkat.
+
+### S. Submenu Ibadah — Doa (`/ibadah/doa`)
+- Header: `← Kembali` + pill oranye **`AMALIAH NAHDLIYIN`** / **`Kumpulan Doa Harian & Pilihan`**.
+- Hero gradient amber/oranye (`REFERENSI NU ONLINE DOA`, `10 Kategori Utama`, QS. Ghafir: 60).
+- Pencarian + filter chips + 10 kartu kategori doa dengan modal daftar isi.
+
+### T. Submenu Ibadah — Tutorial Ibadah (`/ibadah/tutorial-ibadah`)
+- Header: `← Kembali` + pill emerald **`FIKIH SYAFI'IYYAH`** / **`Tutorial & Panduan Ibadah Santri`**.
+- Hero gradient emerald (`FIKIH IBADAH SANTRI`, `8 Bab Panduan Praktis`, HR. Bukhari 631).
+- Pencarian + filter chips + 8 bab panduan dengan modal rincian materi.
+
+### U. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.

@@ -1,0 +1,279 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { AlignLeft, ArrowLeft, ArrowUp, Languages } from "lucide-react";
+
+type TahlilTab = "tahlil" | "yasin" | "doa";
+
+interface LineItem {
+  arab?: string;
+  latin?: string;
+  terjemah?: string;
+}
+
+interface TahlilEntry {
+  id: string;
+  title: string;
+  lines: LineItem[];
+}
+
+function parseTahlilScript(source: string): {
+  tahlil: TahlilEntry[];
+  yasin: TahlilEntry | null;
+} {
+  const fn = new Function(
+    `${source}\nreturn { tahlil: typeof dataTahlil !== 'undefined' ? dataTahlil : [], yasin: typeof dataYasin !== 'undefined' ? dataYasin : null };`
+  );
+  const res = fn() as { tahlil: Record<string, unknown>[]; yasin: Record<string, unknown> | null };
+
+  const normalize = (entry: Record<string, unknown>, idx: number): TahlilEntry => {
+    const arr = (entry.content || entry.verses || entry.ayat || entry.items || []) as unknown[];
+    const lines: LineItem[] = Array.isArray(arr)
+      ? arr.map((it) => {
+          if (typeof it === "string") return { arab: it };
+          const o = (it || {}) as Record<string, unknown>;
+          return {
+            arab: o.arab || o.arabic ? String(o.arab || o.arabic) : undefined,
+            latin: o.latin || o.transliterasi ? String(o.latin || o.transliterasi) : undefined,
+            terjemah:
+              o.terjemah || o.terjemahan || o.arti || o.id
+                ? String(o.terjemah || o.terjemahan || o.arti || o.id)
+                : undefined,
+          };
+        })
+      : [];
+    return {
+      id: String(entry.id || `t-${idx}`),
+      title: String(entry.title || entry.judul || `Bagian ${idx + 1}`),
+      lines,
+    };
+  };
+
+  return {
+    tahlil: Array.isArray(res.tahlil) ? res.tahlil.map(normalize) : [],
+    yasin: res.yasin ? normalize(res.yasin, 0) : null,
+  };
+}
+
+export default function TahlilYasinPage() {
+  const [tab, setTab] = useState<TahlilTab>("tahlil");
+  const [tahlilList, setTahlilList] = useState<TahlilEntry[]>([]);
+  const [yasinData, setYasinData] = useState<TahlilEntry | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [showLatin, setShowLatin] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch("/data/data-tahlil-yasin.js")
+      .then((res) => (res.ok ? res.text() : ""))
+      .then((text) => {
+        if (!mounted) return;
+        if (text) {
+          try {
+            const parsed = parseTahlilScript(text);
+            setTahlilList(parsed.tahlil);
+            setYasinData(parsed.yasin);
+          } catch {
+            // Ignore parse error
+          }
+        }
+        setLoading(false);
+      })
+      .catch(() => {
+        if (mounted) setLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const doaItems = tahlilList.filter((item) =>
+    item.title.toLowerCase().includes("doa")
+  );
+  const mainTahlil = tahlilList.filter(
+    (item) => !item.title.toLowerCase().includes("doa")
+  );
+
+  const badgeText =
+    tab === "tahlil"
+      ? "AMALIAH NU"
+      : tab === "yasin"
+        ? "MAKKIYAH • 83 AYAT"
+        : "DOA & MUNAJAT";
+  const headerTitle =
+    tab === "tahlil"
+      ? "Susunan Tahlil Lengkap"
+      : tab === "yasin"
+        ? "Surat Yasin (83 Ayat)"
+        : "Doa Tahlil & Arwah";
+
+  const activeEntries =
+    tab === "tahlil"
+      ? mainTahlil
+      : tab === "doa"
+        ? doaItems.length > 0
+          ? doaItems
+          : tahlilList.slice(-3)
+        : yasinData
+          ? [yasinData]
+          : [];
+
+  return (
+    <div className="space-y-3.5">
+      <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm">
+        <Link
+          href="/ibadah"
+          className="inline-flex items-center gap-2 text-xs font-bold text-slate-700"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+            <ArrowLeft className="h-3.5 w-3.5" />
+          </span>
+          <span>Kembali</span>
+        </Link>
+        <div className="text-right leading-tight">
+          <span className="inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-[9px] font-extrabold uppercase text-blue-800">
+            {badgeText}
+          </span>
+          <h1 className="mt-0.5 text-sm font-bold text-slate-800">
+            {headerTitle}
+          </h1>
+        </div>
+      </div>
+
+      <div className="flex gap-1 rounded-2xl bg-slate-100 p-1">
+        {[
+          { key: "tahlil" as const, label: "Susunan Tahlil" },
+          { key: "yasin" as const, label: "Surat Yasin" },
+          { key: "doa" as const, label: "Doa Arwah" },
+        ].map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => setTab(t.key)}
+            className={`flex-1 rounded-xl py-2 text-[11px] font-bold transition ${
+              tab === t.key
+                ? "bg-white text-blue-800 shadow-sm"
+                : "text-slate-500"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          onClick={() => setShowLatin((v) => !v)}
+          className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[10px] font-bold transition ${
+            showLatin
+              ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+              : "border border-slate-200 bg-white text-slate-600"
+          }`}
+        >
+          <Languages className="h-3 w-3" />
+          <span>{showLatin ? "Sembunyikan Latin" : "Tampilkan Latin"}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowTranslation((v) => !v)}
+          className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[10px] font-bold transition ${
+            showTranslation
+              ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+              : "border border-slate-200 bg-white text-slate-600"
+          }`}
+        >
+          <AlignLeft className="h-3 w-3" />
+          <span>
+            {showTranslation ? "Sembunyikan Terjemah" : "Tampilkan Terjemah"}
+          </span>
+        </button>
+      </div>
+
+      {tab === "tahlil" && (
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-blue-200 bg-blue-50/70 p-3.5">
+          <div>
+            <p className="text-xs font-extrabold text-blue-950">
+              Susunan Bacaan Tahlil Nahdlatul Ulama
+            </p>
+            <p className="text-[10px] text-blue-700">
+              Hadhrah Fatihah Masyayikh &amp; Sanad PPTQ Asnawiyyah
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setTab("yasin")}
+            className="shrink-0 rounded-xl bg-blue-600 px-3 py-1.5 text-[10px] font-bold text-white"
+          >
+            Baca Yasin
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="space-y-3">
+          {[1, 2, 3].map((n) => (
+            <div key={n} className="h-24 animate-pulse rounded-2xl bg-white" />
+          ))}
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {activeEntries.map((entry, idx) => (
+            <article
+              key={entry.id}
+              className="space-y-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xs"
+            >
+              <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-extrabold text-blue-700">
+                  {idx + 1}
+                </span>
+                <h2 className="text-xs font-extrabold text-slate-800">
+                  {entry.title}
+                </h2>
+              </div>
+              <div className="space-y-3">
+                {entry.lines.map((line, i) => (
+                  <div
+                    key={i}
+                    className="space-y-1.5 border-b border-slate-50 pb-2.5 last:border-b-0 last:pb-0"
+                  >
+                    {line.arab && (
+                      <p
+                        dir="rtl"
+                        className="text-right font-[family-name:var(--font-arabic)] text-xl leading-[2.3] text-slate-900"
+                      >
+                        {line.arab}
+                      </p>
+                    )}
+                    {showLatin && line.latin && (
+                      <p className="text-[11px] italic leading-relaxed text-blue-800">
+                        {line.latin}
+                      </p>
+                    )}
+                    {showTranslation && line.terjemah && (
+                      <p className="text-[11px] leading-relaxed text-slate-600">
+                        {line.terjemah}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-600"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+            <span>Kembali ke Atas</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

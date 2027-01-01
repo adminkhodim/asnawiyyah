@@ -159,45 +159,31 @@ export default function IbadahPage() {
       <section className="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
         <div className="grid grid-cols-4 gap-x-2 gap-y-4">
           {IBADAH_MENU.map(({ key, label, icon: Icon, bg, color }) => {
-            const isSelected = active === key;
-            const iconBox = (
-              <>
+            const hrefMap: Record<FeatureKey, string> = {
+              quran: "/ibadah/quran",
+              maulid: "/ibadah/maulid",
+              tahlil: "/ibadah/tahlil-yasin",
+              wirid: "/ibadah/wirid",
+              sholat: "/ibadah/jadwal-sholat",
+              kiblat: "/ibadah/arah-kiblat",
+              doa: "/ibadah/doa",
+              tutorial: "/ibadah/tutorial-ibadah",
+            };
+            return (
+              <Link
+                key={key}
+                href={hrefMap[key]}
+                className="flex flex-col items-center gap-1.5 text-center transition active:scale-95"
+              >
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl ${bg} ${color} ${
-                    isSelected ? "ring-2 ring-[#0f7a46] ring-offset-1" : ""
-                  }`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-2xl ${bg} ${color}`}
                 >
                   <Icon className="h-[22px] w-[22px]" />
                 </span>
                 <span className="line-clamp-2 text-[10px] font-semibold leading-tight text-slate-700">
                   {label}
                 </span>
-              </>
-            );
-
-            if (key === "quran" || key === "maulid") {
-              const targetHref =
-                key === "quran" ? "/ibadah/quran" : "/ibadah/maulid";
-              return (
-                <Link
-                  key={key}
-                  href={targetHref}
-                  className="flex flex-col items-center gap-1.5 text-center transition active:scale-95"
-                >
-                  {iconBox}
-                </Link>
-              );
-            }
-
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setActive(key)}
-                className="flex flex-col items-center gap-1.5 text-center transition active:scale-95"
-              >
-                {iconBox}
-              </button>
+              </Link>
             );
           })}
         </div>

@@ -100,7 +100,12 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - Tombol `Maulid` di `/ibadah` wajib mengarah langsung ke `/ibadah/maulid`.
     - Tampilkan 4 kartu kitab sesuai `apps/pwa/desain.md` Bagian N (`Qasidah Burdah` highlight emerald → `/ibadah/qasidah-burdah`, `Maulid Ad-Diba'i` → `/ibadah/maulid-dibai`, `Simtuddurar`, & `Al-Barzanji`).
 
-16. **Performa & Kebersihan Kode**
+16. **6 Submenu Ibadah Lainnya (`/ibadah/tahlil-yasin`, `/ibadah/wirid`, `/ibadah/jadwal-sholat`, `/ibadah/arah-kiblat`, `/ibadah/doa`, `/ibadah/tutorial-ibadah`)**
+    - Seluruh 8 ikon di `/ibadah` wajib navigasi langsung ke rute khusus masing-masing.
+    - `/ibadah/tahlil-yasin` wajib memiliki 3 tab (`Susunan Tahlil`, `Surat Yasin`, `Doa Arwah`) + toggle `Latin` & `Terjemah`.
+    - `/ibadah/wirid`, `/ibadah/doa`, dan `/ibadah/tutorial-ibadah` wajib memiliki hero banner, search bar, filter chips, dan modal rincian daftar isi/materi.
+
+17. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.
