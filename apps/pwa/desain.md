@@ -207,7 +207,22 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   - Header `←` + ikon rumah kanan.
   - Grid **2 kolom** kartu pengurus (`bg-slate-50 rounded-3xl p-4 text-center`): avatar lingkaran `h-24 w-24 border-2 border-[#0f7a46]` (`referrerPolicy="no-referrer"` + fallback inisial), pill jabatan `bg-[#e6f6ee] text-[#0f5c35]`, dan nama bold. Data dari Supabase `pengaturan` (`struktur_kepengurusan`).
 
-### J. Pengaturan — Mode Admin Login (`/pengaturan`)
+### J. Ikatan Alumni (`/alumni`) & Form Pendataan (`/alumni/form`)
+- **Halaman `/alumni`:**
+  - Container putih `rounded-3xl bg-white p-4 shadow-sm border border-slate-100 space-y-5`.
+  - Header internal: tombol `←` (`h-8 w-8 rounded-lg bg-slate-100`) → `/`, eyebrow **`HIMPUNAN ALUMNI PESANTREN`**, judul **`Jaringan & Kiprah Alumni (HASANAH)`**.
+  - Hero Gradient Card: pill kuning **`HASANAH`**, judul **`Himpunan Alumni PPTQ Asnawiyyah`**, subtitle kuning italic *"Sambung Sanad, Rekat Silaturahmi, dan Berkhidmat untuk Ummat"*.
+  - **Kiprah & Testimoni Alumni:** data *live* dari Supabase `alumni?izin_publikasi=eq.Ya&order=id.desc&select=*`, kartu dengan avatar foto/inisial berwarna, nama, `Alumni Angkatan <tahun>`, badge profesi/instansi, dan kutipan italic.
+  - **Sebaran Studi Lanjutan Alumni:** 5 chip kampus/pesantren.
+  - **Agenda & Kegiatan Forum HASANAH:** 3 kartu putih (`Silaturahmi Akbar & Reuni`, `Kajian Sanad & Halaqah`, `Khidmat & Beasiswa Santri`).
+  - **Bottom CTA Banner:** tombol kuning **`Update Data Alumni (Form)`** → `/alumni/form`.
+- **Halaman `/alumni/form` (Wizard 3 Langkah):**
+  - Progress bar hijau atas (`1/3` → `2/3` → `3/3`).
+  - Step 1 (**Identitas & Kontak**): `Nama Lengkap *`, `Jenis Kelamin *`, `Nomor WhatsApp Aktif *`, `Link Media Sosial (Opsional)`.
+  - Step 2 (**Riwayat & Aktivitas**): `Tahun Masuk *`, `Tahun Lulus *`, `Program Terakhir *`, `Kesibukan Saat Ini *`, `Instansi/Perusahaan`, `Kesan & Pesan / Testimoni`.
+  - Step 3 (**Domisili & Konfirmasi**): `Provinsi *`, `Kabupaten / Kota *`, `Kecamatan *`, `Desa / Kelurahan *`, `Alamat Lengkap *`, tombol opsional GPS, checkbox izin publikasi, dan tombol **`Simpan Data`** (`POST /rest/v1/alumni`).
+
+### K. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.

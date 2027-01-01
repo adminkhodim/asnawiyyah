@@ -77,7 +77,11 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - Setiap submenu wajib memiliki tombol kembali `←` ke `/profil` dan tombol rumah kanan ke `/`.
     - `/profil/struktur` wajib memakai grid 2 kolom avatar lingkaran berborder hijau `#0f7a46` dari Supabase `pengaturan` (`struktur_kepengurusan`).
 
-11. **Performa & Kebersihan Kode**
+11. **Ikatan Alumni (`/alumni`) & Form Pendataan (`/alumni/form`)**
+    - `/alumni` wajib membaca Supabase `alumni?izin_publikasi=eq.Ya&order=id.desc&select=*` (jangan tampilkan nomor kontak di direktori publik).
+    - Tombol `Update Data Alumni (Form)` wajib mengarah ke `/alumni/form` (wizard 3 langkah) yang mengirim ke Supabase `POST /rest/v1/alumni` dengan nama kolom persis (`nama_lengkap`, `jenis_kelamin`, `no_whatsapp`, `media_sosial`, `tahun_masuk`, `tahun_lulus`, `program_terakhir`, `kesibukan`, `instansi_perusahaan`, `kesan_pesan`, `provinsi`, `kabupaten`, `kecamatan`, `desa_kelurahan`, `alamat_lengkap`, `latitude`, `longitude`, `izin_publikasi`).
+
+12. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.
