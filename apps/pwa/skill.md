@@ -7,6 +7,17 @@ description: Panduan wajib untuk menjaga kemiripan visual 100% saat migrasi atau
 
 Selalu baca [`./desain.md`](./desain.md) sebelum membuat atau mengubah komponen/halaman di `apps/pwa`.
 
+## Alur Kerja Wajib Setiap Halaman / Menu
+
+Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib** ikuti 4 langkah berurutan ini:
+
+1. **Inspeksi Tampilan Lama:** Buka dan periksa halaman aslinya di `https://www.asnawiyyah.or.id/app` (catatan struktur, header, hero card, warna, badge, tombol, layout kartu/grid, isi data, dan interaksi).
+2. **Simpan ke `desain.md`:** Dokumentasikan spesifikasi visual & struktur halaman tersebut di `apps/pwa/desain.md`.
+3. **Simpan ke `skill.md`:** Tambahkan aturan khusus / checklist kemiripan halaman tersebut di `apps/pwa/skill.md`.
+4. **Terapkan ke Next.js (`apps/pwa`):** Implementasikan halaman sesuai spesifikasi, verifikasi `npm run build` lulus, lalu commit & push.
+
+---
+
 ## Aturan Wajib
 
 1. **Shell Mobile-First Konsisten**
@@ -41,7 +52,13 @@ Selalu baca [`./desain.md`](./desain.md) sebelum membuat atau mengubah komponen/
      8. Kartu hijau tua `EDISI RESMI WALI SANTRI` / `Panduan Penggunaan Aplikasi` (tombol kuning `Buka Panduan Bergambar` + tombol `Bagikan`).
    - Mode Admin login: tampilkan kartu profil gradient hijau tua, `PUSAT KONTROL ADMIN` (`22 Modul Aktif`, grid 7 kolom), dan `KEAMANAN & SESI`.
 
-6. **Performa & Kebersihan Kode**
+6. **Program Pilihan (`/program`)**
+   - Jangan tambahkan hero banner atau filter/search bar.
+   - Gunakan 1 container putih `rounded-3xl` dengan header `←`, eyebrow `PROGRAM PILIHAN`, dan judul `Pilihan jenjang & program pendidikan Al-Qur'an`.
+   - Tampilkan **selalu 1 kolom vertikal** (`aspect-[21/9]`) — jangan pakai `md:grid-cols-3` di dalam frame `max-w-[430px]` agar teks tidak terpotong di layar desktop.
+   - Setiap kartu wajib berupa foto *full-bleed* + overlay gelap `from-black/90 via-black/40 to-transparent` + badge kategori warna-warni (`blue-500`, `amber-500`, `#0f7a46`, `purple-600`) + `selengkapnya >` (`text-amber-300`) + judul putih + deskripsi `line-clamp-1`.
+
+7. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.

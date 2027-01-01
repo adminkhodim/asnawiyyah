@@ -1,71 +1,122 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Layers, ExternalLink } from "lucide-react";
-import { SubpageHeader } from "@/components/SubpageHeader";
+import Link from "next/link";
+import { ArrowLeft, ChevronRight } from "lucide-react";
 
-interface ProgramItem {
+interface ProgramCardData {
   id: string;
-  nama: string;
+  judul: string;
+  badge: string;
+  badgeClass: string;
   deskripsi: string;
-  kategori: string;
+  gambar: string;
+  href: string;
 }
 
-const DEFAULT_PROGRAMS: ProgramItem[] = [
+const DEFAULT_PROGRAMS: ProgramCardData[] = [
   {
-    id: "tahfidz-quran",
-    nama: "Program Tahfidzul Qur'an",
-    kategori: "UTAMA",
-    deskripsi: "Hafalan Al-Qur'an 30 Juz bersanad dengan bimbingan musyrif/ah.",
+    id: "sd-islam",
+    judul: "SD Islam Unggulan Asnawiyyah",
+    badge: "Anak-anak",
+    badgeClass: "bg-blue-500 text-white",
+    deskripsi:
+      "Pendidikan Sekolah Dasar Islam Unggulan memadukan kurikulum nasional dan Pendidikan Religi dengan penerapan nilai-nilai Al-Qur'an.",
+    gambar: "",
+    href: "/sd-islam-unggulan",
   },
   {
-    id: "madrasah-diniyah",
-    nama: "Madrasah Diniyah Takmiliyah",
-    kategori: "KITAB KUNING",
-    deskripsi: "Kajian fiqih, nahwu, shorof, akidah, dan akhlak salafiyah.",
+    id: "tahfidz-anak",
+    judul: "Pesantren Tahfidz Anak",
+    badge: "Anak-Anak",
+    badgeClass: "bg-amber-500 text-emerald-950",
+    deskripsi:
+      "Program khusus hafalan Al-Qur'an untuk anak-anak dengan metode seru dan menyenangkan.",
+    gambar: "",
+    href: "https://www.asnawiyyah.or.id/pendidikan/tahfidz-anak",
   },
   {
-    id: "sd-islam-unggulan",
-    nama: "SD Islam Unggulan Asnawiyyah",
-    kategori: "FORMAL",
-    deskripsi: "Pendidikan dasar terpadu berbasis karakter Qur'ani.",
+    id: "dewasa-putra",
+    judul: "Pesantren Dewasa Putra",
+    badge: "Dewasa Putra",
+    badgeClass: "bg-[#0f7a46] text-white",
+    deskripsi:
+      "Program intensif tahfidz dan pendalaman kitab kuning untuk santri dewasa putra.",
+    gambar: "",
+    href: "https://www.asnawiyyah.or.id/pendidikan/dewasa-putra",
+  },
+  {
+    id: "dewasa-putri",
+    judul: "Pesantren Dewasa Putri",
+    badge: "Dewasa Putri",
+    badgeClass: "bg-purple-600 text-white",
+    deskripsi:
+      "Program intensif tahfidz Al-Qur'an dan fiqih wanita untuk santri dewasa putri.",
+    gambar: "",
+    href: "https://www.asnawiyyah.or.id/pendidikan/dewasa-putri",
   },
 ];
 
+function getBadgeStyle(label: string, idx: number): string {
+  const lower = label.toLowerCase();
+  if (lower.includes("putri")) return "bg-purple-600 text-white";
+  if (lower.includes("putra")) return "bg-[#0f7a46] text-white";
+  if (lower.includes("tahfidz") || idx === 1) return "bg-amber-500 text-emerald-950";
+  if (lower.includes("anak") || lower.includes("sd") || idx === 0) return "bg-blue-500 text-white";
+  return "bg-[#0f7a46] text-white";
+}
+
+function getProgramHref(slug: string, judul: string): string {
+  const lower = `${slug} ${judul}`.toLowerCase();
+  if (lower.includes("sd islam") || lower.includes("sd-islam")) {
+    return "/sd-islam-unggulan";
+  }
+  const cleanSlug = slug.trim();
+  if (cleanSlug) {
+    return `https://www.asnawiyyah.or.id/pendidikan/${cleanSlug}`;
+  }
+  return "https://www.asnawiyyah.or.id/pendidikan/semua-program-pilihan";
+}
+
 export default function ProgramPage() {
-  const [items, setItems] = useState<ProgramItem[]>(DEFAULT_PROGRAMS);
-  const [loading, setLoading] = useState(true);
+  const [programs, setPrograms] = useState<ProgramCardData[]>(DEFAULT_PROGRAMS);
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let mounted = true;
     const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const sbKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!sbUrl || !sbKey) {
-      setLoading(false);
-      return;
-    }
+    if (!sbUrl || !sbKey) return;
 
-    fetch(`${sbUrl}/rest/v1/program?order=urutan.asc&limit=30`, {
+    fetch(`${sbUrl}/rest/v1/program?order=urutan.asc&limit=12`, {
       headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` },
     })
       .then((res) => (res.ok ? res.json() : null))
       .then((list) => {
-        if (!mounted) return;
-        if (Array.isArray(list) && list.length > 0) {
-          setItems(
-            list.map((r: Record<string, unknown>, idx: number) => ({
-              id: String(r.id || r.slug || `prog-${idx}`),
-              nama: String(r.nama || r.judul || r.title || "Program Pesantren"),
-              deskripsi: String(r.deskripsi || r.ringkasan || "").replace(/<[^>]+>/g, "").trim(),
-              kategori: String(r.kategori || r.jenjang || "PROGRAM").toUpperCase(),
-            }))
-          );
-        }
-        setLoading(false);
+        if (!mounted || !Array.isArray(list) || list.length === 0) return;
+        setPrograms(
+          list.map((r: Record<string, unknown>, idx: number) => {
+            const judul = String(r.nama || r.judul || r.title || "Program Pesantren");
+            const badge = String(r.kategori || r.jenjang || r.badge || "Program").trim();
+            const slug = String(r.slug || "");
+            const deskripsi = String(r.deskripsi || r.ringkasan || "")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+            const gambar = String(r.gambar_url || r.gambar || r.image || r.cover_url || "").trim();
+            return {
+              id: String(r.id || slug || `prog-${idx}`),
+              judul,
+              badge,
+              badgeClass: getBadgeStyle(`${badge} ${judul}`, idx),
+              deskripsi,
+              gambar,
+              href: getProgramHref(slug, judul),
+            };
+          })
+        );
       })
-      .catch(() => {
-        if (mounted) setLoading(false);
-      });
+      .catch(() => {});
 
     return () => {
       mounted = false;
@@ -73,67 +124,84 @@ export default function ProgramPage() {
   }, []);
 
   return (
-    <div className="space-y-3.5">
-      <SubpageHeader eyebrow="PENDIDIKAN" title="Program Pilihan" />
-
-      <div className="rounded-2xl bg-gradient-to-br from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25] p-4 text-white shadow-sm">
-        <span className="inline-block rounded-full bg-[#facc15] px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-emerald-950">
-          UNGGULAN
-        </span>
-        <h2 className="mt-2 text-base font-extrabold">
-          Jalur Pendidikan PPTQ Asnawiyyah
-        </h2>
-        <p className="mt-1 text-[11px] text-emerald-100">
-          Memadukan Tahfidzul Qur&apos;an, kajian kitab kuning, dan pendidikan
-          formal berkarakter.
-        </p>
+    <div className="space-y-4 rounded-3xl border border-slate-100 bg-white p-4 shadow-sm">
+      <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
+        <Link
+          href="/"
+          aria-label="Kembali"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition hover:bg-slate-200"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+        </Link>
+        <div className="min-w-0 leading-tight">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#0f7a46]">
+            Program Pilihan
+          </p>
+          <h1 className="text-[15px] font-bold leading-snug text-slate-800">
+            Pilihan jenjang &amp; program pendidikan Al-Qur&apos;an
+          </h1>
+        </div>
       </div>
 
-      {loading ? (
-        <div className="space-y-2.5">
-          {[1, 2, 3].map((n) => (
-            <div key={n} className="h-20 animate-pulse rounded-2xl bg-white" />
-          ))}
-        </div>
-      ) : (
-        <div className="space-y-2.5">
-          {items.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-xs"
-            >
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
-                  <Layers className="h-5 w-5" />
-                </span>
-                <div className="min-w-0 flex-1 space-y-1">
-                  <span className="inline-block rounded-full bg-[#e6f6ee] px-2 py-0.5 text-[9px] font-extrabold text-[#0f7a46]">
-                    {item.kategori}
+      <div className="grid grid-cols-1 gap-3">
+        {programs.map((item) => {
+          const hasImg = Boolean(item.gambar && !brokenImages[item.id]);
+          const isExternal = item.href.startsWith("http");
+          const cardBody = (
+            <div className="group relative flex aspect-[21/9] w-full flex-col justify-end overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-br from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25] p-3.5 shadow-sm transition hover:shadow-md">
+              {hasImg && (
+                <img
+                  src={item.gambar}
+                  alt={item.judul}
+                  loading="lazy"
+                  onError={() =>
+                    setBrokenImages((prev) => ({ ...prev, [item.id]: true }))
+                  }
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+              <div className="relative z-10 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-block rounded-full px-2 py-0.5 text-[8px] font-extrabold uppercase shadow ${item.badgeClass}`}
+                  >
+                    {item.badge}
                   </span>
-                  <h3 className="text-xs font-extrabold text-slate-900">
-                    {item.nama}
-                  </h3>
-                  {item.deskripsi && (
-                    <p className="line-clamp-3 text-[11px] leading-relaxed text-slate-500">
-                      {item.deskripsi}
-                    </p>
-                  )}
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-amber-300">
+                    <span>selengkapnya</span>
+                    <ChevronRight className="h-2.5 w-2.5" />
+                  </span>
                 </div>
+                <h2 className="text-base font-bold leading-snug text-white">
+                  {item.judul}
+                </h2>
+                {item.deskripsi && (
+                  <p className="line-clamp-1 text-[10px] leading-normal text-emerald-100">
+                    {item.deskripsi}
+                  </p>
+                )}
               </div>
             </div>
-          ))}
-        </div>
-      )}
+          );
 
-      <a
-        href="https://www.asnawiyyah.or.id/pendidikan/semua-program-pilihan"
-        target="_blank"
-        rel="noreferrer"
-        className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0f5c35] shadow-xs"
-      >
-        <span>Lihat Detail Lengkap di Web</span>
-        <ExternalLink className="h-3.5 w-3.5" />
-      </a>
+          return isExternal ? (
+            <a
+              key={item.id}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              className="block"
+            >
+              {cardBody}
+            </a>
+          ) : (
+            <Link key={item.id} href={item.href} className="block">
+              {cardBody}
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }

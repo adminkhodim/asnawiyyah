@@ -130,7 +130,27 @@ Dokumen ini menyimpan standar desain visual, layout, palet warna, tipografi, dan
    - Deskripsi panduan instalasi Android/iPhone, aktivasi NIS, verifikasi OTP, pantau hafalan & presensi sholat.
    - 2 tombol sejajar: tombol kuning penuh **`Buka Panduan Bergambar`** + tombol gelap transparan **`Bagikan`**.
 
-### E. Pengaturan — Mode Admin Login (`/pengaturan`)
+### E. Program Pilihan (`/program`)
+- **Tanpa kartu hero banner terpisah.**
+- **Container Utama:** 1 kartu putih besar (`rounded-3xl bg-white p-4 shadow-sm border border-slate-100 space-y-4`).
+- **Header Internal (dengan `border-b border-slate-100 pb-3`):**
+  - Tombol kembali persegi membulat (`h-8 w-8 rounded-lg bg-slate-100 text-slate-700`) berisi panah `←`.
+  - Eyebrow: **`PROGRAM PILIHAN`** (`text-[10px] font-bold uppercase tracking-widest text-[#0f7a46]`).
+  - Judul: **`Pilihan jenjang & program pendidikan Al-Qur'an`** (`text-base font-bold text-slate-800`).
+- **Daftar Kartu Program (selalu 1 kolom vertikal di dalam frame `max-w-[430px]`, `space-y-3`):**
+  - Setiap kartu: `relative aspect-[21/9] rounded-2xl overflow-hidden shadow-sm flex flex-col justify-end p-3.5`.
+  - Background: gambar `object-cover` *full-bleed* (dengan fallback gradient hijau tua jika gambar gagal/kosong) + overlay `bg-gradient-to-t from-black/90 via-black/40 to-transparent`.
+  - Konten bawah (`relative z-10 space-y-1`):
+    1. **Baris Meta:** kiri pill badge kategori uppercase (`text-[8px] font-extrabold px-2 py-0.5 rounded-full`), kanan teks **`selengkapnya >`** (`text-[10px] font-bold text-amber-300`).
+    2. **Judul:** `text-base font-bold text-white leading-snug`.
+    3. **Deskripsi:** `text-[10px] text-emerald-100 line-clamp-1`.
+- **4 Program Resmi & Warna Badge:**
+  1. **SD Islam Unggulan Asnawiyyah** — badge `ANAK-ANAK` (`bg-blue-500 text-white`)
+  2. **Pesantren Tahfidz Anak** — badge `ANAK-ANAK` (`bg-amber-500 text-emerald-950`)
+  3. **Pesantren Dewasa Putra** — badge `DEWASA PUTRA` (`bg-[#0f7a46] text-white`)
+  4. **Pesantren Dewasa Putri** — badge `DEWASA PUTRI` (`bg-purple-600 text-white`)
+
+### F. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.
