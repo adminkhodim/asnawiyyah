@@ -51,6 +51,17 @@ export default function PengaturanPage() {
   const [shareMsg, setShareMsg] = useState("");
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem("asnawiyyah_pwa_theme");
+      const isDark =
+        saved === "dark" ||
+        document.documentElement.classList.contains("dark");
+      setDarkMode(isDark);
+      document.documentElement.classList.toggle("dark", isDark);
+    } catch {
+      // Ignore
+    }
+
     let mounted = true;
     const today = new Date();
     const dd = String(today.getDate()).padStart(2, "0");
@@ -80,6 +91,19 @@ export default function PengaturanPage() {
       mounted = false;
     };
   }, []);
+
+  function toggleDarkMode() {
+    setDarkMode((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      try {
+        localStorage.setItem("asnawiyyah_pwa_theme", next ? "dark" : "light");
+      } catch {
+        // Ignore
+      }
+      return next;
+    });
+  }
 
   async function handleShareGuide() {
     if (typeof window === "undefined") return;
@@ -229,7 +253,7 @@ export default function PengaturanPage() {
             type="button"
             role="switch"
             aria-checked={darkMode}
-            onClick={() => setDarkMode((d) => !d)}
+            onClick={toggleDarkMode}
             className={`relative h-6 w-11 rounded-full transition ${
               darkMode ? "bg-[#0f7a46]" : "bg-slate-200"
             }`}
