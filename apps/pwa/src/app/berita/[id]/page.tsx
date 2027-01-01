@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import {
   ArrowLeft,
   Bookmark,
@@ -28,27 +29,61 @@ interface BeritaDetail {
 
 type FontScale = "sm" | "md" | "lg";
 
-function formatRichParagraphs(raw: string): string[] {
-  return raw
-    .replace(/<\/(p|div|li|h[1-6])>/gi, "\n")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .split(/\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+type ContentBlock =
+  | { type: "image"; src: string; caption?: string }
+  | { type: "heading"; text: string }
+  | { type: "paragraph"; text: string };
+
+function parseRichBlocks(raw: string): ContentBlock[] {
+  const blocks: ContentBlock[] = [];
+  // Split around <figure>...</figure> or standalone <img ...>
+  const tokenRegex = /(<figure[\s\S]*?<\/figure>|<img[^>]+>)/gi;
+  const segments = raw.split(tokenRegex);
+
+  for (const seg of segments) {
+    if (!seg || !seg.trim()) continue;
+    if (/^<figure/i.test(seg) || /^<img/i.test(seg)) {
+      const srcMatch = seg.match(/src=["']([^"']+)["']/i);
+      const capMatch = seg.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i);
+      const altMatch = seg.match(/alt=["']([^"']+)["']/i);
+      if (srcMatch?.[1]) {
+        blocks.push({
+          type: "image",
+          src: srcMatch[1],
+          caption: (capMatch?.[1] || altMatch?.[1] || "")
+            .replace(/<[^>]+>/g, "")
+            .trim(),
+        });
+      }
+      continue;
+    }
+
+    const lines = seg
+      .replace(/<\/(p|div|li|h[1-6])>/gi, "\n")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .split(/\n+/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+
+    for (const line of lines) {
+      if (line.startsWith("#")) {
+        blocks.push({ type: "heading", text: line.replace(/^#+\s*/, "") });
+      } else {
+        blocks.push({ type: "paragraph", text: line });
+      }
+    }
+  }
+  return blocks;
 }
 
-function renderFormattedLine(text: string, idx: number) {
-  const isHeading = text.startsWith("#");
-  const clean = text.replace(/^#+\s*/, "");
-
-  // Parse **bold** and *italic* cleanly
-  const parts = clean.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
-  const rendered = parts.map((part, i) => {
+function renderInlineFormatting(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={i} className="font-extrabold text-slate-900">
@@ -65,15 +100,6 @@ function renderFormattedLine(text: string, idx: number) {
     }
     return part;
   });
-
-  if (isHeading) {
-    return (
-      <h2 key={idx} className="pt-1 text-sm font-extrabold text-slate-900">
-        {rendered}
-      </h2>
-    );
-  }
-  return <p key={idx}>{rendered}</p>;
 }
 
 export default function BeritaDetailPage() {
@@ -176,7 +202,7 @@ export default function BeritaDetailPage() {
     }
   }
 
-  const paragraphs = item ? formatRichParagraphs(item.isi) : [];
+  const blocks = item ? parseRichBlocks(item.isi) : [];
   const bodyTextClass =
     fontScale === "sm"
       ? "text-[13px] leading-relaxed"
@@ -269,6 +295,8 @@ export default function BeritaDetailPage() {
         </div>
       </div>
 
+      <BannerCarousel />
+
       {loading ? (
         <div className="space-y-3">
           <div className="h-44 animate-pulse rounded-2xl bg-white" />
@@ -330,8 +358,38 @@ export default function BeritaDetailPage() {
           )}
 
           <div className={`space-y-3.5 text-justify text-slate-700 ${bodyTextClass}`}>
-            {paragraphs.length > 0 ? (
-              paragraphs.map((p, idx) => renderFormattedLine(p, idx))
+            {blocks.length > 0 ? (
+              blocks.map((block, idx) => {
+                if (block.type === "image") {
+                  return (
+                    <figure key={idx} className="my-3 space-y-1.5 text-center">
+                      <img
+                        src={block.src}
+                        alt={block.caption || item.judul}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="mx-auto max-h-[420px] w-full rounded-2xl object-cover shadow-md"
+                      />
+                      {block.caption && (
+                        <figcaption className="text-[11px] italic text-slate-500">
+                          {block.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                }
+                if (block.type === "heading") {
+                  return (
+                    <h2
+                      key={idx}
+                      className="pt-1 text-sm font-extrabold text-slate-900"
+                    >
+                      {renderInlineFormatting(block.text)}
+                    </h2>
+                  );
+                }
+                return <p key={idx}>{renderInlineFormatting(block.text)}</p>;
+              })
             ) : (
               <p className="text-slate-400">Isi berita belum tersedia.</p>
             )}
