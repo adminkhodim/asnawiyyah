@@ -65,7 +65,7 @@ const WIRID_CATEGORIES = [
     title: "Manaqib Syekh Abdul Qadir",
     arabic: "مناقب الشيخ عبد القادر",
     count: "9 Bab Lengkap",
-    href: "/ibadah/manaqib",
+    href: "/ibadah/wirid/manaqib",
     items: [],
   },
   {
