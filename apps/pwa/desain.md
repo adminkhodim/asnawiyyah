@@ -240,10 +240,15 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   - **Hero Gradient Card:** pill kuning **`DIBUKA · TA 2027/2028`**, judul **`Penerimaan Santri Baru PPTQ Asnawiyyah`**, info kuota **`Sampai Kuota Terpenuhi`**, tombol kuning **`Isi Formulir Pendaftaran`** → **`/psb/daftar`** (di dalam aplikasi, **tidak keluar ke browser eksternal**), dan tombol **`Konsultasi Panitia (WA)`**.
   - **4 Program Pendidikan:** link langsung ke `/program/[slug]`.
   - **Alur Pendaftaran & FAQ:** accordion `<details>` ringkas.
-- **Halaman `/psb/daftar` (Formulir In-App):**
-  - Header `←` → `/psb`, judul **`Formulir Pendaftaran Santri Baru`**.
-  - Input: Program Pilihan, Nama Lengkap Calon Santri, Jenis Kelamin, Tanggal Lahir, Nama Wali, No. WhatsApp Aktif, Alamat Lengkap, & Asal Sekolah.
-  - Submit ke Supabase `POST /rest/v1/ppdb` dengan konfirmasi sukses di dalam aplikasi.
+- **Halaman `/psb/daftar` (mengadopsi `/app/ppdb/`):**
+  - Header `←` → `/psb`, eyebrow **`LAYANAN PENDAFTARAN`**, judul **`Penerimaan Santri Baru (PSB)`**.
+  - **Sub-tab Switcher:** `Formulir Daftar` & `Cek Kelulusan` (input 10 digit NISN → cek ke Supabase `ppdb`).
+  - **Wave Info Banner:** badge `DIBUKA`, `Gelombang 1 — TA 2027/2028`, jadwal & biaya (`Rp 100.000`), dan `SISA KUOTA: 100 / 100`.
+  - **3-Step Progress Stepper:** `1. Isi Data Diri` → `2. Upload Berkas` → `3. Kartu & Bukti`.
+  - **Step 1:** Section A (`Identitas Calon Santri`: Nama, NIK 16 digit, No. KK 16 digit, JK, Tempat/Tgl Lahir), Section B (`Alamat Domisili`), Section C (`Orang Tua / Wali & Pendidikan`), `Program Pendidikan Pilihan *`, dan accordion opsional `Data Tambahan EMIS`.
+  - **Step 2:** Upload berkas pendukung (`Pas Foto`, `Kartu Keluarga`, `Akta Kelahiran`, `Bukti Pembayaran`) + tombol `Kirim Pendaftaran` (`POST /rest/v1/ppdb`).
+  - **Step 3:** Kartu Bukti Pendaftaran dengan ringkasan data & tombol cetak.
+  - **Bottom Section:** `Dokumen Resmi & Download` (`3 Berkas Aktif`).
 
 ### M. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**

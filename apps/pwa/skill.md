@@ -86,8 +86,9 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - Sertakan section `Video Highlight Kegiatan` (YouTube `ZQZqPcAlrk0`) dan kartu `Ikuti Media Sosial Resmi PPTQ Asnawiyyah` (`Instagram`, `YouTube`, `Facebook`).
 
 13. **Penerimaan Santri Baru (`/psb` & `/psb/daftar`)**
-    - Mengadopsi konten & struktur `apps/psb` ke dalam frame mobile `max-w-[430px]`.
+    - `/psb` mengadopsi `apps/psb` dalam frame mobile `max-w-[430px]`.
     - Tombol **`Isi Formulir Pendaftaran`** wajib mengarah ke **`/psb/daftar`** di dalam `apps/pwa` (tidak melempar pengguna keluar aplikasi).
+    - `/psb/daftar` wajib mengikuti `/app/ppdb/`: sub-tab `Formulir Daftar` & `Cek Kelulusan`, wave banner, 3-step wizard (`Isi Data Diri` → `Upload Berkas` → `Kartu & Bukti`), Sections A/B/C + EMIS opsional, dan `Dokumen Resmi & Download`.
 
 14. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
