@@ -310,7 +310,19 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   - Sticky sub-header: `←` + wordmark **`AsnawiyyahNews`** + tombol **Bagikan**, **Markah (Bookmark)**, & **`aA` Ukuran Teks** (`Kecil`/`Normal`/`Besar`).
   - Kartu artikel: badge + tanggal, judul `h1`, baris penulis + `X kali dibaca`, gambar `aspect-video`, callout ringkasan (`border-l-4 border-emerald-600 bg-emerald-50/60 italic`), isi artikel terformat rapi (heading, bold, italic tanpa simbol Markdown mentah), & footer bagikan (**`WhatsApp`**, **`Facebook`**, **`Salin`**, **`← AsnawiyyahNews`**).
 
-### V. Pengaturan — Mode Admin Login (`/pengaturan`)
+### V. Sistem Login (`Pintu Akses Resmi` di `/pengaturan`)
+Seluruh 3 opsi login membuka **modal di dalam `/pengaturan`** (tidak melempar keluar aplikasi):
+1. **Modal `Masuk Wali Santri` (`Wali Santri` · `Email OTP`):**
+   - Tab 1 (**`Masuk Cepat NIS & PIN`**, default): `Nomor Induk Santri (NIS)` + `PIN Tanggal Lahir Santri` (`date`) + tombol **`Masuk ke Dashboard Wali Santri`**.
+   - Tab 2 (**`Google / Email OTP`**): tombol Google Sign-In + input `Email Wali Santri Terdaftar` + tombol **`Kirim Kode OTP ke Email`** → verifikasi kode OTP.
+   - Footer: `Aktivasi Akun Santri Baru`, `Buka Panduan Bergambar`, & `Bantuan WhatsApp`.
+2. **Modal `Masuk Pengelola / Admin` (`Pengelola / Admin` · `1-Klik / OTP`):**
+   - Tab 1 (**`1-Klik Google`**, default): badge `SSO RESMI GOOGLE` + `INSTAN`, tombol Google Sign-In + `Buka Pilihan Akun Google`.
+   - Tab 2 (**`Email OTP`**): input `Email Resmi Pengelola` + tombol **`Kirim Kode OTP`**.
+3. **Modal `Pintu Khidmat Pengasuh` (`Khidmat Pengasuh` · `1-KLIK`):**
+   - Tanpa PIN/OTP: langsung tombol Google Sign-In 1-Klik dengan keterangan pencocokan otomatis daftar resmi pengasuh.
+
+### W. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.

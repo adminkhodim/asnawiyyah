@@ -109,7 +109,11 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - `/berita` wajib memiliki bar kategori hijau tua `#0f5c35` (aktif: `bg-white text-emerald-900`), kartu Featured Headline `aspect-[16/10]`, dan section `Warta & Artikel Lainnya`.
     - `/berita/[id]` wajib memiliki sticky sub-header `AsnawiyyahNews` (Bagikan, Markah, `aA` ukuran teks), callout ringkasan emerald, formatter Markdown bersih (tanpa `#` / `**` / `*` mentah), dan footer bagikan (`WhatsApp`, `Facebook`, `Salin`).
 
-18. **Performa & Kebersihan Kode**
+18. **Sistem Login (`Pintu Akses Resmi` di `/pengaturan`)**
+    - Ketiga tombol (`Wali Santri`, `Pengelola / Admin`, `Khidmat Pengasuh`) wajib membuka **modal in-app** sesuai `apps/pwa/desain.md` Bagian V (tanpa melempar keluar `/pengaturan`).
+    - Setelah login berhasil, simpan sesi ke `localStorage` dan tampilkan state profil + `PUSAT KONTROL ADMIN` / Dashboard Wali.
+
+19. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.
