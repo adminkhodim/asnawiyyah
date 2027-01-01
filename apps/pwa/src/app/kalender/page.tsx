@@ -242,14 +242,14 @@ export default function KalenderPage() {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-      <div className="flex items-center justify-between gap-2 bg-gradient-to-br from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25] px-4 py-3.5 text-white">
+      <div className="flex items-center justify-between gap-2 bg-gradient-to-br from-[#0d6b3d] via-[#0f5c35] to-[#0a3f25] px-4 py-3 text-white">
         <div className="leading-tight">
-          <h1 className="text-[15px] font-extrabold tracking-tight">
+          <h1 className="text-base font-extrabold tracking-tight">
             {activeDate
               ? `${HARI_PANJANG[activeDate.getDay()]} ${getPasaran(activeDate)}, ${activeDate.getDate()} ${activeDate.toLocaleDateString("id-ID", { month: "long", year: "numeric" })}`
               : "Kalender Pesantren"}
           </h1>
-          <p className="mt-0.5 text-[11px] font-medium text-emerald-100">
+          <p className="mt-0.5 text-xs font-semibold text-emerald-100">
             {activeDate ? getHijriFull(activeDate) : "—"}
           </p>
         </div>
@@ -279,21 +279,21 @@ export default function KalenderPage() {
         </div>
       </div>
 
-      <div className="px-3 pb-4 pt-3.5">
-        <div className="mb-3 flex items-center justify-between px-1">
+      <div className="px-2.5 pb-3 pt-2.5">
+        <div className="mb-2 flex items-center justify-between px-1">
           <button
             type="button"
             onClick={prevMonth}
             aria-label="Bulan sebelumnya"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-4.5 w-4.5" />
           </button>
           <div className="text-center leading-tight">
-            <p className="text-sm font-extrabold capitalize text-slate-900">
+            <p className="text-base font-extrabold capitalize text-slate-900">
               {monthLabel}
             </p>
-            <p className="text-[10px] font-bold text-[#0f7a46]">
+            <p className="text-[11px] font-bold text-[#0f7a46]">
               {getHijriMonthHeader(viewYear, viewMonth)}
             </p>
           </div>
@@ -301,13 +301,13 @@ export default function KalenderPage() {
             type="button"
             onClick={nextMonth}
             aria-label="Bulan berikutnya"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4.5 w-4.5" />
           </button>
         </div>
 
-        <div className="mb-1.5 grid grid-cols-7 border-b border-slate-100 pb-1.5 text-center text-[10px] font-bold text-slate-500">
+        <div className="mb-1 grid grid-cols-7 border-b border-slate-100 pb-1 text-center text-[11px] font-extrabold text-slate-600">
           {HARI_HEADER.map((h, i) => (
             <div key={h} className={i === 0 ? "text-rose-600" : ""}>
               {h}
@@ -315,7 +315,7 @@ export default function KalenderPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-7 gap-y-1">
+        <div className="grid grid-cols-7 gap-y-0.5">
           {calendarCells.map(({ date, outside }) => {
             const isSelected = Boolean(
               selectedDate && isSameDay(date, selectedDate)
@@ -336,27 +336,27 @@ export default function KalenderPage() {
                   outside
                     ? "opacity-25"
                     : isSelected
-                      ? "border-[1.5px] border-[#0f7a46] bg-emerald-50/70"
+                      ? "border-2 border-[#0f7a46] bg-emerald-50/80"
                       : isToday
-                        ? "border border-emerald-300 bg-emerald-50/40"
+                        ? "border border-emerald-400 bg-emerald-50/40"
                         : "hover:bg-slate-50"
                 }`}
               >
-                <span className="self-start pl-1 text-[8px] font-medium leading-none text-slate-400">
+                <span className="self-start pl-1 text-[9.5px] font-semibold leading-none text-slate-500">
                   {getHijriDayArabic(date)}
                 </span>
                 <span
-                  className={`text-[12px] font-extrabold leading-tight ${
+                  className={`text-sm font-extrabold leading-tight ${
                     isSelected
                       ? "text-[#0f7a46]"
                       : isSunday
                         ? "text-rose-600"
-                        : "text-slate-800"
+                        : "text-slate-900"
                   }`}
                 >
                   {date.getDate()}
                 </span>
-                <span className="text-[8px] font-medium leading-tight text-slate-400">
+                <span className="text-[9.5px] font-semibold leading-tight text-slate-600">
                   {pasaran}
                 </span>
                 <div className="mt-0.5 flex h-1 items-center gap-0.5">
