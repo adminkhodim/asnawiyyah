@@ -1348,13 +1348,13 @@
         function backFromAdminModule() {
             const isMobile = window.innerWidth < 1024 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
             if (isMobile) {
-                if (typeof showAdminView === 'function') {
-                    showAdminView('hub');
-                }
                 if (typeof switchTab === 'function') {
                     switchTab('pengaturan', false);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                     return;
+                }
+                if (typeof showAdminView === 'function') {
+                    showAdminView('hub');
                 }
             }
             // Tampilan Desktop (>= 1024px): Kembali ke Dashboard Utama Admin
