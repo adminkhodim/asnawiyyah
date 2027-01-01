@@ -85,7 +85,11 @@ Setiap kali memigrasi atau memperbaiki satu halaman/menu di `apps/pwa`, **wajib*
     - Gunakan kartu `aspect-video` (16:9) 1 kolom dengan `object-contain`, overlay gelap bawah, pill kategori `bg-purple-600`, dan tag `text-emerald-200`.
     - Sertakan section `Video Highlight Kegiatan` (YouTube `ZQZqPcAlrk0`) dan kartu `Ikuti Media Sosial Resmi PPTQ Asnawiyyah` (`Instagram`, `YouTube`, `Facebook`).
 
-13. **Performa & Kebersihan Kode**
+13. **Penerimaan Santri Baru (`/psb` & `/psb/daftar`)**
+    - Mengadopsi konten & struktur `apps/psb` ke dalam frame mobile `max-w-[430px]`.
+    - Tombol **`Isi Formulir Pendaftaran`** wajib mengarah ke **`/psb/daftar`** di dalam `apps/pwa` (tidak melempar pengguna keluar aplikasi).
+
+14. **Performa & Kebersihan Kode**
    - Jangan pernah merender `<img src="">` kosong; selalu cek validitas URL dan tangani `onError`.
    - Jangan memunculkan popup update yang menutupi konten utama Beranda.
    - Gunakan font `Plus Jakarta Sans` untuk UI Latin dan `Amiri` untuk teks Arab.

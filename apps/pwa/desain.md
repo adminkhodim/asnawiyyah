@@ -234,7 +234,18 @@ Berlaku untuk seluruh 4 program: `sd-islam-unggulan`, `tahfidz-anak`, `dewasa-pu
   1. **`Video Highlight Kegiatan`:** batang hijau + link kanan `Buka di YouTube` + iframe YouTube 16:9 (`ZQZqPcAlrk0`, `rounded-3xl`).
   2. **`Ikuti Media Sosial Resmi PPTQ Asnawiyyah`:** kartu `bg-slate-50 rounded-3xl p-5 text-center` dengan 3 tombol warna (`Instagram` `bg-rose-500`, `YouTube` `bg-red-600`, `Facebook` `bg-blue-600`).
 
-### L. Pengaturan — Mode Admin Login (`/pengaturan`)
+### L. Penerimaan Santri Baru (`/psb` & `/psb/daftar`)
+- **Halaman `/psb` (mengadopsi `psb.asnawiyyah.or.id` dalam frame mobile PWA):**
+  - Header `←` → `/`, eyebrow **`PENERIMAAN SANTRI BARU`**, judul **`PSB 2027/2028`**.
+  - **Hero Gradient Card:** pill kuning **`DIBUKA · TA 2027/2028`**, judul **`Penerimaan Santri Baru PPTQ Asnawiyyah`**, info kuota **`Sampai Kuota Terpenuhi`**, tombol kuning **`Isi Formulir Pendaftaran`** → **`/psb/daftar`** (di dalam aplikasi, **tidak keluar ke browser eksternal**), dan tombol **`Konsultasi Panitia (WA)`**.
+  - **4 Program Pendidikan:** link langsung ke `/program/[slug]`.
+  - **Alur Pendaftaran & FAQ:** accordion `<details>` ringkas.
+- **Halaman `/psb/daftar` (Formulir In-App):**
+  - Header `←` → `/psb`, judul **`Formulir Pendaftaran Santri Baru`**.
+  - Input: Program Pilihan, Nama Lengkap Calon Santri, Jenis Kelamin, Tanggal Lahir, Nama Wali, No. WhatsApp Aktif, Alamat Lengkap, & Asal Sekolah.
+  - Submit ke Supabase `POST /rest/v1/ppdb` dengan konfirmasi sukses di dalam aplikasi.
+
+### M. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**
    - Avatar lingkaran dengan badge ikon kamera di pojok kanan bawah.
    - Nama (`Admin`) + pill teal `ADMIN` + email + `Akses Operasional & CMS Aktif`.
