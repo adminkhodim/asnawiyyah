@@ -3,13 +3,19 @@
 import { useEffect, useState } from "react";
 import {
   Bell,
+  BookOpen,
   Briefcase,
   ChevronDown,
   ChevronRight,
-  Download,
+  ChevronUp,
+  Image as ImageIcon,
+  Layers,
   Lock,
-  RefreshCw,
+  MessageCircle,
+  MessageSquareText,
+  Shield,
   Sun,
+  Users,
   Volume2,
 } from "lucide-react";
 
@@ -26,16 +32,23 @@ const DEFAULT_MINI_TIMES: MiniTime[] = [
   { label: "Isya", time: "19:15" },
 ];
 
+const SOSMED_ITEMS = [
+  { label: "Instagram", href: "https://www.instagram.com/asnawiyyah.or.id", short: "IG" },
+  { label: "YouTube", href: "https://www.youtube.com/@pptqasnawiyyah", short: "YT" },
+  { label: "Facebook", href: "https://www.facebook.com/pptqasnawiyyah", short: "FB" },
+  { label: "TikTok", href: "https://www.tiktok.com/@pptqasnawiyyah", short: "TT" },
+] as const;
+
 export default function PengaturanPage() {
-  const [portalOpen, setPortalOpen] = useState(false);
+  const [portalOpen, setPortalOpen] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
   const [azanEnabled, setAzanEnabled] = useState(true);
   const [location, setLocation] = useState("Kab. Demak (PPTQ Asnawiyyah)");
   const [azanRegular, setAzanRegular] = useState("Makkah Al-Mukarramah");
   const [azanSubuh, setAzanSubuh] = useState("Subuh Abu Hazim (Tatswib Subuh)");
   const [times, setTimes] = useState<MiniTime[]>(DEFAULT_MINI_TIMES);
-  const [cacheMsg, setCacheMsg] = useState("");
   const [azanMsg, setAzanMsg] = useState("");
+  const [shareMsg, setShareMsg] = useState("");
 
   useEffect(() => {
     let mounted = true;
@@ -68,17 +81,27 @@ export default function PengaturanPage() {
     };
   }, []);
 
-  async function handleClearCache() {
-    try {
-      if ("caches" in window) {
-        const keys = await caches.keys();
-        await Promise.all(keys.map((k) => caches.delete(k)));
+  async function handleShareGuide() {
+    if (typeof window === "undefined") return;
+    const url = window.location.origin;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Panduan Aplikasi PPTQ Asnawiyyah",
+          url,
+        });
+        return;
+      } catch {
+        // Fallback below
       }
-      setCacheMsg("Cache offline berhasil dibersihkan.");
-    } catch {
-      setCacheMsg("Gagal membersihkan cache.");
     }
-    setTimeout(() => setCacheMsg(""), 2500);
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareMsg("Tautan aplikasi disalin.");
+      setTimeout(() => setShareMsg(""), 2200);
+    } catch {
+      // Ignore
+    }
   }
 
   return (
@@ -90,65 +113,95 @@ export default function PengaturanPage() {
           className="flex w-full items-center justify-between px-4 py-3 text-left"
         >
           <span className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
-            <Lock className="h-3.5 w-3.5 text-[#0f7a46]" />
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-[#0f7a46]">
+              <Lock className="h-3.5 w-3.5" />
+            </span>
             <Briefcase className="h-3.5 w-3.5 text-amber-500" />
             <span>Pintu Akses Resmi</span>
           </span>
           {portalOpen ? (
-            <ChevronDown className="h-4 w-4 text-slate-400" />
+            <ChevronUp className="h-4 w-4 text-slate-400" />
           ) : (
-            <ChevronRight className="h-4 w-4 text-slate-400" />
+            <ChevronDown className="h-4 w-4 text-slate-400" />
           )}
         </button>
 
         {portalOpen && (
-          <div className="space-y-2 border-t border-slate-100 bg-slate-50/70 px-4 py-3 text-xs">
+          <div className="space-y-2 border-t border-slate-100 p-3">
+            <a
+              href="https://www.asnawiyyah.or.id/app/pengaturan"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5 transition hover:border-emerald-200"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#0f7a46]">
+                <Users className="h-4.5 w-4.5" />
+              </span>
+              <div className="min-w-0 flex-1 leading-tight">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-extrabold text-slate-800">
+                    Wali Santri
+                  </span>
+                  <span className="rounded-full bg-[#e6f6ee] px-1.5 py-0.5 text-[8px] font-extrabold text-[#0f7a46]">
+                    Email OTP
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[10px] text-slate-500">
+                  Pantau perkembangan anak
+                </p>
+              </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+            </a>
+
             <a
               href="https://admin.asnawiyyah.or.id"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 font-bold text-slate-800"
+              className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5 transition hover:border-blue-200"
             >
-              <span>Portal Admin &amp; Asatidz</span>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            </a>
-            <a
-              href="https://psb.asnawiyyah.or.id"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 font-bold text-slate-800"
-            >
-              <span>Portal PSB 2027/2028</span>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            </a>
-            <a
-              href="https://www.asnawiyyah.or.id"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 font-bold text-slate-800"
-            >
-              <span>Website Publik</span>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            </a>
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <button
-                type="button"
-                onClick={handleClearCache}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-slate-600"
-              >
-                <RefreshCw className="h-3 w-3" />
-                <span>Bersihkan Cache</span>
-              </button>
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0f7a46]">
-                <Download className="h-3 w-3" />
-                PWA Siap Pasang
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <Shield className="h-4.5 w-4.5" />
               </span>
-            </div>
-            {cacheMsg && (
-              <p className="text-[10px] font-semibold text-[#0f7a46]">
-                {cacheMsg}
-              </p>
-            )}
+              <div className="min-w-0 flex-1 leading-tight">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-extrabold text-slate-800">
+                    Pengelola / Admin
+                  </span>
+                  <span className="rounded-full bg-blue-50 px-1.5 py-0.5 text-[8px] font-extrabold text-blue-700">
+                    1-Klik / OTP
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[10px] text-slate-500">
+                  Operasional &amp; CMS pesantren
+                </p>
+              </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+            </a>
+
+            <a
+              href="https://admin.asnawiyyah.or.id"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-amber-200 bg-[#fffdf2] px-3 py-2.5 transition hover:border-amber-300"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <Layers className="h-4.5 w-4.5" />
+              </span>
+              <div className="min-w-0 flex-1 leading-tight">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-extrabold text-slate-800">
+                    Khidmat Pengasuh
+                  </span>
+                  <span className="rounded-full bg-[#facc15] px-1.5 py-0.5 text-[8px] font-extrabold text-emerald-950">
+                    1-KLIK
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[10px] text-slate-500">
+                  Kiai &amp; Asatidz Pesantren
+                </p>
+              </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-amber-500" />
+            </a>
           </div>
         )}
       </div>
@@ -328,6 +381,130 @@ export default function PengaturanPage() {
         </div>
         {azanMsg && (
           <p className="text-[10px] font-semibold text-[#0f7a46]">{azanMsg}</p>
+        )}
+      </section>
+
+      <section className="space-y-2.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
+        <h2 className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+          <span className="h-3 w-1 rounded-full bg-[#0f7a46]" />
+          <span>Bantuan &amp; Saran</span>
+        </h2>
+        <a
+          href="https://www.asnawiyyah.or.id/layanan"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5 transition hover:border-purple-200"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+            <MessageSquareText className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="text-xs font-extrabold text-slate-800">
+              Beri Masukan &amp; Saran
+            </p>
+            <p className="text-[10px] text-slate-500">
+              Bantu kami meningkatkan kualitas layanan aplikasi
+            </p>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+        </a>
+      </section>
+
+      <section className="space-y-2.5 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
+        <h2 className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+          <span className="h-3 w-1 rounded-full bg-[#0f7a46]" />
+          <span>Media Sosial Pesantren</span>
+        </h2>
+        <div className="grid grid-cols-4 gap-2">
+          {SOSMED_ITEMS.map(({ label, href, short }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-col items-center gap-1 rounded-xl border border-slate-100 bg-slate-50/50 py-3 text-center transition hover:border-emerald-200"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-slate-700 shadow-xs">
+                {short}
+              </span>
+              <span className="text-[10px] font-semibold text-slate-600">
+                {label}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-xs">
+        <h2 className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+          <span className="h-3 w-1 rounded-full bg-[#0f7a46]" />
+          <span>Informasi Lembaga &amp; Privasi</span>
+        </h2>
+        <div className="divide-y divide-slate-100">
+          <a
+            href="https://www.asnawiyyah.or.id/profil"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-between py-2.5 text-xs font-bold text-slate-700"
+          >
+            <span>Tentang PPTQ Asnawiyyah</span>
+            <ChevronRight className="h-4 w-4 text-slate-400" />
+          </a>
+          <a
+            href="https://www.asnawiyyah.or.id/layanan"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-between py-2.5 pb-1 text-xs font-bold text-slate-700"
+          >
+            <span>Kebijakan Privasi &amp; Keamanan Data</span>
+            <ChevronRight className="h-4 w-4 text-slate-400" />
+          </a>
+        </div>
+      </section>
+
+      <section className="rounded-2xl bg-gradient-to-br from-[#0a3f25] via-[#0f5c35] to-[#082d1b] p-4 text-white shadow-sm">
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#facc15] text-emerald-950">
+            <BookOpen className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <span className="inline-block rounded-full bg-[#facc15] px-2 py-0.5 text-[8px] font-extrabold uppercase tracking-wider text-emerald-950">
+              Edisi Resmi Wali Santri
+            </span>
+            <h3 className="mt-1 text-sm font-extrabold">
+              Panduan Penggunaan Aplikasi
+            </h3>
+          </div>
+        </div>
+        <p className="mt-2.5 text-[11px] leading-relaxed text-emerald-50/90">
+          Petunjuk langkah demi langkah lengkap disertai{" "}
+          <strong className="font-bold text-white">gambar petunjuk</strong>: cara
+          instal di Android &amp; iPhone, aktivasi NIS santri, verifikasi OTP,
+          hingga memantau hafalan Al-Qur&apos;an dan presensi sholat.
+        </p>
+        <div className="mt-3.5 flex items-center gap-2">
+          <a
+            href="https://www.asnawiyyah.or.id/app/panduan"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#facc15] px-3 py-2 text-[11px] font-extrabold text-emerald-950 transition hover:bg-amber-300"
+          >
+            <ImageIcon className="h-3.5 w-3.5" />
+            <span>Buka Panduan Bergambar</span>
+          </a>
+          <button
+            type="button"
+            onClick={handleShareGuide}
+            className="inline-flex items-center gap-1 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-white/20"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>Bagikan</span>
+          </button>
+        </div>
+        {shareMsg && (
+          <p className="mt-2 text-center text-[10px] font-semibold text-amber-200">
+            {shareMsg}
+          </p>
         )}
       </section>
     </div>

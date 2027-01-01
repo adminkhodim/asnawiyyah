@@ -103,7 +103,10 @@ Dokumen ini menyimpan standar desain visual, layout, palet warna, tipografi, dan
    - Daftar kartu agenda (contoh: *Tahun Baru Masehi* + pill `Agenda Nasional`).
 
 ### D. Pengaturan — Mode Tamu / Umum (`/pengaturan`)
-1. **Accordion `Pintu Akses Resmi`** (ikon gembok + koper emas + chevron kanan).
+1. **Accordion `Pintu Akses Resmi`** (ikon gembok hijau + koper emas + chevron kanan):
+   - **`Wali Santri`** + pill mint **`Email OTP`** — *"Pantau perkembangan anak"* (ikon hijau pastel `bg-emerald-50`).
+   - **`Pengelola / Admin`** + pill biru lembut **`1-Klik / OTP`** — *"Operasional & CMS pesantren"* (ikon biru pastel `bg-blue-50`).
+   - **`Khidmat Pengasuh`** + pill kuning **`1-KLIK`** — *"Kiai & Asatidz Pesantren"* (card dengan border tipis amber `#fde68a` + latar krem lembut `#fffdf2`).
 2. **Card `TAMPILAN APLIKASI`** (judul kategori uppercase dengan batang vertikal hijau kecil):
    - Baris `Mode Tampilan` / `Mode Terang (Light)` dengan ikon matahari kuning + toggle switch kanan.
 3. **Card `LOKASI & JADWAL SHALAT`:**
@@ -114,6 +117,18 @@ Dokumen ini menyimpan standar desain visual, layout, palet warna, tipografi, dan
    - Dropdown `Lantunan Azan Reguler:` (`Makkah Al-Mukarramah`).
    - Dropdown `Khusus Waktu Subuh:` (`Subuh Abu Hazim (Tatswib Subuh)`) dengan label kanan `Ada Tatswib Subuh`.
    - Footer baris: `Mode: Suara & Spanduk Aplikasi` + tombol pill `Tes Bunyi Azan`.
+5. **Card `BANTUAN & SARAN`:**
+   - Baris `Beri Masukan & Saran` (*"Bantu kami meningkatkan kualitas layanan aplikasi"*, ikon ungu pastel) + chevron `>`.
+6. **Card `MEDIA SOSIAL PESANTREN`:**
+   - Grid **4 kolom** tile putih: `Instagram`, `YouTube`, `Facebook`, `TikTok`.
+7. **Card `INFORMASI LEMBAGA & PRIVASI`:**
+   - `Tentang PPTQ Asnawiyyah` `>`
+   - `Kebijakan Privasi & Keamanan Data` `>`
+8. **Kartu Gradient Hijau Tua `Panduan Penggunaan Aplikasi`:**
+   - Ikon kotak kuning + pill kuning **`EDISI RESMI WALI SANTRI`**.
+   - Judul **`Panduan Penggunaan Aplikasi`**.
+   - Deskripsi panduan instalasi Android/iPhone, aktivasi NIS, verifikasi OTP, pantau hafalan & presensi sholat.
+   - 2 tombol sejajar: tombol kuning penuh **`Buka Panduan Bergambar`** + tombol gelap transparan **`Bagikan`**.
 
 ### E. Pengaturan — Mode Admin Login (`/pengaturan`)
 1. **Kartu Profil Gradient Hijau Tua:**

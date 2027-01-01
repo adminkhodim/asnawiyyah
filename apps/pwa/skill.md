@@ -30,7 +30,15 @@ Selalu baca [`./desain.md`](./desain.md) sebelum membuat atau mengubah komponen/
    - Sediakan 3 tab agenda di bawah grid: `Agenda Saya`, `Hari Besar`, `Puasa`.
 
 5. **Pengaturan (`/pengaturan`)**
-   - Mode umum: accordion `Pintu Akses Resmi`, `TAMPILAN APLIKASI` (toggle Light/Dark), `LOKASI & JADWAL SHALAT` (dropdown kota + 5 mini-tile sejajar), dan `NOTIFIKASI` (toggle pengingat azan + pilihan lantunan reguler/subuh + tombol `Tes Bunyi Azan`).
+   - Mode umum wajib urut dari atas ke bawah:
+     1. Accordion `Pintu Akses Resmi` (3 opsi: `Wali Santri` [`Email OTP`], `Pengelola / Admin` [`1-Klik / OTP`], `Khidmat Pengasuh` [`1-KLIK` dengan border amber lembut])
+     2. `TAMPILAN APLIKASI` (toggle Light/Dark)
+     3. `LOKASI & JADWAL SHALAT` (dropdown kota + 5 mini-tile sejajar)
+     4. `NOTIFIKASI` (toggle pengingat azan + pilihan lantunan reguler/subuh + tombol `Tes Bunyi Azan`)
+     5. `BANTUAN & SARAN` (`Beri Masukan & Saran`)
+     6. `MEDIA SOSIAL PESANTREN` (4 kolom: `Instagram`, `YouTube`, `Facebook`, `TikTok`)
+     7. `INFORMASI LEMBAGA & PRIVASI` (`Tentang PPTQ Asnawiyyah`, `Kebijakan Privasi & Keamanan Data`)
+     8. Kartu hijau tua `EDISI RESMI WALI SANTRI` / `Panduan Penggunaan Aplikasi` (tombol kuning `Buka Panduan Bergambar` + tombol `Bagikan`).
    - Mode Admin login: tampilkan kartu profil gradient hijau tua, `PUSAT KONTROL ADMIN` (`22 Modul Aktif`, grid 7 kolom), dan `KEAMANAN & SESI`.
 
 6. **Performa & Kebersihan Kode**
