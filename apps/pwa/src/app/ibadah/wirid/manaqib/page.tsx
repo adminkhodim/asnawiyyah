@@ -18,8 +18,10 @@ function parseManaqib(source: string): ManaqibSection[] {
   if (!Array.isArray(raw)) return [];
 
   return raw.map((entry: Record<string, unknown>, idx: number) => {
-    const title = String(entry.title || entry.judul || `Bab ${idx + 1}`);
-    const arr = (entry.content || entry.verses || entry.ayat || entry.items || []) as unknown[];
+    const title = String(
+      entry.title || entry.judul || `Bab ${idx + 1}`
+    ) + (entry.subtitle ? ` — ${String(entry.subtitle)}` : "");
+    const arr = (entry.paragraphs || entry.content || entry.verses || entry.ayat || entry.items || []) as unknown[];
     const lines: { arabic?: string; latin?: string; translation?: string }[] = Array.isArray(arr)
       ? arr.map((item) => {
           if (typeof item === "string") return { arabic: item };

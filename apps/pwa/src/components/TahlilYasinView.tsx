@@ -52,13 +52,15 @@ function parseTahlilScript(source: string): {
       };
     }
 
-    const arr = (entry.content || entry.verses || entry.ayat || entry.items || []) as unknown[];
+    const arr = (entry.ayahs || entry.content || entry.verses || entry.ayat || entry.items || []) as unknown[];
     const lines: LineItem[] = Array.isArray(arr)
       ? arr.map((it) => {
           if (typeof it === "string") return { arab: it };
           const o = (it || {}) as Record<string, unknown>;
+          const rawArab = o.arab || o.arabic ? String(o.arab || o.arabic) : "";
+          const cleanArab = rawArab.replace(/<[^>]+>/g, "").trim();
           return {
-            arab: o.arab || o.arabic ? String(o.arab || o.arabic) : undefined,
+            arab: cleanArab || undefined,
             latin: o.latin || o.transliterasi ? String(o.latin || o.transliterasi) : undefined,
             terjemah:
               o.terjemah || o.terjemahan || o.translation || o.arti || o.id
