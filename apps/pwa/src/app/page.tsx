@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Clock,
   GraduationCap,
   CalendarCheck,
   Users,
@@ -9,8 +8,10 @@ import {
   UserCheck,
   Images,
   ClipboardList,
-  ChevronRight,
 } from "lucide-react";
+import { PrayerCard } from "@/components/PrayerCard";
+import { BannerCarousel } from "@/components/BannerCarousel";
+import { HeadlineSection } from "@/components/HeadlineSection";
 
 const QUICK_MENUS = [
   { label: "Program Pilihan", icon: GraduationCap, href: "https://www.asnawiyyah.or.id/pendidikan/semua-program-pilihan" },
@@ -26,28 +27,7 @@ const QUICK_MENUS = [
 export default function HomePage() {
   return (
     <div className="space-y-4">
-      <Link
-        href="/ibadah"
-        className="block rounded-2xl bg-gradient-to-br from-emerald-600 to-green-700 p-4 text-white shadow-sm transition active:scale-[0.99]"
-      >
-        <div className="flex items-start justify-between">
-          <div>
-            <p className="text-[11px] font-medium text-emerald-100">
-              Kab. Demak, Jawa Tengah
-            </p>
-            <p className="mt-1 text-lg font-extrabold tracking-tight">
-              Portal Ibadah & Jadwal Sholat
-            </p>
-          </div>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15">
-            <Clock className="h-5 w-5" />
-          </span>
-        </div>
-        <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2.5 text-[11px] text-emerald-50">
-          <span>Kerangka Fase 3 (`apps/pwa`) siap dihubungkan</span>
-          <ChevronRight className="h-4 w-4" />
-        </div>
-      </Link>
+      <PrayerCard />
 
       <section aria-label="Menu Cepat" className="grid grid-cols-4 gap-2.5">
         {QUICK_MENUS.map(({ label, icon: Icon, href }) => {
@@ -83,24 +63,9 @@ export default function HomePage() {
         })}
       </section>
 
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-extrabold text-slate-900">Headline</h2>
-          <Link
-            href="/berita"
-            className="text-xs font-bold text-emerald-700 hover:underline"
-          >
-            Lihat Semua
-          </Link>
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-slate-500">
-          Feed berita Supabase dan banner carousel akan dimigrasikan dari{" "}
-          <code className="rounded bg-slate-100 px-1 py-0.5 text-[11px]">
-            app/index.html
-          </code>{" "}
-          dengan lazy-load gambar dan tanpa error Google Identity Services.
-        </p>
-      </section>
+      <BannerCarousel />
+
+      <HeadlineSection />
     </div>
   );
 }
