@@ -1127,6 +1127,7 @@
             if (rolesView) rolesView.classList.add('hidden');
             if (perpulanganView) perpulanganView.classList.add('hidden');
             if (kedisiplinanView) kedisiplinanView.classList.add('hidden');
+            document.documentElement.removeAttribute('data-admin-target-view');
 
             if (viewName === 'berita') {
                 beritaView.classList.remove('hidden');
