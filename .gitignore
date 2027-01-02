@@ -31,5 +31,3 @@ credentials*.json
 *.tmp
 *.bak
 scratch/
-.vercel
-.env*
