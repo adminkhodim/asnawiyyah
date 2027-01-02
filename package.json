@@ -2,6 +2,7 @@
   "name": "asnawiyyah",
   "version": "2.0.0",
   "private": true,
+  "packageManager": "npm@11.12.1",
   "description": "Portal Resmi PPTQ Asnawiyyah Pilangwetan - Vercel + Supabase",
   "type": "module",
   "workspaces": [
@@ -15,6 +16,10 @@
     "build:css": "npx tailwindcss -i ./css/input.css -o ./css/styles.min.css --minify",
     "watch:css": "npx tailwindcss -i ./css/input.css -o ./css/styles.min.css --watch",
     "build": "npm run build:css",
+    "dev:turbo": "npx turbo run dev",
+    "build:turbo": "npx turbo run build",
+    "lint:turbo": "npx turbo run lint",
+    "typecheck:turbo": "npx turbo run typecheck",
     "deploy": "vercel --prod",
     "logs": "vercel logs --follow",
     "backend:status": "cd legacy && clasp status",
