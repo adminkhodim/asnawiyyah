@@ -29,6 +29,21 @@ const nextConfig: NextConfig = {
         destination: "https://admin.asnawiyyah.or.id/:path*",
         permanent: true,
       },
+      {
+        source: "/sd-islam-unggulan",
+        destination: "https://app.asnawiyyah.or.id/sd-islam-unggulan",
+        permanent: true,
+      },
+      {
+        source: "/sd-islam-unggulan/:path*",
+        destination: "https://app.asnawiyyah.or.id/sd-islam-unggulan/:path*",
+        permanent: true,
+      },
+      {
+        source: "/calendar.ics",
+        destination: "/kalender.ics",
+        permanent: true,
+      },
     ];
   },
 };
